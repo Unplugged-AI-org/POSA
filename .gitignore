@@ -1,0 +1,15 @@
+# Local configuration and signing
+local.properties
+.env
+.env.*
+*.jks
+*.keystore
+
+# Android and editor outputs
+.gradle/
+.kotlin/
+.idea/
+**/build/
+*.apk
+*.aab
+.DS_Store
