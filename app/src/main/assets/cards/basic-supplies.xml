@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='utf-8'?>
+<card id="kit.basic-supplies" title="Basic emergency supply kit" catalog-version="2026-11-14.1">
+  <question>What basic items belong in an emergency supply kit?</question>
+  <question>What should a basic emergency kit include?</question>
+  <question>Which supplies do I need in a disaster kit?</question>
+  <question>Give me a basic emergency kit checklist.</question>
+  <question>What should I pack in a general emergency supply kit?</question>
+  <summary>A basic kit can include water, nonperishable food, radios, a flashlight, first aid, and extra batteries.</summary>
+  <step>Also add a whistle, dust mask, sheltering and sanitation supplies, tools, a can opener, maps, a cell phone, chargers, and a backup battery.</step>
+  <step>Store the supplies in airtight plastic bags inside one or two easy-to-carry containers.</step>
+  <source title="Build A Kit" section="Basic emergency supply kit" publisher="Ready.gov" url="https://www.ready.gov/kit">
+    <excerpt>To assemble your kit store items in airtight plastic bags and put your entire disaster supplies kit in one or two easy-to-carry containers such as plastic bins or a duffel bag. A basic emergency supply kit could include the following recommended items:
+• Water (one gallon per person per day for several days, for drinking and sanitation)
+• Food (at least a several-day supply of non-perishable food)
+• Battery-powered or hand crank radio and a NOAA Weather Radio with tone alert
+• Flashlight
+• First aid kit
+• Extra batteries
+• Whistle (to signal for help)
+• Dust mask (to help filter contaminated air)
+• Plastic sheeting, scissors and duct tape (to shelter in place)
+• Moist towelettes, garbage bags and plastic ties (for personal sanitation)
+• Wrench or pliers (to turn off utilities)
+• Manual can opener (for food)
+• Local maps
+• Cell phone with chargers and a backup battery</excerpt>
+  </source>
+</card>

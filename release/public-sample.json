@@ -1,0 +1,27 @@
+{
+  "id": "posa-emergency-kit-sample",
+  "version": "2026-12-01.1",
+  "catalog_version": "2026-11-14.1",
+  "assets": [
+    {
+      "path": "cards/basic-supplies.xml",
+      "attribution": "Unplugged AI, 2026 (original answer text, Apache-2.0). Ready.gov (FEMA), Build A Kit (U.S. government guidance).",
+      "source": "https://www.ready.gov/kit",
+      "bytes": 1942,
+      "sha256": "36a583027d00892ad9c617099aa4c5731c60efc9d34cc7adbd8fa618ddec895f"
+    },
+    {
+      "path": "notices/LICENSE.txt",
+      "attribution": "Apache Software Foundation, Apache License 2.0",
+      "source": "https://www.apache.org/licenses/LICENSE-2.0",
+      "bytes": 11357,
+      "sha256": "03601017e47e6fec6e450af26e045cd4ce47cde8c9f98e3ee04cfa7ee772bb94"
+    },
+    {
+      "path": "notices/NOTICE.txt",
+      "attribution": "Unplugged AI, 2026 (Apache-2.0)",
+      "bytes": 306,
+      "sha256": "049d0eb18474baf95ce84ac62b231eef6b1be2346f3b44ca396d4988e098c534"
+    }
+  ]
+}

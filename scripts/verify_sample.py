@@ -1,0 +1,121 @@
+"""Check the public benchmark and the exact assets shipped in an APK or App Bundle."""
+
+import argparse
+from hashlib import sha256
+import json
+from pathlib import Path
+import re
+import sys
+from xml.etree import ElementTree
+from zipfile import BadZipFile, ZipFile
+
+
+ROOT = Path(__file__).resolve().parents[1]
+ASSETS = ROOT / "app/src/main/assets"
+CARD = "cards/basic-supplies.xml"
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def check_inventory(names, expected):
+    actual = set(names)
+    missing = sorted(expected.keys() - actual)
+    extra = sorted(actual - expected.keys())
+    require(not (missing or extra), f"asset inventory mismatch: missing={missing}, extra={extra}")
+
+
+def check_asset(name, content, entry):
+    require(len(content) == entry["bytes"] and sha256(content).hexdigest() == entry["sha256"],
+            f"asset size or SHA-256 mismatch: {name}")
+
+
+def check_source():
+    manifest = json.loads((ROOT / "release/public-sample.json").read_text(encoding="utf-8"))
+    entries = manifest["assets"]
+    expected = {entry["path"]: entry for entry in entries}
+    require(len(expected) == len(entries), "duplicate path in sample manifest")
+    paths = sorted(path for path in ASSETS.rglob("*") if path.is_file())
+    check_inventory((path.relative_to(ASSETS).as_posix() for path in paths), expected)
+    for path in paths:
+        name = path.relative_to(ASSETS).as_posix()
+        check_asset(name, path.read_bytes(), expected[name])
+
+    case = json.loads((ROOT / "benchmark/offline-source.json").read_text(encoding="utf-8"))
+    card = ElementTree.parse(ASSETS / CARD).getroot()
+    outcome = case["expected"]
+    require(manifest["catalog_version"] == case["catalog_version"] == card.get("catalog-version"),
+            "catalog version differs between manifest, card and benchmark")
+    require(card.get("id") == outcome["card_id"], "benchmark card ID differs")
+    require(case["question"] == card.findtext("question"), "benchmark example question differs")
+    sources = card.findall("source")
+    require(len(sources) == 1, "benchmark requires exactly one source")
+    require(sources[0].get("title") == outcome["source_title"], "benchmark source title differs")
+    require((sources[0].findtext("excerpt") or "").startswith(outcome["excerpt_starts_with"]),
+            "benchmark excerpt differs")
+    strings = ElementTree.parse(ROOT / "app/src/main/res/values/strings.xml").getroot()
+    labels = {
+        "reviewed": outcome["answer_label"],
+        "show_sources": outcome["source_button"],
+        "unhandled": case["unhandled_question"]["expected"],
+    }
+    for name, value in labels.items():
+        require(strings.findtext(f"string[@name='{name}']") == value, f"benchmark UI text differs: {name}")
+    print(f'{manifest["id"]} {manifest["version"]}: {len(expected)} assets and {case["id"]} verified')
+    return expected
+
+
+def check_package(path, expected):
+    with ZipFile(path) as archive:
+        names = [member.filename for member in archive.infolist() if not member.is_dir()]
+        require(len(set(names)) == len(names), f"{path.name}: duplicate archive entry")
+        if path.suffix == ".aab":
+            required = {"BundleConfig.pb", "base/manifest/AndroidManifest.xml", "base/dex/classes.dex"}
+            require(required.issubset(names), f"{path.name}: missing App Bundle manifest, configuration or code")
+            for name in names:
+                require(name == "BundleConfig.pb" or name.startswith(("base/", "META-INF/", "BUNDLE-METADATA/")),
+                        f"{path.name}: unexpected bundle module or file: {name}")
+            prefix = "base/assets/"
+            dex_directory = "base/dex/"
+        elif path.suffix == ".apk":
+            require("AndroidManifest.xml" in names and "classes.dex" in names,
+                    f"{path.name}: missing APK manifest or classes")
+            require("BundleConfig.pb" not in names, f"{path.name}: unexpected App Bundle metadata")
+            prefix = "assets/"
+            dex_directory = ""
+        else:
+            raise ValueError(f"expected an .apk or .aab file: {path.name}")
+        for name in names:
+            parts = name.split("/")
+            require(not ({"", ".", ".."}.intersection(parts) or "\\" in name), f"invalid package path: {name}")
+            if name.startswith(prefix):
+                continue
+            require("assets" not in parts[:-1], f"unexpected asset directory: {name}")
+            if name.lower().endswith(".dex"):
+                require(re.fullmatch(dex_directory + r"classes(?:[2-9]|[1-9]\d+)?\.dex", name),
+                        f"unexpected executable location: {name}")
+            require(not name.lower().endswith((".so", ".onnx", ".gguf", ".tflite", ".sqlite", ".db")),
+                    f"unexpected native library, model or database: {name}")
+        assets = [name[len(prefix):] for name in names if name.startswith(prefix)]
+        check_inventory(assets, expected)
+        for name in assets:
+            check_asset(name, archive.read(prefix + name), expected[name])
+    print(f"{path.name}: {len(assets)} verified assets; file SHA-256 {sha256(path.read_bytes()).hexdigest()}")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("packages", nargs="*", type=Path, metavar="APK_OR_AAB")
+    args = parser.parse_args()
+    try:
+        expected = check_source()
+        for path in args.packages:
+            check_package(path, expected)
+    except (OSError, ValueError, BadZipFile, KeyError, ElementTree.ParseError) as error:
+        sys.exit(f"Verification failed: {error}")
+
+
+if __name__ == "__main__":
+    main()
