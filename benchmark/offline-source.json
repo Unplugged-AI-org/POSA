@@ -1,0 +1,78 @@
+{
+  "id": "offline-source",
+  "question": "What basic items belong in an emergency supply kit?",
+  "catalog_version": "2026-11-14.1",
+  "sample_manifest": "release/public-sample.json",
+  "steps": [
+    "Open Ask on a fresh test installation with the reviewed-card catalog.",
+    "Enable airplane mode and verify Wi-Fi and mobile data are off.",
+    "Enter the question, tap Answer, then open Show sources (1)."
+  ],
+  "expected": {
+    "answer_label": "Reviewed",
+    "card_id": "kit.basic-supplies",
+    "source_button": "Show sources (1)",
+    "source_title": "Build A Kit",
+    "excerpt_starts_with": "To assemble your kit store items in airtight plastic bags"
+  },
+  "unhandled_question": {
+    "question": "Where can I refill my water bottle on this trail?",
+    "expected": "No reviewed answer matches this question. This installation has no additional source corpus. Try the emergency kit question."
+  },
+  "staged_run": {
+    "status": "pass",
+    "date": "2026-12-01",
+    "tester": "Codex via USB",
+    "source": {
+      "type": "clean export of the Git index before recording results",
+      "git_tree": "34489ff4192623617f637a8b321c859249b08b58",
+      "base_commit": "5185324a919eb651e8cad293802c3f6734d5a8a2"
+    },
+    "build": {
+      "command": "./gradlew :app:assembleDebug :app:testDebugUnitTest :app:lintDebug --offline",
+      "jdk": "JetBrains Runtime 21.0.10",
+      "jvm_tests_passed": 3,
+      "python_command": "python3 -B -m unittest discover -s scripts",
+      "package_verifier_tests_passed": 4,
+      "lint_issues": 0,
+      "verified_packaged_assets": 3
+    },
+    "apk": {
+      "application_id": "ai.unplugged.posa.debug",
+      "version_name": "0.1.0-preview.1-debug",
+      "version_code": 7,
+      "size_bytes": 2464290,
+      "sha256": "3e9f9a5d121cb0365403ca120a437a52a89c6f376ae3b8ecd4a635eec79242eb",
+      "installed_sha256_matches": true
+    },
+    "sample_id": "posa-emergency-kit-sample",
+    "sample_version": "2026-12-01.1",
+    "card_sha256": "36a583027d00892ad9c617099aa4c5731c60efc9d34cc7adbd8fa618ddec895f",
+    "device": "Pixel 7",
+    "android_version": "17",
+    "api_level": 37,
+    "starting_state": "Fresh USB install. Opened Ask from first-launch setup.",
+    "connectivity": {
+      "verified_at": ["before the first question", "after the fallback"],
+      "airplane_mode": "on",
+      "wifi": "off",
+      "mobile_data": "off",
+      "default_network": "none"
+    },
+    "observed": {
+      "answer_label": "Reviewed",
+      "source_button": "Show sources (1)",
+      "source_title": "Build A Kit",
+      "excerpt_starts_with": "To assemble your kit store items in airtight plastic bags",
+      "elapsed_seconds": 4.62,
+      "timing": "Host monotonic time from issuing the Answer tap to detecting the passage on screen, including the source tap and USB automation overhead.",
+      "unhandled_question": "Matched the expected fallback. The prior answer and source button cleared."
+    }
+  },
+  "public_run": {
+    "status": "unrun",
+    "reason": "The tested source is staged for review. A run from a published source commit is pending.",
+    "planned_device": "Pixel 7",
+    "planned_date": "2026-12-01"
+  }
+}

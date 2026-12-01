@@ -1,0 +1,6 @@
+POSA — Portable Offline Survival Assistant
+Copyright 2026 Unplugged AI
+
+Unplugged AI licenses its original emergency-kit card text and software under the Apache License, Version 2.0. List formatting has been adapted for display.
+
+Source excerpt: Ready.gov (FEMA), Build A Kit, https://www.ready.gov/kit.

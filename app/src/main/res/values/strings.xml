@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">POSA</string>
+    <string name="welcome_title">Portable Offline Survival Assistant</string>
+    <string name="welcome_body">The emergency supply kit guide is stored on this phone. Ask a question to read the guidance and check the original passage, even when you’re offline.</string>
+    <string name="open_ask">Open Ask</string>
+    <string name="ask">Ask</string>
+    <string name="question_label">Ask local sources</string>
+    <string name="use_example">Use emergency kit question</string>
+    <string name="answer">Answer</string>
+    <string name="reviewed">Reviewed</string>
+    <string name="unhandled">No reviewed answer matches this question. This installation has no additional source corpus. Try the emergency kit question.</string>
+    <string name="steps_format">%1$d. %2$s</string>
+    <string name="show_sources">Show sources (1)</string>
+    <string name="hide_sources">Hide sources</string>
+    <string name="sources_heading">Source excerpts and citations</string>
+    <string name="source_id">[S1]</string>
+    <string name="source_attribution">%1$s\n%2$s</string>
+</resources>

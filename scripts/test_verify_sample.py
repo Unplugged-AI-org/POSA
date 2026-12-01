@@ -1,0 +1,61 @@
+from contextlib import redirect_stdout
+from hashlib import sha256
+from io import StringIO
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+from zipfile import ZipFile
+
+from verify_sample import check_package
+
+
+class VerifyPackageTest(unittest.TestCase):
+    card = b"a synthetic sample"
+    expected = {"card.txt": {"bytes": len(card), "sha256": sha256(card).hexdigest()}}
+    packages = {
+        ".apk": ("assets/", ("AndroidManifest.xml", "classes.dex", "classes2.dex")),
+        ".aab": ("base/assets/", ("BundleConfig.pb", "base/manifest/AndroidManifest.xml", "base/dex/classes.dex")),
+    }
+
+    def verify(self, suffix, entries):
+        with TemporaryDirectory() as temp:
+            path = Path(temp) / ("test" + suffix)
+            with ZipFile(path, "w") as archive:
+                for name, data in entries.items():
+                    archive.writestr(name, data)
+            with redirect_stdout(StringIO()):
+                check_package(path, self.expected)
+
+    def entries(self, suffix):
+        prefix, metadata = self.packages[suffix]
+        return {**dict.fromkeys(metadata, b"metadata"), prefix + "card.txt": self.card}
+
+    def test_accepts_an_exact_sample_in_both_formats(self):
+        for suffix in self.packages:
+            with self.subTest(suffix=suffix):
+                self.verify(suffix, self.entries(suffix))
+
+    def test_rejects_missing_extra_or_altered_assets(self):
+        for suffix, (prefix, _) in self.packages.items():
+            for change in ("missing", "extra", "altered"):
+                with self.subTest(suffix=suffix, change=change):
+                    entries = self.entries(suffix)
+                    if change == "missing":
+                        del entries[prefix + "card.txt"]
+                    elif change == "extra":
+                        entries[prefix + "extra.txt"] = b"extra"
+                    else:
+                        entries[prefix + "card.txt"] = b"x" * len(self.card)
+                    with self.assertRaisesRegex(ValueError, "inventory mismatch|SHA-256 mismatch"):
+                        self.verify(suffix, entries)
+
+    def test_rejects_payloads_outside_the_bundle_sample(self):
+        for name in ("feature/dex/classes.dex", "assets/extra.txt", "base/root/assets/extra.txt",
+                     "base/res/raw/model.onnx", "base/lib/arm64-v8a/library.so", "base/root/other.dex"):
+            with self.subTest(name=name), self.assertRaisesRegex(ValueError, "unexpected"):
+                self.verify(".aab", {**self.entries(".aab"), name: b"extra"})
+
+    def test_rejects_mislabeled_packages(self):
+        for suffix, other_suffix in ((".apk", ".aab"), (".aab", ".apk")):
+            with self.subTest(suffix=suffix), self.assertRaisesRegex(ValueError, "missing"):
+                self.verify(suffix, self.entries(other_suffix))
