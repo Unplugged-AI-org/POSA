@@ -1,14 +1,21 @@
 <resources>
     <string name="app_name">POSA</string>
     <string name="welcome_title">Portable Offline Survival Assistant</string>
-    <string name="welcome_body">The emergency supply kit guide is stored on this phone. Ask a question to read the guidance and check the original passage, even when you’re offline.</string>
+    <string name="welcome_body">Search field guide cards by keyword, or try the reviewed emergency kit question. The cards and the emergency kit passage are stored on this phone.</string>
     <string name="open_ask">Open Ask</string>
     <string name="ask">Ask</string>
-    <string name="question_label">Ask local sources</string>
+    <string name="question_label">Search by keyword. Try shelter.</string>
     <string name="use_example">Use emergency kit question</string>
+    <string name="search">Search</string>
+    <string name="searching">Searching cards…</string>
+    <string name="back_to_results">Back to results</string>
+    <plurals name="matching_cards">
+        <item quantity="one">%d matching card</item>
+        <item quantity="other">%d matching cards</item>
+    </plurals>
     <string name="answer">Answer</string>
     <string name="reviewed">Reviewed</string>
-    <string name="unhandled">No reviewed answer matches this question. This installation has no additional source corpus. Try the emergency kit question.</string>
+    <string name="unhandled">No matching cards. Try another keyword.</string>
     <string name="steps_format">%1$d. %2$s</string>
     <string name="show_sources">Show sources (1)</string>
     <string name="hide_sources">Hide sources</string>

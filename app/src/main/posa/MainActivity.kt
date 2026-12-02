@@ -1,23 +1,39 @@
 package ai.unplugged.posa
 
 import android.app.Activity
+import android.app.Dialog
 import android.graphics.Rect
 import android.os.Build
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
 import android.view.View
+import android.view.ViewGroup
 import android.view.WindowInsets
+import android.view.inputmethod.EditorInfo
+import android.widget.BaseAdapter
 import android.widget.Button
 import android.widget.EditText
+import android.widget.ListView
 import android.widget.ScrollView
 import android.widget.TextView
+import java.util.concurrent.Executors
+import java.util.concurrent.Future
 
 class MainActivity : Activity() {
     private val catalog by lazy {
         ReviewedCatalog.load(assets.open(ReviewedCatalog.ASSET_PATH))
     }
+    private val guide by lazy {
+        assets.open(FieldGuide.ASSET_PATH).bufferedReader(Charsets.UTF_8).use { FieldGuide.fromJson(it.readText()) }
+    }
     private val preferences by lazy { getSharedPreferences("setup", MODE_PRIVATE) }
+    private val searchWorker = Executors.newSingleThreadExecutor()
+    private var searchTask: Future<*>? = null
+    private var searchRevision = 0
+    private var askHeader: ViewGroup? = null
+    private var detailDialog: Dialog? = null
+    private var detailCardId: String? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -38,7 +54,10 @@ class MainActivity : Activity() {
 
     private fun showPage(layout: Int) {
         setContentView(layout)
-        val page = findViewById<ScrollView>(R.id.page)
+        applyInsets(findViewById(R.id.page))
+    }
+
+    private fun applyInsets(page: View) {
         page.setOnApplyWindowInsetsListener { view, insets ->
             val edges = insets.getInsets(
                 WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout() or WindowInsets.Type.ime()
@@ -50,26 +69,91 @@ class MainActivity : Activity() {
     }
 
     private fun showAsk(state: Bundle?) {
-        showPage(R.layout.ask)
-        val question = findViewById<EditText>(R.id.question)
-        val answer = findViewById<Button>(R.id.answer)
-        val status = findViewById<TextView>(R.id.status)
-        val reviewedCard = findViewById<View>(R.id.reviewed_card)
-        val source = findViewById<View>(R.id.source)
-        val toggle = findViewById<Button>(R.id.toggle_sources)
+        val page = ListView(this).apply {
+            id = android.R.id.list
+            setItemsCanFocus(true)
+            setHeaderDividersEnabled(false)
+            // Search completes asynchronously. Restore the position after the ranked rows are present.
+            isSaveEnabled = false
+        }
+        val header = layoutInflater.inflate(R.layout.ask, page, false) as ViewGroup
+        askHeader = header
+        page.addHeaderView(header, null, false)
+        val results = ResultAdapter()
+        page.adapter = results
+        page.setOnItemClickListener { parent, _, position, _ ->
+            (parent.getItemAtPosition(position) as? FieldCard)?.let { openFieldCard(it) }
+        }
+        setContentView(page)
+        applyInsets(page)
+        val question = header.findViewById<EditText>(R.id.question)
+        val answer = header.findViewById<Button>(R.id.answer)
+        val status = header.findViewById<TextView>(R.id.status)
+        val reviewedCard = header.findViewById<View>(R.id.reviewed_card)
+        val source = header.findViewById<View>(R.id.source)
+        val toggle = header.findViewById<Button>(R.id.toggle_sources)
+
+        fun scrollToHeading(heading: View) {
+            page.post {
+                if (!heading.isAttachedToWindow) return@post
+                val bounds = Rect()
+                heading.getDrawingRect(bounds)
+                header.offsetDescendantRectToMyCoords(heading, bounds)
+                page.setSelectionFromTop(0, -bounds.top)
+            }
+        }
+
+        fun restorePosition(saved: Bundle) {
+            page.setSelectionFromTop(saved.getInt("first_result_row"), saved.getInt("first_result_offset"))
+        }
 
         fun showSource(expanded: Boolean) {
             source.visibility = if (expanded) View.VISIBLE else View.GONE
             toggle.setText(if (expanded) R.string.hide_sources else R.string.show_sources)
         }
 
-        fun showAnswer() {
-            val card = catalog.match(question.text.toString())
+        fun clearAnswer() {
+            searchRevision++
+            searchTask?.cancel(false)
+            results.show(emptyList())
+            status.visibility = View.GONE
+            reviewedCard.visibility = View.GONE
+            showSource(false)
+        }
+
+        fun showAnswer(restore: Bundle? = null) {
+            clearAnswer()
+            val query = question.text.toString()
             status.visibility = View.VISIBLE
-            status.setText(if (card == null) R.string.unhandled else R.string.reviewed)
-            if (card == null) return
-            bindCard(card)
-            reviewedCard.visibility = View.VISIBLE
+            val reviewed = catalog.match(query)
+            if (reviewed != null) {
+                status.setText(R.string.reviewed)
+                bindCard(header, reviewed)
+                reviewedCard.visibility = View.VISIBLE
+                showSource(restore?.getBoolean("expanded") == true)
+                if (restore == null) scrollToHeading(status) else restorePosition(restore)
+                return
+            }
+
+            status.setText(R.string.searching)
+            val revision = searchRevision
+            searchTask = searchWorker.submit {
+                val found = guide.search(query)
+                runOnUiThread {
+                    if (revision != searchRevision || isDestroyed || isFinishing) return@runOnUiThread
+                    results.show(found)
+                    status.text = if (found.isEmpty()) getString(R.string.unhandled)
+                        else resources.getQuantityString(R.plurals.matching_cards, found.size, found.size)
+                    if (restore == null) {
+                        scrollToHeading(status)
+                    } else {
+                        restorePosition(restore)
+                        found.firstOrNull { it.id == restore.getString("detail") }?.let {
+                            openFieldCard(it, restore.getInt("detail_scroll"))
+                        }
+                    }
+                }
+            }
         }
 
         question.addTextChangedListener(object : TextWatcher {
@@ -77,38 +161,75 @@ class MainActivity : Activity() {
             override fun afterTextChanged(s: Editable?) {}
             override fun onTextChanged(s: CharSequence, start: Int, before: Int, count: Int) {
                 answer.isEnabled = s.isNotBlank()
-                status.visibility = View.GONE
-                reviewedCard.visibility = View.GONE
-                showSource(false)
+                answer.setText(if (catalog.match(s.toString()) == null) R.string.search else R.string.answer)
+                clearAnswer()
             }
         })
-        findViewById<Button>(R.id.example).setOnClickListener {
+        header.findViewById<Button>(R.id.example).setOnClickListener {
             question.setText(catalog.exampleQuestion)
             question.setSelection(question.length())
         }
         answer.setOnClickListener {
             window.insetsController?.hide(WindowInsets.Type.ime())
             question.clearFocus()
-            showSource(false)
             showAnswer()
-            scrollToHeading(status)
+        }
+        question.setOnEditorActionListener { _, action, _ ->
+            if (action == EditorInfo.IME_ACTION_SEARCH && answer.isEnabled) answer.performClick() else false
         }
         toggle.setOnClickListener {
             val expand = source.visibility != View.VISIBLE
             showSource(expand)
             if (expand) scrollToHeading(source)
         }
-
         question.setText(state?.getString("question").orEmpty())
-        if (state?.getBoolean("submitted") == true) {
-            showAnswer()
-            showSource(state.getBoolean("expanded"))
+        if (state?.getBoolean("submitted") == true) showAnswer(state)
+    }
+
+    private inner class ResultAdapter : BaseAdapter() {
+        private var cards = emptyList<FieldCard>()
+
+        fun show(newCards: List<FieldCard>) {
+            if (cards.isEmpty() && newCards.isEmpty()) return
+            cards = newCards
+            notifyDataSetChanged()
+        }
+
+        override fun getCount() = cards.size
+        override fun getItem(position: Int) = cards[position]
+        override fun getItemId(position: Int) = position.toLong()
+
+        override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
+            val row = convertView ?: layoutInflater.inflate(R.layout.field_result, parent, false)
+            val card = getItem(position)
+            row.findViewById<TextView>(R.id.result_title).text = card.title
+            row.findViewById<TextView>(R.id.result_preview).text = card.summary
+            return row
         }
     }
 
-    private fun bindCard(card: ReviewedCard) {
-        findViewById<TextView>(R.id.card_title).text = card.title
-        findViewById<TextView>(R.id.card_body).text = buildString {
+    private fun openFieldCard(card: FieldCard, scrollY: Int = 0) {
+        val dialog = Dialog(this, R.style.PosaTheme)
+        dialog.setContentView(R.layout.field_detail)
+        val page = dialog.findViewById<ScrollView>(R.id.page)
+        applyInsets(page)
+        dialog.setTitle(card.title)
+        dialog.findViewById<TextView>(R.id.field_title).text = card.title
+        dialog.findViewById<TextView>(R.id.field_body).text = card.body
+        dialog.findViewById<Button>(R.id.back_to_results).setOnClickListener { dialog.dismiss() }
+        dialog.setOnDismissListener {
+            detailCardId = null
+            detailDialog = null
+        }
+        detailCardId = card.id
+        detailDialog = dialog
+        dialog.show()
+        if (scrollY > 0) page.post { page.scrollTo(0, scrollY) }
+    }
+
+    private fun bindCard(header: View, card: ReviewedCard) {
+        header.findViewById<TextView>(R.id.card_title).text = card.title
+        header.findViewById<TextView>(R.id.card_body).text = buildString {
             append(card.summary)
             append(' ')
             append(getString(R.string.source_id))
@@ -118,28 +239,30 @@ class MainActivity : Activity() {
             }
         }
         val source = card.source
-        findViewById<TextView>(R.id.source_title).text = source.title
-        findViewById<TextView>(R.id.source_section).text = source.section
-        findViewById<TextView>(R.id.source_excerpt).text = source.excerpt
-        findViewById<TextView>(R.id.source_attribution).text =
+        header.findViewById<TextView>(R.id.source_title).text = source.title
+        header.findViewById<TextView>(R.id.source_section).text = source.section
+        header.findViewById<TextView>(R.id.source_excerpt).text = source.excerpt
+        header.findViewById<TextView>(R.id.source_attribution).text =
             getString(R.string.source_attribution, source.publisher, source.url)
-    }
-
-    private fun scrollToHeading(heading: View) {
-        val page = findViewById<ScrollView>(R.id.page)
-        heading.post {
-            val bounds = Rect()
-            heading.getDrawingRect(bounds)
-            page.offsetDescendantRectToMyCoords(heading, bounds)
-            page.smoothScrollTo(0, bounds.top - page.paddingTop)
-        }
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
-        val question = findViewById<EditText>(R.id.question) ?: return
+        val header = askHeader ?: return
+        val page = findViewById<ListView>(android.R.id.list)
+        val question = header.findViewById<EditText>(R.id.question)
         outState.putString("question", question.text.toString())
-        outState.putBoolean("submitted", findViewById<View>(R.id.status).visibility == View.VISIBLE)
-        outState.putBoolean("expanded", findViewById<View>(R.id.source).visibility == View.VISIBLE)
+        outState.putBoolean("submitted", header.findViewById<View>(R.id.status).visibility == View.VISIBLE)
+        outState.putBoolean("expanded", header.findViewById<View>(R.id.source).visibility == View.VISIBLE)
+        outState.putInt("first_result_row", page.firstVisiblePosition)
+        outState.putInt("first_result_offset", (page.getChildAt(0)?.top ?: page.paddingTop) - page.paddingTop)
+        outState.putString("detail", detailCardId)
+        outState.putInt("detail_scroll", detailDialog?.findViewById<ScrollView>(R.id.page)?.scrollY ?: 0)
+    }
+
+    override fun onDestroy() {
+        detailDialog?.dismiss()
+        searchWorker.shutdownNow()
+        super.onDestroy()
     }
 }

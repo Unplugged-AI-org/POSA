@@ -1,0 +1,8 @@
+General Survival Skills
+Copyright 2026 Unplugged AI
+
+Unplugged AI licenses its original card text and its contributions to this collection under the Apache License, Version 2.0. See LICENSE.txt. Retain applicable attribution and notices when redistributing the pack and identify changes as required by the license.
+
+Third-party material is subject to its own terms. Preserve the source links, citations, and license notices in individual cards. The Wilderness Basics collection credits the National Park Service and USDA Forest Service. See https://www.nps.gov/articles/10essentials.htm and the individual cards for sources. Reviewed answers list their references in the card body. Evidence cards carry their credits in the card metadata.
+
+This edition selects numbered cards from General Survival Skills 2.0, reformats their Markdown for offline display and search, and edits some wording and section references.

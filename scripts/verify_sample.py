@@ -32,6 +32,21 @@ def check_asset(name, content, entry):
             f"asset size or SHA-256 mismatch: {name}")
 
 
+def check_field_guide(cards, metadata):
+    require(isinstance(cards, list) and cards, "field guide must contain cards")
+    require(len(cards) == metadata["card_count"], "field guide card count differs")
+    required = ("id", "title", "body", "summary")
+    ids = set()
+    for card in cards:
+        require(isinstance(card, dict) and all(
+            isinstance(card.get(key), str) and card[key].strip() for key in required
+        ), "field guide card has missing text")
+        require(not {"credit", "reviewStatus"}.intersection(card),
+                "unexpected per-card credit or review label")
+        require(card["id"] not in ids, f"duplicate field guide ID: {card['id']}")
+        ids.add(card["id"])
+
+
 def check_source():
     manifest = json.loads((ROOT / "release/public-sample.json").read_text(encoding="utf-8"))
     entries = manifest["assets"]
@@ -44,6 +59,10 @@ def check_source():
         check_asset(name, path.read_bytes(), expected[name])
 
     case = json.loads((ROOT / "benchmark/offline-source.json").read_text(encoding="utf-8"))
+    search = json.loads((ROOT / "benchmark/offline-keyword.json").read_text(encoding="utf-8"))
+    guide = manifest["field_guide"]
+    require(guide["path"] == search["catalog_asset"], "field guide path differs from the benchmark")
+    check_field_guide(json.loads((ASSETS / guide["path"]).read_text(encoding="utf-8")), guide)
     card = ElementTree.parse(ASSETS / CARD).getroot()
     outcome = case["expected"]
     require(manifest["catalog_version"] == case["catalog_version"] == card.get("catalog-version"),
@@ -59,11 +78,12 @@ def check_source():
     labels = {
         "reviewed": outcome["answer_label"],
         "show_sources": outcome["source_button"],
-        "unhandled": case["unhandled_question"]["expected"],
+        "unhandled": search["unmatched"]["expected"],
     }
     for name, value in labels.items():
         require(strings.findtext(f"string[@name='{name}']") == value, f"benchmark UI text differs: {name}")
-    print(f'{manifest["id"]} {manifest["version"]}: {len(expected)} assets and {case["id"]} verified')
+    print(f'{manifest["id"]} {manifest["version"]}: {len(expected)} assets, '
+          f'{guide["card_count"]} field cards, {case["id"]} and {search["id"]} verified')
     return expected
 
 
