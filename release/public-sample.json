@@ -1,6 +1,6 @@
 {
-  "id": "posa-emergency-kit-sample",
-  "version": "2026-12-01.1",
+  "id": "posa-offline-ask",
+  "version": "2026-12-02.2",
   "catalog_version": "2026-11-14.1",
   "assets": [
     {
@@ -9,6 +9,18 @@
       "source": "https://www.ready.gov/kit",
       "bytes": 1942,
       "sha256": "36a583027d00892ad9c617099aa4c5731c60efc9d34cc7adbd8fa618ddec895f"
+    },
+    {
+      "path": "cards/field-guide.json",
+      "attribution": "Unplugged AI, General Survival Skills v2.0. See the bundled pack notice and license.",
+      "bytes": 1868524,
+      "sha256": "3f33916bfb4e6bd3c6530dacfd2c5592a909b047edb2e76c2d6c104801695c4c"
+    },
+    {
+      "path": "notices/GENERAL-SURVIVAL-NOTICE.txt",
+      "attribution": "Unplugged AI, General Survival Skills v2.0. See the bundled pack notice and license.",
+      "bytes": 914,
+      "sha256": "c5d69bdfc464c04a1c1501d1cb563688b740f31b087ebc2efa127ef7746c6b24"
     },
     {
       "path": "notices/LICENSE.txt",
@@ -23,5 +35,12 @@
       "bytes": 306,
       "sha256": "049d0eb18474baf95ce84ac62b231eef6b1be2346f3b44ca396d4988e098c534"
     }
-  ]
+  ],
+  "field_guide": {
+    "name": "General Survival Skills",
+    "source_pack_version": "2.0",
+    "source_card_count": 817,
+    "card_count": 808,
+    "path": "cards/field-guide.json"
+  }
 }

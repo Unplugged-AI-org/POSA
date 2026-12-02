@@ -22,7 +22,7 @@
   "staged_run": {
     "status": "pass",
     "date": "2026-12-01",
-    "tester": "Codex via USB",
+    "tester": "Automated Android UI test over USB",
     "source": {
       "type": "clean export of the Git index before recording results",
       "git_tree": "34489ff4192623617f637a8b321c859249b08b58",

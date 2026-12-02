@@ -1,128 +1,123 @@
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@id/page"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:fillViewport="true">
-    <LinearLayout
+    android:layout_height="wrap_content"
+    android:focusableInTouchMode="true"
+    android:orientation="vertical"
+    android:padding="24dp">
+    <TextView
+        style="@style/PageTitle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:focusableInTouchMode="true"
+        android:text="@string/ask" />
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:labelFor="@+id/question"
+        android:text="@string/question_label"
+        android:textSize="16sp" />
+    <EditText
+        android:id="@id/question"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="start|center_vertical"
+        android:importantForAutofill="no"
+        android:imeOptions="actionSearch"
+        android:inputType="text"
+        android:maxLength="500"
+        android:minHeight="48dp"
+        android:singleLine="true"
+        android:saveEnabled="false" />
+    <Button
+        android:id="@+id/example"
+        style="@style/TextButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/use_example" />
+    <Button
+        android:id="@+id/answer"
+        style="@style/PrimaryButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:enabled="false"
+        android:text="@string/search" />
+    <TextView
+        android:id="@+id/status"
+        style="@style/SectionTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:accessibilityLiveRegion="polite"
+        android:textColor="@color/forest"
+        android:visibility="gone" />
+    <LinearLayout
+        android:id="@+id/reviewed_card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="24dp">
+        android:visibility="gone">
         <TextView
-            style="@style/PageTitle"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/ask" />
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:labelFor="@+id/question"
-            android:text="@string/question_label"
-            android:textSize="16sp" />
-        <EditText
-            android:id="@id/question"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="start|center_vertical"
-            android:importantForAutofill="no"
-            android:inputType="textCapSentences|textMultiLine"
-            android:maxLength="500"
-            android:maxLines="5"
-            android:minLines="2"
-            android:saveEnabled="false" />
-        <Button
-            android:id="@+id/example"
-            style="@style/TextButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/use_example" />
-        <Button
-            android:id="@+id/answer"
-            style="@style/PrimaryButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:enabled="false"
-            android:text="@string/answer" />
-        <TextView
-            android:id="@+id/status"
+            android:id="@+id/card_title"
             style="@style/SectionTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:accessibilityLiveRegion="polite"
-            android:textColor="@color/forest"
-            android:visibility="gone" />
-        <LinearLayout
-            android:id="@+id/reviewed_card"
+            android:layout_marginTop="8dp" />
+        <TextView
+            android:id="@+id/card_body"
+            style="@style/BodyText"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" />
+        <Button
+            android:id="@+id/toggle_sources"
+            style="@style/TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/show_sources" />
+        <LinearLayout
+            android:id="@+id/source"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="#EAE8DF"
             android:orientation="vertical"
+            android:padding="16dp"
             android:visibility="gone">
             <TextView
-                android:id="@+id/card_title"
                 style="@style/SectionTitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp" />
+                android:text="@string/sources_heading" />
             <TextView
-                android:id="@+id/card_body"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:text="@string/source_id"
+                android:textColor="@color/forest" />
+            <TextView
+                android:id="@+id/source_title"
+                style="@style/SectionTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+            <TextView
+                android:id="@+id/source_section"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+            <TextView
+                android:id="@+id/source_excerpt"
                 style="@style/BodyText"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp" />
-            <Button
-                android:id="@+id/toggle_sources"
-                style="@style/TextButton"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="@string/show_sources" />
-            <LinearLayout
-                android:id="@+id/source"
+                android:layout_marginTop="12dp"
+                android:textIsSelectable="true" />
+            <TextView
+                android:id="@+id/source_attribution"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:background="#EAE8DF"
-                android:orientation="vertical"
-                android:padding="16dp"
-                android:visibility="gone">
-                <TextView
-                    style="@style/SectionTitle"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/sources_heading" />
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="18dp"
-                    android:text="@string/source_id"
-                    android:textColor="@color/forest" />
-                <TextView
-                    android:id="@+id/source_title"
-                    style="@style/SectionTitle"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content" />
-                <TextView
-                    android:id="@+id/source_section"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content" />
-                <TextView
-                    android:id="@+id/source_excerpt"
-                    style="@style/BodyText"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:textIsSelectable="true" />
-                <TextView
-                    android:id="@+id/source_attribution"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:textIsSelectable="true" />
-            </LinearLayout>
+                android:layout_marginTop="12dp"
+                android:textIsSelectable="true" />
         </LinearLayout>
     </LinearLayout>
-</ScrollView>
+</LinearLayout>

@@ -1,0 +1,24 @@
+{
+  "id": "offline-keyword",
+  "version": "2026-12-02.2",
+  "catalog_asset": "cards/field-guide.json",
+  "steps": [
+    "Install the APK on a phone running Android 12 or later. Record whether this is a fresh install or an upgrade.",
+    "Open Ask in airplane mode with Wi-Fi and mobile data off.",
+    "Search for shelter. Open the first result and read the full card.",
+    "Return to the list. Scroll past the fifth match, open a card, and check that Back returns to the same position. Continue scrolling to the last match.",
+    "Scroll back to the search field and submit the unrelated term. Check that the previous results cleared.",
+    "Use the emergency-kit example, tap Answer, then Show sources (1) and read Build A Kit."
+  ],
+  "search": {
+    "query": "shelter",
+    "expected": "All matching cards appear in one ranked, scrollable list, each with a title and preview. The first result opens an offline shelter card.",
+    "first_card_id": "0821",
+    "first_card_title": "Assess your shelter needs and prepare a campsite"
+  },
+  "unmatched": {
+    "query": "xylophonicquasar",
+    "expected": "No matching cards. Try another keyword."
+  },
+  "reviewed_regression": "offline-source"
+}

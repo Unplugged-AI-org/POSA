@@ -6,7 +6,23 @@ from tempfile import TemporaryDirectory
 import unittest
 from zipfile import ZipFile
 
-from verify_sample import check_package
+from verify_sample import check_field_guide, check_package
+
+
+class FieldGuideInventoryTest(unittest.TestCase):
+    card = {"id": "camp", "title": "Camp checklist", "body": "Pack a map.", "summary": "camp maps"}
+
+    def test_checks_card_count_and_unique_ids(self):
+        check_field_guide([self.card], {"card_count": 1})
+        with self.assertRaisesRegex(ValueError, "count differs"):
+            check_field_guide([self.card], {"card_count": 2})
+        with self.assertRaisesRegex(ValueError, "duplicate"):
+            check_field_guide([self.card, self.card], {"card_count": 2})
+
+    def test_rejects_credit_or_review_fields_in_cards(self):
+        for field in ("credit", "reviewStatus"):
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "unexpected per-card"):
+                check_field_guide([{**self.card, field: "test"}], {"card_count": 1})
 
 
 class VerifyPackageTest(unittest.TestCase):

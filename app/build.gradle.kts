@@ -20,8 +20,8 @@ android {
         applicationId = "ai.unplugged.posa"
         minSdk = 31
         targetSdk = 36
-        versionCode = 7
-        versionName = "0.1.0-preview.1"
+        versionCode = 8
+        versionName = "0.1.0-preview.2"
     }
 
     signingConfigs {
@@ -77,6 +77,7 @@ val verifyPublicSample by tasks.registering(Exec::class) {
         rootProject.file("scripts/verify_sample.py"),
         rootProject.file("release/public-sample.json"),
         rootProject.file("benchmark/offline-source.json"),
+        rootProject.file("benchmark/offline-keyword.json"),
         file("src/main/res/values/strings.xml"),
     )
     inputs.dir("src/main/assets")
