@@ -1,0 +1,27 @@
+{
+  "format": 1,
+  "corpus_sha256": "3f33916bfb4e6bd3c6530dacfd2c5592a909b047edb2e76c2d6c104801695c4c",
+  "encoder": {
+    "id": "intfloat/e5-small-v2",
+    "revision": "ffb93f3bd4047442299a41ebb6fa998a38507c52",
+    "weights": "model.onnx",
+    "weights_sha256": "4b8205be2a3c5fc53c6534d76a2012064f7309c162b806f2889c6ec8ec4fdcba",
+    "tokenizer_sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+    "output": "last_hidden_state",
+    "precision": "FP32",
+    "pooling": "attention-masked mean",
+    "query_prefix": "query: ",
+    "document_prefix": "passage: ",
+    "runtime": "ONNX Runtime CPU",
+    "max_tokens": 512,
+    "threads": 2,
+    "versions": {
+      "numpy": "1.26.4",
+      "onnxruntime": "1.22.0",
+      "tokenizers": "0.19.1"
+    }
+  },
+  "batch_size": 8,
+  "body_words": 128,
+  "index_sha256": "073d7f29e79930f4c04cb84321259f1c57c583f1f8c4f40fa6efe8a53f7e145d"
+}

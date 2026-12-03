@@ -20,6 +20,10 @@ The app requests no network permission. The APK includes everything needed for t
 - **Why start with one sourced answer?** If POSA suggests what to pack, you should be able to read where that guidance came from and judge it for yourself. One question with a known source gives everyone the same first test.
 - **Why build in public?** We want anyone to be able to build the same app, repeat the check on their phone, and point us to a passage that needs correcting.
 
+## Compare card retrieval models
+
+POSA’s public retrieval benchmark pairs the 808 preview cards with 100 labeled questions and five additional queries that the collection cannot answer. On a physical Pixel 7, Snowflake placed an accepted card in the first three results on all 100 answerable questions. Granite had the fastest warm median at 9.38 ms. Reproduce a baseline, try a different model, or post a run from your device. [Hugging Face dataset](https://huggingface.co/datasets/UnpluggedAI/posa-retrieval-bench) · [Pixel 7 results](benchmark/retrieval/device-results/README.md#physical-google-pixel-7) · [Contributor guide](benchmark/CONTRIBUTING.md) · [Device testing](benchmark/DEVICE_TESTING.md)
+
 ## Build and install
 
 Use JDK 17 or 21, Python 3.9 or later, and the Android SDK with platform 36, Build Tools 35.0.0 and Platform Tools. Set `JAVA_HOME` to the JDK and `ANDROID_HOME` to the SDK. The Gradle wrapper downloads Gradle 8.14.3 and the build plugins on the first build.

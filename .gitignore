@@ -13,3 +13,7 @@ local.properties
 *.apk
 *.aab
 .DS_Store
+__pycache__/
+
+# Frozen vector indexes are distributed with the Hugging Face benchmark release.
+/benchmark/retrieval/indexes/*.npz

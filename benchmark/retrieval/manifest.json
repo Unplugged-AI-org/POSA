@@ -1,0 +1,31 @@
+{
+  "edition": "0.1.0",
+  "catalog": {
+    "name": "General Survival Skills",
+    "source_pack_version": "2.0",
+    "git_commit": "ddf1378abf346fc5404f0661b2de69fae46619a3",
+    "release": "v0.1.0-preview.2"
+  },
+  "inputs": {
+    "corpus": {
+      "path": "app/src/main/assets/cards/field-guide.json",
+      "rows": 808,
+      "sha256": "3f33916bfb4e6bd3c6530dacfd2c5592a909b047edb2e76c2d6c104801695c4c"
+    },
+    "questions": {
+      "path": "benchmark/retrieval/data/questions.jsonl",
+      "rows": 100,
+      "sha256": "f94c139cca55e1813636650108ecd7d7bfd5756cbfa33c8e3b115833911e87a3"
+    },
+    "no_answer": {
+      "path": "benchmark/retrieval/data/no-answer.jsonl",
+      "rows": 5,
+      "sha256": "40202798a7b842c1c399df3dad5dd79ebc925b0d3b2b99a98a1890e6908709ac"
+    }
+  },
+  "groups": {
+    "topic": 50,
+    "detail": 50,
+    "no_answer": 5
+  }
+}

@@ -1,0 +1,612 @@
+{
+  "schema_version": 1,
+  "dataset_edition": "0.1.0",
+  "method": "keyword",
+  "inputs": {
+    "corpus_sha256": "3f33916bfb4e6bd3c6530dacfd2c5592a909b047edb2e76c2d6c104801695c4c",
+    "queries_sha256": "f94c139cca55e1813636650108ecd7d7bfd5756cbfa33c8e3b115833911e87a3",
+    "negatives_sha256": "40202798a7b842c1c399df3dad5dd79ebc925b0d3b2b99a98a1890e6908709ac"
+  },
+  "settings": {
+    "id": "FieldGuide.kt",
+    "revision": "ddf1378abf346fc5404f0661b2de69fae46619a3",
+    "runtime": "Python port",
+    "no_match_rule": "empty unless every non-stopword matches"
+  },
+  "source_sha256": {
+    "run.py": "4acf6c3708af0ed04b0227b43b96bff78f5fb8ac5c5685e0327e1c8af3349455",
+    "score.py": "fc69f785eb39d29b73c574d066d663091c9233852d9ecab40ae101e9dffaea73",
+    "keyword_search.py": "6212672592be92106c74b213761d3ee29e221ef8b9ac58ef51fead9a5a927ff1",
+    "embeddings.py": "0bf52efc64eb171421a08c0470d0dccbe7503e779bc8affa158f05bcbc29bf9a"
+  },
+  "environment": {
+    "platform": "macOS-26.1-arm64-arm-64bit",
+    "architecture": "arm64",
+    "processor": "Apple M1",
+    "python": "3.10.13",
+    "logical_cpu_count": 8
+  },
+  "measurements": {
+    "host": {
+      "model_download_bytes": 0,
+      "index_file_bytes": null,
+      "index_format": "in-memory field term counts",
+      "scope": "one host call per scored query; encoding plus ranking after model/index setup",
+      "first_query_after_setup_ms": 0.9235,
+      "warm_count": 104,
+      "warm_median_ms": 0.6831499999999999,
+      "warm_p95_ms": 1.2444,
+      "p95_method": "nearest rank",
+      "peak_search_rss_bytes": 50511872,
+      "rss_method": "process RSS sampled every 20 ms during scored queries"
+    },
+    "pixel_7": null
+  },
+  "predictions": [
+    {
+      "id": "q01",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.9235
+    },
+    {
+      "id": "q02",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.7635
+    },
+    {
+      "id": "q03",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.7032
+    },
+    {
+      "id": "q04",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.8263
+    },
+    {
+      "id": "q05",
+      "ranked_card_ids": [],
+      "host_search_ms": 1.3203
+    },
+    {
+      "id": "q06",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.884
+    },
+    {
+      "id": "q07",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.7055
+    },
+    {
+      "id": "q08",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.7311
+    },
+    {
+      "id": "q09",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.7248
+    },
+    {
+      "id": "q10",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.6382
+    },
+    {
+      "id": "q11",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.7186
+    },
+    {
+      "id": "q12",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.6104
+    },
+    {
+      "id": "q13",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.667
+    },
+    {
+      "id": "q14",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.6156
+    },
+    {
+      "id": "q15",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.5905
+    },
+    {
+      "id": "q16",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.611
+    },
+    {
+      "id": "q17",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.5832
+    },
+    {
+      "id": "q18",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.6318
+    },
+    {
+      "id": "q19",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.599
+    },
+    {
+      "id": "q20",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.6579
+    },
+    {
+      "id": "q21",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.7995
+    },
+    {
+      "id": "q22",
+      "ranked_card_ids": [],
+      "host_search_ms": 1.059
+    },
+    {
+      "id": "q23",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.7449
+    },
+    {
+      "id": "q24",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.675
+    },
+    {
+      "id": "q25",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.6463
+    },
+    {
+      "id": "q26",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.6939
+    },
+    {
+      "id": "q27",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.7203
+    },
+    {
+      "id": "q28",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.7751
+    },
+    {
+      "id": "q29",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.674
+    },
+    {
+      "id": "q30",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.7342
+    },
+    {
+      "id": "q31",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.6192
+    },
+    {
+      "id": "q32",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.614
+    },
+    {
+      "id": "q33",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.6404
+    },
+    {
+      "id": "q34",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.6198
+    },
+    {
+      "id": "q35",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.651
+    },
+    {
+      "id": "q36",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.6205
+    },
+    {
+      "id": "q37",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.6953
+    },
+    {
+      "id": "q38",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.8927
+    },
+    {
+      "id": "q39",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.7235
+    },
+    {
+      "id": "q40",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.6063
+    },
+    {
+      "id": "q41",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.7252
+    },
+    {
+      "id": "q42",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.812
+    },
+    {
+      "id": "q43",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.608
+    },
+    {
+      "id": "q44",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.6372
+    },
+    {
+      "id": "q45",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.6267
+    },
+    {
+      "id": "q46",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.7212
+    },
+    {
+      "id": "q47",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.6175
+    },
+    {
+      "id": "q48",
+      "ranked_card_ids": [],
+      "host_search_ms": 1.2697
+    },
+    {
+      "id": "q49",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.6855
+    },
+    {
+      "id": "q50",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.7604
+    },
+    {
+      "id": "q51",
+      "ranked_card_ids": [],
+      "host_search_ms": 1.3122
+    },
+    {
+      "id": "q52",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.7657
+    },
+    {
+      "id": "q53",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.7395
+    },
+    {
+      "id": "q54",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.6796
+    },
+    {
+      "id": "q55",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.6799
+    },
+    {
+      "id": "q56",
+      "ranked_card_ids": [],
+      "host_search_ms": 1.3187
+    },
+    {
+      "id": "q57",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.75
+    },
+    {
+      "id": "q58",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.641
+    },
+    {
+      "id": "q59",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.6129
+    },
+    {
+      "id": "q60",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.6378
+    },
+    {
+      "id": "q61",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.6767
+    },
+    {
+      "id": "q62",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.6717
+    },
+    {
+      "id": "q63",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.6269
+    },
+    {
+      "id": "q64",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.7301
+    },
+    {
+      "id": "q65",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.6622
+    },
+    {
+      "id": "q66",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.6407
+    },
+    {
+      "id": "q67",
+      "ranked_card_ids": [],
+      "host_search_ms": 1.1173
+    },
+    {
+      "id": "q68",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.6528
+    },
+    {
+      "id": "q69",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.7099
+    },
+    {
+      "id": "q70",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.6239
+    },
+    {
+      "id": "q71",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.6848
+    },
+    {
+      "id": "q72",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.8898
+    },
+    {
+      "id": "q73",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.7242
+    },
+    {
+      "id": "q74",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.6135
+    },
+    {
+      "id": "q75",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.69
+    },
+    {
+      "id": "q76",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.6155
+    },
+    {
+      "id": "q77",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.6802
+    },
+    {
+      "id": "q78",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.693
+    },
+    {
+      "id": "q79",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.6104
+    },
+    {
+      "id": "q80",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.6129
+    },
+    {
+      "id": "q81",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.7192
+    },
+    {
+      "id": "q82",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.6411
+    },
+    {
+      "id": "q83",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.6047
+    },
+    {
+      "id": "q84",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.6484
+    },
+    {
+      "id": "q85",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.8098
+    },
+    {
+      "id": "q86",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.5893
+    },
+    {
+      "id": "q87",
+      "ranked_card_ids": [],
+      "host_search_ms": 1.2444
+    },
+    {
+      "id": "q88",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.6633
+    },
+    {
+      "id": "q89",
+      "ranked_card_ids": [],
+      "host_search_ms": 1.0348
+    },
+    {
+      "id": "q90",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.6321
+    },
+    {
+      "id": "q91",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.6088
+    },
+    {
+      "id": "q92",
+      "ranked_card_ids": [],
+      "host_search_ms": 1.3985
+    },
+    {
+      "id": "q93",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.8575
+    },
+    {
+      "id": "q94",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.7157
+    },
+    {
+      "id": "q95",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.7285
+    },
+    {
+      "id": "q96",
+      "ranked_card_ids": [],
+      "host_search_ms": 1.2009
+    },
+    {
+      "id": "q97",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.6227
+    },
+    {
+      "id": "q98",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.6612
+    },
+    {
+      "id": "q99",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.77
+    },
+    {
+      "id": "q100",
+      "ranked_card_ids": [],
+      "host_search_ms": 1.0283
+    },
+    {
+      "id": "n01",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.7608
+    },
+    {
+      "id": "n02",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.6354
+    },
+    {
+      "id": "n03",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.959
+    },
+    {
+      "id": "n04",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.8204
+    },
+    {
+      "id": "n05",
+      "ranked_card_ids": [],
+      "host_search_ms": 0.6815
+    }
+  ],
+  "examples": [
+    {
+      "query": "shelter",
+      "ranked_card_ids": [
+        "0821",
+        "0690",
+        "0721"
+      ]
+    },
+    {
+      "query": "Where should I pitch camp tonight?",
+      "ranked_card_ids": []
+    },
+    {
+      "query": "xylophonicquasar",
+      "ranked_card_ids": []
+    }
+  ],
+  "scores": {
+    "overall": {
+      "total": 100,
+      "top1_hits": 0,
+      "top3_hits": 0
+    },
+    "topic": {
+      "total": 50,
+      "top1_hits": 0,
+      "top3_hits": 0
+    },
+    "detail": {
+      "total": 50,
+      "top1_hits": 0,
+      "top3_hits": 0
+    },
+    "no_answer": {
+      "total": 5,
+      "correct_empty": 5,
+      "false_returns": 0
+    }
+  }
+}

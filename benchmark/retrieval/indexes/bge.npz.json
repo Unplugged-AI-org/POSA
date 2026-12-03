@@ -1,0 +1,26 @@
+{
+  "format": 1,
+  "corpus_sha256": "3f33916bfb4e6bd3c6530dacfd2c5592a909b047edb2e76c2d6c104801695c4c",
+  "encoder": {
+    "id": "BAAI/bge-small-en-v1.5",
+    "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "weights": "onnx/model.onnx",
+    "weights_sha256": "828e1496d7fabb79cfa4dcd84fa38625c0d3d21da474a00f08db0f559940cf35",
+    "tokenizer_sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+    "output": "last_hidden_state",
+    "precision": "FP32",
+    "runtime": "ONNX Runtime CPU",
+    "pooling": "CLS",
+    "max_tokens": 512,
+    "query_prefix": "Represent this sentence for searching relevant passages: ",
+    "threads": 2,
+    "versions": {
+      "numpy": "1.26.4",
+      "onnxruntime": "1.22.0",
+      "tokenizers": "0.19.1"
+    }
+  },
+  "batch_size": 8,
+  "body_words": 128,
+  "index_sha256": "08ae81ecddf2ebb2718959af2b61189b88ad68cd201558433d065212becbbf0f"
+}
