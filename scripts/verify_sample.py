@@ -47,16 +47,20 @@ def check_field_guide(cards, metadata):
         ids.add(card["id"])
 
 
-def check_source():
-    manifest = json.loads((ROOT / "release/public-sample.json").read_text(encoding="utf-8"))
+def check_source(manifest, generated_assets=None):
     entries = manifest["assets"]
     expected = {entry["path"]: entry for entry in entries}
     require(len(expected) == len(entries), "duplicate path in sample manifest")
-    paths = sorted(path for path in ASSETS.rglob("*") if path.is_file())
-    check_inventory((path.relative_to(ASSETS).as_posix() for path in paths), expected)
-    for path in paths:
-        name = path.relative_to(ASSETS).as_posix()
-        check_asset(name, path.read_bytes(), expected[name])
+    roots = [(ASSETS, False)]
+    if generated_assets is not None:
+        roots.append((generated_assets, True))
+    for root, generated in roots:
+        paths = sorted(path for path in root.rglob("*") if path.is_file())
+        inventory = {name: entry for name, entry in expected.items() if bool(entry.get("generated")) == generated}
+        check_inventory((path.relative_to(root).as_posix() for path in paths), inventory)
+        for path in paths:
+            name = path.relative_to(root).as_posix()
+            check_asset(name, path.read_bytes(), inventory[name])
 
     case = json.loads((ROOT / "benchmark/offline-source.json").read_text(encoding="utf-8"))
     search = json.loads((ROOT / "benchmark/offline-keyword.json").read_text(encoding="utf-8"))
@@ -78,16 +82,15 @@ def check_source():
     labels = {
         "reviewed": outcome["answer_label"],
         "show_sources": outcome["source_button"],
-        "unhandled": search["unmatched"]["expected"],
     }
     for name, value in labels.items():
         require(strings.findtext(f"string[@name='{name}']") == value, f"benchmark UI text differs: {name}")
-    print(f'{manifest["id"]} {manifest["version"]}: {len(expected)} assets, '
-          f'{guide["card_count"]} field cards, {case["id"]} and {search["id"]} verified')
+    print(f'{manifest["id"]} {manifest["version"]}: {guide["card_count"]} field cards, source checks passed')
     return expected
 
 
-def check_package(path, expected):
+def check_package(path, expected, libraries=None):
+    libraries = libraries or {}
     with ZipFile(path) as archive:
         names = [member.filename for member in archive.infolist() if not member.is_dir()]
         require(len(set(names)) == len(names), f"{path.name}: duplicate archive entry")
@@ -99,18 +102,23 @@ def check_package(path, expected):
                         f"{path.name}: unexpected bundle module or file: {name}")
             prefix = "base/assets/"
             dex_directory = "base/dex/"
+            lib_directory = "base/lib/"
         elif path.suffix == ".apk":
             require("AndroidManifest.xml" in names and "classes.dex" in names,
                     f"{path.name}: missing APK manifest or classes")
             require("BundleConfig.pb" not in names, f"{path.name}: unexpected App Bundle metadata")
             prefix = "assets/"
             dex_directory = ""
+            lib_directory = "lib/"
         else:
             raise ValueError(f"expected an .apk or .aab file: {path.name}")
         for name in names:
             parts = name.split("/")
             require(not ({"", ".", ".."}.intersection(parts) or "\\" in name), f"invalid package path: {name}")
             if name.startswith(prefix):
+                continue
+            if name.startswith(lib_directory) and name[len(lib_directory):] in libraries:
+                check_asset(name, archive.read(name), libraries[name[len(lib_directory):]])
                 continue
             require("assets" not in parts[:-1], f"unexpected asset directory: {name}")
             if name.lower().endswith(".dex"):
@@ -120,19 +128,31 @@ def check_package(path, expected):
                     f"unexpected native library, model or database: {name}")
         assets = [name[len(prefix):] for name in names if name.startswith(prefix)]
         check_inventory(assets, expected)
+        missing_libs = {lib_directory + lib for lib in libraries}.difference(names)
+        require(not missing_libs, f"{path.name}: missing runtime libraries: {sorted(missing_libs)}")
         for name in assets:
+            if name.endswith((".onnx", ".f32")) and path.suffix == ".apk":
+                require(archive.getinfo(prefix + name).compress_type == 0,
+                        f"{path.name}: memory-mapped asset must be stored uncompressed: {name}")
             check_asset(name, archive.read(prefix + name), expected[name])
     print(f"{path.name}: {len(assets)} verified assets; file SHA-256 {sha256(path.read_bytes()).hexdigest()}")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--generated-assets", type=Path, help="also verify the extracted Android model assets")
+    parser.add_argument("--runtime-aar", type=Path, help="verify the original Maven runtime artifact")
     parser.add_argument("packages", nargs="*", type=Path, metavar="APK_OR_AAB")
     args = parser.parse_args()
     try:
-        expected = check_source()
+        manifest = json.loads((ROOT / "release/public-sample.json").read_bytes())
+        expected = check_source(manifest, args.generated_assets)
+        runtime = manifest["semantic_search"]["runtime"]
+        if args.runtime_aar:
+            require(sha256(args.runtime_aar.read_bytes()).hexdigest() == runtime["aar_sha256"],
+                    "ONNX Runtime AAR SHA-256 differs from the release manifest")
         for path in args.packages:
-            check_package(path, expected)
+            check_package(path, expected, runtime["libraries"])
     except (OSError, ValueError, BadZipFile, KeyError, ElementTree.ParseError) as error:
         sys.exit(f"Verification failed: {error}")
 

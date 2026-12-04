@@ -33,14 +33,14 @@ class VerifyPackageTest(unittest.TestCase):
         ".aab": ("base/assets/", ("BundleConfig.pb", "base/manifest/AndroidManifest.xml", "base/dex/classes.dex")),
     }
 
-    def verify(self, suffix, entries):
+    def verify(self, suffix, entries, libraries=None):
         with TemporaryDirectory() as temp:
             path = Path(temp) / ("test" + suffix)
             with ZipFile(path, "w") as archive:
                 for name, data in entries.items():
                     archive.writestr(name, data)
             with redirect_stdout(StringIO()):
-                check_package(path, self.expected)
+                check_package(path, self.expected, libraries)
 
     def entries(self, suffix):
         prefix, metadata = self.packages[suffix]
@@ -75,3 +75,15 @@ class VerifyPackageTest(unittest.TestCase):
         for suffix, other_suffix in ((".apk", ".aab"), (".aab", ".apk")):
             with self.subTest(suffix=suffix), self.assertRaisesRegex(ValueError, "missing"):
                 self.verify(suffix, self.entries(other_suffix))
+
+    def test_requires_exact_pinned_runtime_libraries(self):
+        lib = "arm64-v8a/libonnxruntime.so"
+        pinned = {lib: {"bytes": len(self.card), "sha256": sha256(self.card).hexdigest()}}
+        for suffix, directory in ((".apk", "lib/"), (".aab", "base/lib/")):
+            with self.subTest(suffix=suffix):
+                sample = self.entries(suffix)
+                self.verify(suffix, {**sample, directory + lib: self.card}, pinned)
+                with self.assertRaisesRegex(ValueError, "missing runtime"):
+                    self.verify(suffix, sample, pinned)
+                with self.assertRaisesRegex(ValueError, "SHA-256 mismatch"):
+                    self.verify(suffix, {**sample, directory + lib: b"different"}, pinned)

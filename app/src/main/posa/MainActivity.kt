@@ -7,6 +7,7 @@ import android.os.Build
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
+import android.util.Log
 import android.view.View
 import android.view.ViewGroup
 import android.view.WindowInsets
@@ -29,6 +30,8 @@ class MainActivity : Activity() {
     }
     private val preferences by lazy { getSharedPreferences("setup", MODE_PRIVATE) }
     private val searchWorker = Executors.newSingleThreadExecutor()
+    // The search worker owns the ONNX session, including its creation and disposal.
+    private var snowflake: SnowflakeSearch? = null
     private var searchTask: Future<*>? = null
     private var searchRevision = 0
     private var askHeader: ViewGroup? = null
@@ -138,12 +141,22 @@ class MainActivity : Activity() {
             status.setText(R.string.searching)
             val revision = searchRevision
             searchTask = searchWorker.submit {
-                val found = guide.search(query)
+                val found = try {
+                    val engine = snowflake ?: SnowflakeSearch.open(assets).also { snowflake = it }
+                    guide.cardsInRankOrder(engine.search(query))
+                } catch (failure: Exception) {
+                    Log.e("POSA", "Offline card retrieval failed", failure)
+                    null
+                }
                 runOnUiThread {
                     if (revision != searchRevision || isDestroyed || isFinishing) return@runOnUiThread
+                    if (found == null) {
+                        status.setText(R.string.search_failed)
+                        scrollToHeading(status)
+                        return@runOnUiThread
+                    }
                     results.show(found)
-                    status.text = if (found.isEmpty()) getString(R.string.unhandled)
-                        else resources.getQuantityString(R.plurals.matching_cards, found.size, found.size)
+                    status.text = resources.getQuantityString(R.plurals.related_cards, found.size, found.size)
                     if (restore == null) {
                         scrollToHeading(status)
                     } else {
@@ -262,7 +275,10 @@ class MainActivity : Activity() {
 
     override fun onDestroy() {
         detailDialog?.dismiss()
-        searchWorker.shutdownNow()
+        searchRevision++
+        searchTask?.cancel(false)
+        searchWorker.execute { snowflake?.close() }
+        searchWorker.shutdown()
         super.onDestroy()
     }
 }
