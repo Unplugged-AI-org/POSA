@@ -1,15 +1,17 @@
 # Contribute to the POSA retrieval benchmark
 
-Run the benchmark in a browser, try a different model, or change the questions on your own copy. Downloading the public data and runner is anonymous. Sign in to Hugging Face to send a change for review or publish a dataset under your own account. [Open in Colab](https://colab.research.google.com/#fileId=https://huggingface.co/datasets/UnpluggedAI/posa-retrieval-bench/blob/v0.3.0/benchmark/retrieval/run.ipynb) · [View the notebook](https://huggingface.co/datasets/UnpluggedAI/posa-retrieval-bench/blob/v0.3.0/benchmark/retrieval/run.ipynb)
+Run the benchmark in a browser, try a different model, or change the questions on your own copy. Downloading the public data and runner is anonymous. Sign in to Hugging Face to send a change for review or publish a dataset under your own account.
 
 To measure a phone, laptop, or single-board computer, run the device benchmark on that hardware and post the resulting JSON in the community device results directory. [Device testing guide](https://huggingface.co/datasets/UnpluggedAI/posa-retrieval-bench/blob/v0.4.0/DEVICE_TESTING.md) · [Submit a device report](https://huggingface.co/datasets/UnpluggedAI/posa-retrieval-bench/upload/main/benchmark/retrieval/device-results)
 
 ## Reproduce a published result
 
-Run the notebook with its defaults, or use the commands below from a terminal. The keyword run uses the Python standard library. For an embedding baseline, install the CPU dependencies in a Python 3.10–3.12 environment and use its method name in both commands. The reference check compares the ordered card IDs for every scored query, including empty results. Elapsed time and memory depend on the machine. [Embedding methods and install commands](https://huggingface.co/datasets/UnpluggedAI/posa-retrieval-bench/blob/v0.3.0/benchmark/README.md)
+Sign in to Colab or open `benchmark/retrieval/run.ipynb` in local Jupyter. Choose **Run all** to score Snowflake, GTE, BGE, E5 and Granite on 100 answerable questions and five no-answer controls from the v0.4.0 release. The notebook compares each model’s ranked card IDs with its published run. To try one method, change `METHOD = "all"` to a model name such as `"granite"`, `"custom"` for a recipe, or `"keyword"`. [Open in Colab](https://colab.research.google.com/#fileId=https://huggingface.co/datasets/UnpluggedAI/posa-retrieval-bench/blob/main/benchmark/retrieval/run.ipynb) · [Notebook on Hugging Face](https://huggingface.co/datasets/UnpluggedAI/posa-retrieval-bench/blob/main/benchmark/retrieval/run.ipynb)
+
+For a terminal keyword run, use the commands below with the Python standard library. For an embedding baseline, install the CPU dependencies in a Python 3.10–3.12 environment and use its method name in both commands. The reference check compares the ordered card IDs for every scored query, including empty results. Elapsed time and memory depend on the machine. [Embedding methods and install commands](https://huggingface.co/datasets/UnpluggedAI/posa-retrieval-bench/blob/v0.4.0/benchmark/README.md)
 
 ```sh
-git clone --depth 1 --branch v0.3.0 https://huggingface.co/datasets/UnpluggedAI/posa-retrieval-bench
+git clone --depth 1 --branch v0.4.0 https://huggingface.co/datasets/UnpluggedAI/posa-retrieval-bench
 cd posa-retrieval-bench
 python3 benchmark/run.py --method keyword --output my-run.json
 python3 benchmark/score.py --run my-run.json --reference-run benchmark/retrieval/results/keyword.json

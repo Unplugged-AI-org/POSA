@@ -4,6 +4,8 @@ Which search method finds the card a reader needs on an offline phone? The v0.4.
 
 ## Run a baseline
 
+Sign in to Colab or open the notebook in local Jupyter. Choose **Run all** to compare Snowflake, GTE, BGE, E5 and Granite on the same 105 queries. Each model downloads its weights on first use. The notebook scores the returned cards and checks their order against each model’s published run. To run one method, change `METHOD = "all"` in the first code cell to a model name, `"custom"` for a recipe, or `"keyword"`. [Open in Colab](https://colab.research.google.com/#fileId=https://huggingface.co/datasets/UnpluggedAI/posa-retrieval-bench/blob/main/benchmark/retrieval/run.ipynb) · [Notebook in this checkout](retrieval/run.ipynb)
+
 Start in the POSA repository root or clone the tagged dataset edition, which also contains the runner. The keyword baseline runs with Python 3.10 or newer and the standard library.
 
 ```sh
@@ -12,8 +14,6 @@ cd posa-retrieval-bench
 python3 benchmark/run.py --method keyword --output keyword-run.json
 python3 benchmark/score.py --run keyword-run.json --reference-run benchmark/retrieval/results/keyword.json
 ```
-
-For a browser session, open the notebook and choose **Open in Colab**. Change the method in the first code cell and run the cells in order. You can inspect individual questions and download a ZIP of your results. To measure a phone or another device, run the benchmark on that device and submit its report. [Open the notebook](https://huggingface.co/datasets/UnpluggedAI/posa-retrieval-bench/blob/v0.3.0/benchmark/retrieval/run.ipynb) · [Device testing and submissions](https://huggingface.co/datasets/UnpluggedAI/posa-retrieval-bench/blob/v0.4.0/DEVICE_TESTING.md)
 
 To reproduce an embedding baseline locally, use Python 3.10–3.12 in a fresh environment and install the CPU dependencies. Each method downloads pinned ONNX weights and a tokenizer on its first run. Choose one of the five commands below.
 
@@ -56,6 +56,6 @@ The 100 questions were authored for an earlier 846-card collection and previousl
 
 ## Contribute
 
-The contributor guide covers editing a model recipe, freezing a changed test set, rescoring it, and sharing a result through a Hugging Face pull request. It includes a complete example that adds one question about campsite selection. [Contributor guide](https://huggingface.co/datasets/UnpluggedAI/posa-retrieval-bench/blob/v0.3.0/CONTRIBUTING.md) · [Upload an official-suite run for review](https://huggingface.co/datasets/UnpluggedAI/posa-retrieval-bench/upload/main/benchmark/retrieval/results)
+The contributor guide covers editing a model recipe, freezing a changed test set, rescoring it, and sharing a result through a Hugging Face pull request. It includes a complete example that adds one question about campsite selection. [Contributor guide](https://huggingface.co/datasets/UnpluggedAI/posa-retrieval-bench/blob/main/CONTRIBUTING.md) · [Upload an official-suite run for review](https://huggingface.co/datasets/UnpluggedAI/posa-retrieval-bench/upload/main/benchmark/retrieval/results)
 
-Compare search timings on matching hardware and software. Host measurements cover query encoding and retrieval from a prepared index. Pixel 7 measurements should identify the exact Android build and time from tapping Search to the list or empty state. Label the first search after a cold start and the median and 95th percentile across repeated warm searches. Report the model download, index size and peak memory with their units and measurement method.
+Compare search timings on matching hardware and software. Host measurements cover query encoding and retrieval from a prepared index. Pixel 7 measurements should identify the exact Android build and time from tapping Search to the list or empty state. Label the first search after a cold start and the median and 95th percentile across repeated warm searches. Report the model download, index size and peak memory with their units and measurement method. [Device testing and submissions](https://huggingface.co/datasets/UnpluggedAI/posa-retrieval-bench/blob/v0.4.0/DEVICE_TESTING.md)
