@@ -4,14 +4,14 @@ Portable Offline Survival Assistant (POSA) is a free, open-source Android field 
 
 ## Try the Android preview
 
-The preview searches 808 General Survival Skills cards by meaning in airplane mode. Snowflake Arctic Embed M v1.5 ranks the three most closely related cards for each question. Even a question outside the guide’s coverage can return cards. The emergency-kit example includes a reviewed answer and its source passage.
+The Android preview includes a statewide Pennsylvania map and searches 808 General Survival Skills cards by meaning in airplane mode. Snowflake Arctic Embed M v1.5 ranks the three most closely related cards for each question. Even a question outside the guide’s coverage can return cards. The emergency-kit example includes a reviewed answer and its source passage.
 
-1. Open the preview APK on a phone running Android 12 or later and tap **Install**. If Android asks, allow the app you opened the file with to install it. You can turn this permission off afterward.
-2. Launch POSA, tap **Open Ask**, and turn on airplane mode with Wi-Fi off.
-3. Enter `Where should I pitch camp tonight?` and tap **Search**. Under **Top 3 related cards**, open **Choose and use a low-impact campsite**. **Back to results** returns to the list.
+1. Open the [Day 5 preview APK](https://github.com/Unplugged-AI-org/POSA/releases/download/v0.1.0-preview.4/posa-0.1.0-preview.4-debug.apk) on a phone running Android 12 or later and tap **Install**. If Android asks, allow the app you opened the file with to install it. You can turn this permission off afterward.
+2. Enable airplane mode and switch off Wi-Fi. Launch POSA and tap **Open Map**. The map opens at Ohiopyle, Pennsylvania. Drag to pan and zoom in to read street and trail names. Map works with location permission denied.
+3. Go back, tap **Open Ask**, enter `Where should I pitch camp tonight?`, and tap **Search**. Under **Top 3 related cards**, open **Choose and use a low-impact campsite**. **Back to results** returns to the list.
 4. For the reviewed example, tap **Use emergency kit question**, **Answer**, and **Show sources (1)** to read **Build A Kit**.
 
-The app requests no network permission. The APK includes everything needed for this walkthrough.
+The APK includes the map and search data. On first opening Map, POSA makes a 271 MB copy in its private cache so Mapsforge can read tiles from disk. POSA requests neither internet nor location permission. Map data © OpenStreetMap contributors, licensed under the Open Database License. [Map attribution](https://www.openstreetmap.org/copyright)
 
 ## Why we’re building POSA
 
@@ -26,7 +26,7 @@ POSA’s public retrieval benchmark pairs the 808 preview cards with 100 labeled
 
 ## Build and install
 
-Use JDK 17 or 21, Python 3.9 or later, and the Android SDK with platform 36, Build Tools 35.0.0 and Platform Tools. Set `JAVA_HOME` to the JDK and `ANDROID_HOME` to the SDK. On the first build, Gradle downloads its build dependencies and prepares Snowflake’s pinned INT8 ONNX model, tokenizer, and the published POSA card index. Together the three source assets are about 119 MB. The build verifies their checksums and includes the assets and ONNX Runtime in the app. The installed app can run its first search offline.
+Use JDK 17 or 21, Python 3.9 or later, and the Android SDK with platform 36, Build Tools 35.0.0 and Platform Tools. Set `JAVA_HOME` to the JDK and `ANDROID_HOME` to the SDK. On the first build, Gradle downloads its build dependencies and prepares Snowflake’s pinned INT8 ONNX model, tokenizer, and the published POSA card index. These search assets total about 119 MB. Gradle also fetches the pinned Pennsylvania map (270,846,851 bytes, September 25, 2026). The build verifies the SHA-256 checksums and packages the map, the Mapsforge renderer, the search assets, and ONNX Runtime in the APK. Both features work offline on first launch.
 
 ```sh
 ./gradlew :app:assembleDebug :app:testDebugUnitTest :app:lintDebug
@@ -35,7 +35,7 @@ python3 scripts/verify_sample.py app/build/outputs/apk/debug/app-debug.apk
 "$ANDROID_HOME/platform-tools/adb" -d install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-The debug APK is `ai.unplugged.posa.debug`, version `0.1.0-preview.3-debug` (9), targeting Android API 36. The [asset manifest](release/public-sample.json) identifies the collection, card count, attribution, sizes, and SHA-256 checksums. For the focused search test, run `./gradlew :app:testDebugUnitTest --tests '*FieldGuideTest'`.
+The debug APK is `ai.unplugged.posa.debug`, version `0.1.0-preview.4-debug` (10), targeting Android API 36. The [asset manifest](release/public-sample.json) identifies the collection, card count, attribution, sizes, and SHA-256 checksums. The `PennsylvaniaMapTest` unit test reads named features around Ohiopyle, Pittsburgh, Harrisburg, Erie, and Philadelphia from the bundled map. For the focused search test, run `./gradlew :app:testDebugUnitTest --tests '*FieldGuideTest'`.
 
 ## Verification
 
@@ -50,7 +50,7 @@ Each timing runs from tapping Search to the first accessibility-visible result t
 
 The [Day 2 walkthrough](benchmark/offline-keyword.json) covers shelter search, opening a result, a query with no match, and the reviewed emergency-kit passage. The [Day 1 record](benchmark/offline-source.json) documents the earlier staged build on a physical Pixel 7 running Android 17. Its emergency-kit passage opened in 4.62 seconds.
 
-Release signing is pending. The release bundle uses `ai.unplugged.posa`, version `0.1.0-preview.3` (9). In the release environment, set `POSA_RELEASE_STORE_FILE`, `POSA_RELEASE_STORE_PASSWORD`, `POSA_RELEASE_KEY_ALIAS` and `POSA_RELEASE_KEY_PASSWORD` for the designated upload key.
+Release signing is pending. The release bundle uses `ai.unplugged.posa`, version `0.1.0-preview.4` (10). In the release environment, set `POSA_RELEASE_STORE_FILE`, `POSA_RELEASE_STORE_PASSWORD`, `POSA_RELEASE_KEY_ALIAS` and `POSA_RELEASE_KEY_PASSWORD` for the designated upload key.
 
 ```sh
 ./gradlew :app:bundleRelease
@@ -62,4 +62,4 @@ keytool -printcert -jarfile "$bundle"
 
 Confirm that `jarsigner` reports a verified JAR and that the certificate SHA-256 matches the designated upload certificate. Record the bundle checksum separately from the APK checksum.
 
-Licensed under Apache 2.0. See `LICENSE` and `NOTICE`.
+POSA code is licensed under Apache 2.0. The Pennsylvania map uses ODbL 1.0, and the Mapsforge renderer uses LGPL v3 with the upstream linking exceptions. [POSA license](LICENSE) · [Project notice](NOTICE) · [Map and renderer notices](app/src/main/assets/notices)

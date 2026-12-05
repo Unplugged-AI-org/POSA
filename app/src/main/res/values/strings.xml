@@ -1,8 +1,17 @@
 <resources>
     <string name="app_name">POSA</string>
     <string name="welcome_title">Portable Offline Survival Assistant</string>
-    <string name="welcome_body">Ask a question to find related field guide cards, or try the reviewed emergency kit question. Both work offline.</string>
+    <string name="welcome_body">Explore the Pennsylvania map or search 808 field guide cards. Both work offline.</string>
     <string name="open_ask">Open Ask</string>
+    <string name="open_map">Open Map</string>
+    <string name="map_title">Pennsylvania map</string>
+    <string name="back">Back</string>
+    <string name="map_loading">Opening offline map…</string>
+    <string name="map_failed">Couldn’t open the offline map. Check available storage and reopen Map.</string>
+    <string name="map_attribution">© OpenStreetMap contributors · ODbL</string>
+    <string name="map_notice">Map attribution</string>
+    <string name="zoom_in">Zoom in</string>
+    <string name="zoom_out">Zoom out</string>
     <string name="ask">Ask</string>
     <string name="question_label">Ask a field guide question. Try “Where should I pitch camp tonight?”</string>
     <string name="use_example">Use emergency kit question</string>

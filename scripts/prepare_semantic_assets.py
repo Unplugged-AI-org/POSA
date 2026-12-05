@@ -86,7 +86,7 @@ def prepare(output, cache, offline):
     search = manifest["semantic_search"]
     model = json.loads((ROOT / search["index_manifest"]).read_bytes())
     encoder = model["encoder"]
-    entries = {a["path"]: a for a in manifest["assets"] if a.get("generated")}
+    entries = {a["path"]: a for a in manifest["assets"] if a.get("generated") and a["path"].startswith(PREFIX)}
     model_asset = entries[PREFIX + "model_int8.onnx"]
     tokenizer = entries[PREFIX + "tokenizer.json"]
     index = search["index"]

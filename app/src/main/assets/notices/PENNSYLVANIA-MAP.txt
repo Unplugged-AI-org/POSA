@@ -1,0 +1,12 @@
+Pennsylvania offline map
+© OpenStreetMap contributors. Data is available under the Open Database License (ODbL) 1.0.
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+
+Mapsforge generated this Pennsylvania map on September 25, 2026 (UTC). POSA distributes the complete Mapsforge v5 file from the Mapsforge download service. The map includes areas beyond the state border.
+https://download.mapsforge.org/maps/v5/north-america/us/pennsylvania.map
+
+The exact map file for this preview is available at
+https://github.com/Unplugged-AI-org/POSA/releases/download/v0.1.0-preview.4/pennsylvania.map
+
+See notices/ODbL-1.0.txt for the map data license and notices/MAP-RENDERER.txt for the software credits.

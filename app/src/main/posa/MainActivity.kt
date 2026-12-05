@@ -1,9 +1,8 @@
 package ai.unplugged.posa
 
-import android.app.Activity
 import android.app.Dialog
+import android.content.Intent
 import android.graphics.Rect
-import android.os.Build
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
@@ -21,7 +20,7 @@ import android.widget.TextView
 import java.util.concurrent.Executors
 import java.util.concurrent.Future
 
-class MainActivity : Activity() {
+class MainActivity : PosaActivity() {
     private val catalog by lazy {
         ReviewedCatalog.load(assets.open(ReviewedCatalog.ASSET_PATH))
     }
@@ -40,14 +39,11 @@ class MainActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.VANILLA_ICE_CREAM) {
-            @Suppress("DEPRECATION")
-            window.setDecorFitsSystemWindows(false)
-        }
         if (preferences.getBoolean("opened_ask", false)) {
             showAsk(savedInstanceState)
         } else {
             showPage(R.layout.welcome)
+            findViewById<Button>(R.id.open_map).setOnClickListener { openMap() }
             findViewById<Button>(R.id.open_ask).setOnClickListener {
                 preferences.edit().putBoolean("opened_ask", true).apply()
                 showAsk(null)
@@ -60,16 +56,7 @@ class MainActivity : Activity() {
         applyInsets(findViewById(R.id.page))
     }
 
-    private fun applyInsets(page: View) {
-        page.setOnApplyWindowInsetsListener { view, insets ->
-            val edges = insets.getInsets(
-                WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout() or WindowInsets.Type.ime()
-            )
-            view.setPadding(edges.left, edges.top, edges.right, edges.bottom)
-            insets
-        }
-        page.requestApplyInsets()
-    }
+    private fun openMap() = startActivity(Intent(this, MapActivity::class.java))
 
     private fun showAsk(state: Bundle?) {
         val page = ListView(this).apply {
@@ -80,6 +67,7 @@ class MainActivity : Activity() {
             isSaveEnabled = false
         }
         val header = layoutInflater.inflate(R.layout.ask, page, false) as ViewGroup
+        header.findViewById<Button>(R.id.open_map).setOnClickListener { openMap() }
         askHeader = header
         page.addHeaderView(header, null, false)
         val results = ResultAdapter()

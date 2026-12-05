@@ -1,0 +1,13 @@
+Mapsforge 0.25.0, including mapsforge-core, mapsforge-map,
+mapsforge-map-reader, mapsforge-map-android and mapsforge-themes.
+Copyright Mapsforge contributors.
+https://github.com/mapsforge/mapsforge/tree/0.25.0
+
+Mapsforge uses the GNU Lesser General Public License v3. Its authors waive
+the constraints in sections 4(d) and 4(e). See MAPSFORGE-LGPL.txt and
+MAPSFORGE-GPL.txt alongside this notice. The source release includes the
+render themes and individual contributor credits.
+
+AndroidSVG 1.4, copyright 2013–2018 Paul LeBeau and Cave Rock Software Ltd.
+Apache License 2.0. See LICENSE.txt alongside this notice.
+https://github.com/BigBadaboom/androidsvg/tree/Release_1.4

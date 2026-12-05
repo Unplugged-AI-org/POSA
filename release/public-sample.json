@@ -1,6 +1,6 @@
 {
   "id": "posa-offline-ask",
-  "version": "2026-12-04.1",
+  "version": "2026-12-05.1",
   "catalog_version": "2026-11-14.1",
   "assets": [
     {
@@ -87,8 +87,71 @@
       "source": "https://huggingface.co/datasets/UnpluggedAI/posa-retrieval-bench/resolve/de3815091bb4b7dbe24e90808990f1a2e2e9f286/benchmark/retrieval/indexes/snowflake.npz",
       "bytes": 9271,
       "sha256": "2483414446d26f7e087d7d0c21fb1905152593c6c37aa1b11feb86e463e16f74"
+    },
+    {
+      "path": "maps/pennsylvania.sha256",
+      "attribution": "POSA SHA-256 checksum for the bundled statewide Pennsylvania file.",
+      "bytes": 65,
+      "sha256": "850ed4e3a087058db1af69f6814b2be25d59ea80c74a6264e5d6932f69043083"
+    },
+    {
+      "path": "notices/PENNSYLVANIA-MAP.txt",
+      "attribution": "OpenStreetMap, Mapsforge and POSA map provenance and ODbL attribution.",
+      "source": "https://download.mapsforge.org/",
+      "bytes": 735,
+      "sha256": "f095aa971c324703d70c9ce0e01cb29ff92bc19ba82227206a125f41abf1630c"
+    },
+    {
+      "path": "notices/ODbL-1.0.txt",
+      "attribution": "Open Data Commons, Open Database License 1.0.",
+      "source": "https://opendatacommons.org/licenses/odbl/odbl-10.txt",
+      "bytes": 25278,
+      "sha256": "607680718977f6f6c9607972afd98f208573f19251315ed1362a8589b51beaf5"
+    },
+    {
+      "path": "notices/MAP-RENDERER.txt",
+      "attribution": "Mapsforge and AndroidSVG credits and source links.",
+      "source": "https://github.com/mapsforge/mapsforge/tree/0.25.0",
+      "bytes": 676,
+      "sha256": "aa3ce37864bd3326734c61bc528d13e027380e3092c2b10394a2484853197171"
+    },
+    {
+      "path": "notices/MAPSFORGE-LGPL.txt",
+      "attribution": "Free Software Foundation, GNU Lesser General Public License v3 distributed with Mapsforge 0.25.0.",
+      "source": "https://raw.githubusercontent.com/mapsforge/mapsforge/0.25.0/COPYING.LESSER",
+      "bytes": 7651,
+      "sha256": "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768"
+    },
+    {
+      "path": "notices/MAPSFORGE-GPL.txt",
+      "attribution": "Free Software Foundation, GNU General Public License v3 distributed with Mapsforge 0.25.0.",
+      "source": "https://raw.githubusercontent.com/mapsforge/mapsforge/0.25.0/COPYING",
+      "bytes": 35147,
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+    },
+    {
+      "path": "maps/pennsylvania.map",
+      "generated": true,
+      "attribution": "© OpenStreetMap contributors, ODbL 1.0. Statewide Pennsylvania map distributed by Mapsforge.",
+      "version": "2026-09-25",
+      "format": "Mapsforge v5",
+      "license": "ODbL-1.0",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "upstream": "https://download.mapsforge.org/maps/v5/north-america/us/pennsylvania.map",
+      "source": "https://github.com/Unplugged-AI-org/POSA/releases/download/v0.1.0-preview.4/pennsylvania.map",
+      "mirror": "https://ftp-stud.hs-esslingen.de/pub/Mirrors/download.mapsforge.org/maps/v5/north-america/us/pennsylvania.map",
+      "bytes": 270846851,
+      "sha256": "0a7d98acce86d95ec572eb6c704c915e58815f998b6169f51a6fb6e230d45ba9"
     }
   ],
+  "map_theme": {
+    "artifact": "org.mapsforge:mapsforge-themes:0.25.0",
+    "source": "https://repo.maven.apache.org/maven2/org/mapsforge/mapsforge-themes/0.25.0/mapsforge-themes-0.25.0.jar",
+    "jar_sha256": "7385993826463765ec4bd35d00f41a8e55587f1424582dec60be72a8c84dcbba",
+    "file_count": 155,
+    "inventory_sha256": "cf51c65e104944b5eb93cd7e0e89171f87a46349e3b596b8806c2064c55280b1",
+    "inventory_format": "Sort JAR files under assets/ by path. Hash the UTF-8 sha256sum lines with two spaces before each relative path and LF line endings."
+  },
   "field_guide": {
     "name": "General Survival Skills",
     "source_pack_version": "2.0",
