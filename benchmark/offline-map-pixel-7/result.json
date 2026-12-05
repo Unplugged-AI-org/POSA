@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-05",
+  "result": "pass",
+  "device": "Physical Google Pixel 7",
+  "android": "17",
+  "api_level": 37,
+  "android_build": "CP3A.261005.002.A1",
+  "profile": "Fresh secondary user. Package absent before installation.",
+  "source_commit": "29ac3cacbad4ebb7ea7663ba8998c9232cb66128",
+  "app_id": "ai.unplugged.posa.debug",
+  "app_version": "0.1.0-preview.4-debug",
+  "version_code": 10,
+  "apk_bytes": 468647252,
+  "apk_sha256": "b7254e826dd34a31f845161bff2cc3239f9acb67892ceffbff8a4c3f9fe2a79d",
+  "installed_base_apk_hash_matched": true,
+  "bundled_map": {
+    "path": "maps/pennsylvania.map",
+    "version": "2026-09-25",
+    "format": "Mapsforge v5",
+    "bytes": 270846851,
+    "sha256": "0a7d98acce86d95ec572eb6c704c915e58815f998b6169f51a6fb6e230d45ba9"
+  },
+  "requested_android_permissions": [],
+  "offline_before_install": {
+    "airplane_mode": true,
+    "wifi_enabled": false,
+    "mobile_data_enabled": false,
+    "default_network": "none",
+    "location_services_enabled": false
+  },
+  "offline_after_walkthrough": {
+    "airplane_mode": true,
+    "wifi_enabled": false,
+    "mobile_data_enabled": false,
+    "default_network": "none",
+    "location_services_enabled": false
+  },
+  "observations": [
+    {
+      "action": "Open Map from welcome",
+      "labels": [
+        "Ohiopyle",
+        "Youghiogheny River",
+        "Ferncliff Peninsula Natural Area",
+        "Great Gorge Trail"
+      ],
+      "scale_m": 200,
+      "screenshot": "01-open.png",
+      "screenshot_sha256": "5d704ebc3a8880e5e93f8f3a8f1afc9bd80193077c08de94d275a5e3ba68515b"
+    },
+    {
+      "action": "Pan up and left",
+      "labels": [
+        "Ohiopyle State Park",
+        "Flatrock",
+        "Meadow Run"
+      ],
+      "scale_m": 200,
+      "screenshot": "02-pan.png",
+      "screenshot_sha256": "fa16af41ef5c13c39de2d917faa6d276364002a9b32c389bebb1fec257e502f2"
+    },
+    {
+      "action": "Tap Zoom in",
+      "labels": [
+        "Lower Baughman Trail",
+        "Sugarloaf Road",
+        "Ohiopyle State Park"
+      ],
+      "scale_m": 100,
+      "screenshot": "03-zoom.png",
+      "screenshot_sha256": "73aca27014704dc68b25fa16d39ff4cc55a9ab1dff1dc52e5d28e2487c084ee5"
+    },
+    {
+      "action": "Return, open Ask, force-stop and relaunch POSA, open Map from Ask",
+      "result": "Displayed the same opening map as the fresh launch."
+    },
+    {
+      "action": "Tap attribution",
+      "result": "Map attribution dialog displayed Pennsylvania offline map and the September 25, 2026 Mapsforge date."
+    }
+  ]
+}
