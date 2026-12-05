@@ -39,7 +39,7 @@ The debug APK is `ai.unplugged.posa.debug`, version `0.1.0-preview.5-debug` (11)
 
 ## Verification
 
-In the earlier preview.4 Pixel 7 test, the Pennsylvania map opened at Ohiopyle with airplane mode on, Wi-Fi and mobile data off, and location services off. A drag brought Flatrock into view. Zooming from a 200 m scale to 100 m brought up Lower Baughman Trail. [Phone screenshots and repeatable test](benchmark/offline-map-pixel-7/README.md)
+On a fresh Pixel 7 install, **Open Map** showed downtown Pittsburgh with airplane mode on, Wi-Fi and mobile data off, and location services off. Point State Park, the Allegheny River, and the Monongahela River were visible at the 200 m scale. [Pittsburgh test and screenshots](benchmark/offline-map-pixel-7/pittsburgh/README.md) · [Earlier Ohiopyle walkthrough](benchmark/offline-map-pixel-7/README.md)
 
 Ask reproduced all 105 of Snowflake’s ordered result lists in airplane mode on a physical Pixel 7 and an Android emulator. An accepted card ranked first on 97/100 answerable questions and in the top three on 100/100. The five unsupported questions also returned three related cards.
 
