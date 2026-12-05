@@ -26,7 +26,7 @@ import java.util.concurrent.Future
 class MapActivity : PosaActivity() {
     private var mapView: MapView? = null
     private var loading: Future<*>? = null
-    private var center = LatLong(39.8681, -79.4948) // Ohiopyle, on the Youghiogheny River
+    private var center = LatLong(40.4417, -80.0051) // Downtown Pittsburgh, near Point State Park
     private var zoom: Byte = 15
 
     override fun onCreate(savedInstanceState: Bundle?) {

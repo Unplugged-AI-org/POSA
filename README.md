@@ -6,8 +6,8 @@ Portable Offline Survival Assistant (POSA) is a free, open-source Android field 
 
 The Android preview includes a statewide Pennsylvania map and searches 808 General Survival Skills cards by meaning in airplane mode. Snowflake Arctic Embed M v1.5 ranks the three most closely related cards for each question. Even a question outside the guide’s coverage can return cards. The emergency-kit example includes a reviewed answer and its source passage.
 
-1. Open the [Day 5 preview APK](https://github.com/Unplugged-AI-org/POSA/releases/download/v0.1.0-preview.4/posa-0.1.0-preview.4-debug.apk) on a phone running Android 12 or later and tap **Install**. If Android asks, allow the app you opened the file with to install it. You can turn this permission off afterward.
-2. Enable airplane mode and switch off Wi-Fi. Launch POSA and tap **Open Map**. The map opens at Ohiopyle, Pennsylvania. Drag to pan and zoom in to read street and trail names. Map works with location permission denied.
+1. Open the [Day 5 preview APK](https://github.com/Unplugged-AI-org/POSA/releases/download/v0.1.0-preview.5/posa-0.1.0-preview.5-debug.apk) on a phone running Android 12 or later and tap **Install**. If Android asks, allow the app you opened the file with to install it. You can turn this permission off afterward.
+2. Enable airplane mode and switch off Wi-Fi. Launch POSA and tap **Open Map**. The map opens in downtown Pittsburgh, near Point State Park. Drag to pan and zoom in to read street and river names. Map works with location permission denied.
 3. Go back, tap **Open Ask**, enter `Where should I pitch camp tonight?`, and tap **Search**. Under **Top 3 related cards**, open **Choose and use a low-impact campsite**. **Back to results** returns to the list.
 4. For the reviewed example, tap **Use emergency kit question**, **Answer**, and **Show sources (1)** to read **Build A Kit**.
 
@@ -35,11 +35,11 @@ python3 scripts/verify_sample.py app/build/outputs/apk/debug/app-debug.apk
 "$ANDROID_HOME/platform-tools/adb" -d install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-The debug APK is `ai.unplugged.posa.debug`, version `0.1.0-preview.4-debug` (10), targeting Android API 36. The [asset manifest](release/public-sample.json) identifies the collection, card count, attribution, sizes, and SHA-256 checksums. The `PennsylvaniaMapTest` unit test reads named features around Ohiopyle, Pittsburgh, Harrisburg, Erie, and Philadelphia from the bundled map. For the focused search test, run `./gradlew :app:testDebugUnitTest --tests '*FieldGuideTest'`.
+The debug APK is `ai.unplugged.posa.debug`, version `0.1.0-preview.5-debug` (11), targeting Android API 36. The [asset manifest](release/public-sample.json) identifies the collection, card count, attribution, sizes, and SHA-256 checksums. The `PennsylvaniaMapTest` unit test reads named features around Ohiopyle, Pittsburgh, Harrisburg, Erie, and Philadelphia from the bundled map. For the focused search test, run `./gradlew :app:testDebugUnitTest --tests '*FieldGuideTest'`.
 
 ## Verification
 
-On a fresh Pixel 7 install, the Pennsylvania map opened at Ohiopyle with airplane mode on, Wi-Fi and mobile data off, and location services off. A drag brought Flatrock into view. Zooming from a 200 m scale to 100 m brought up Lower Baughman Trail. [Phone screenshots and repeatable test](benchmark/offline-map-pixel-7/README.md)
+In the earlier preview.4 Pixel 7 test, the Pennsylvania map opened at Ohiopyle with airplane mode on, Wi-Fi and mobile data off, and location services off. A drag brought Flatrock into view. Zooming from a 200 m scale to 100 m brought up Lower Baughman Trail. [Phone screenshots and repeatable test](benchmark/offline-map-pixel-7/README.md)
 
 Ask reproduced all 105 of Snowflake’s ordered result lists in airplane mode on a physical Pixel 7 and an Android emulator. An accepted card ranked first on 97/100 answerable questions and in the top three on 100/100. The five unsupported questions also returned three related cards.
 
@@ -52,7 +52,7 @@ Each timing runs from tapping Search to the first accessibility-visible result t
 
 The [Day 2 walkthrough](benchmark/offline-keyword.json) covers shelter search, opening a result, a query with no match, and the reviewed emergency-kit passage. The [Day 1 record](benchmark/offline-source.json) documents the earlier staged build on a physical Pixel 7 running Android 17. Its emergency-kit passage opened in 4.62 seconds.
 
-Release signing is pending. The release bundle uses `ai.unplugged.posa`, version `0.1.0-preview.4` (10). In the release environment, set `POSA_RELEASE_STORE_FILE`, `POSA_RELEASE_STORE_PASSWORD`, `POSA_RELEASE_KEY_ALIAS` and `POSA_RELEASE_KEY_PASSWORD` for the designated upload key.
+Release signing is pending. The release bundle uses `ai.unplugged.posa`, version `0.1.0-preview.5` (11). In the release environment, set `POSA_RELEASE_STORE_FILE`, `POSA_RELEASE_STORE_PASSWORD`, `POSA_RELEASE_KEY_ALIAS` and `POSA_RELEASE_KEY_PASSWORD` for the designated upload key.
 
 ```sh
 ./gradlew :app:bundleRelease
