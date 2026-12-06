@@ -1,6 +1,6 @@
 # Downtown Pittsburgh sample area
 
-This downloadable area covers Point State Park and part of downtown Pittsburgh. Version `2026-12-06.1` contains a 263,901-byte Mapsforge v5 vector map and a 274,432-byte Mapsforge v3 place index. Both were compiled from the same 489,533-byte OpenStreetMap extract included here. The searchable area spans 40.436° to 40.450° north and 80.018° to 79.992° west. The [manifest](manifest.json) records the filenames, sizes, SHA-256 digests and build provenance.
+The pack covers Point State Park and part of downtown Pittsburgh. `pittsburgh.map` is the Mapsforge v5 vector map and `pittsburgh.poi` is its searchable SQLite index. Both come from the same OpenStreetMap extract and together occupy 538,333 bytes. [Download pack 2026-12-06.1](https://github.com/Unplugged-AI-org/POSA/releases/tag/map-pittsburgh-2026-12-06.1) · [Bounds, sizes, and SHA-256 checksums](manifest.json)
 
 ## One offline search
 
@@ -21,7 +21,7 @@ SQL
 
 © OpenStreetMap contributors. The retained source, vector map and POI database are available under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Preserve this attribution when redistributing or displaying the map. [OpenStreetMap copyright and attribution](https://www.openstreetmap.org/copyright)
 
-The [Geofabrik Pennsylvania extract](https://download.geofabrik.de/north-america/us/pennsylvania.html) carries a replication timestamp of **2026-08-02 20:21:48 UTC**, sequence 4869. The [upstream replication record](https://download.geofabrik.de/north-america/us/pennsylvania-updates/000/004/869.state.txt) confirms the snapshot. The retained [source.osm.pbf](source.osm.pbf) contains all inputs needed to rebuild both files. To recreate that extract from the statewide PBF identified by its checksum in the manifest, run:
+The [Geofabrik Pennsylvania extract](https://download.geofabrik.de/north-america/us/pennsylvania.html) carries a replication timestamp of **2026-08-02 20:21:48 UTC**, sequence 4869. The [upstream replication record](https://download.geofabrik.de/north-america/us/pennsylvania-updates/000/004/869.state.txt) confirms the snapshot. The retained [source.osm.pbf](source.osm.pbf) contains all inputs needed to rebuild both files. To recreate the extract, start with the statewide PBF identified by its checksum in the manifest.
 
 ```sh
 osmosis --read-pbf file=pennsylvania.osm.pbf \
