@@ -16,12 +16,28 @@
             android:layout_height="wrap_content"
             android:text="@string/back" />
         <TextView
+            android:id="@+id/map_heading"
             style="@style/SectionTitle"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:text="@string/map_title" />
+        <Button
+            android:id="@+id/map_areas"
+            style="@style/TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/map_areas" />
     </LinearLayout>
+    <TextView
+        android:id="@+id/map_place"
+        style="@style/BodyText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="4dp"
+        android:accessibilityLiveRegion="polite"
+        android:visibility="gone" />
     <FrameLayout
         android:id="@+id/map_container"
         android:layout_width="match_parent"

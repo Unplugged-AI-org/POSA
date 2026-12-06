@@ -44,4 +44,33 @@
     <string name="waypoint_outside">Choose a point inside the map area.</string>
     <string name="waypoint_save_failed">Couldn’t save the waypoint. Check available storage and try again.</string>
     <string name="waypoint_read_failed">Couldn’t read saved waypoints. Reopen the map to try again.</string>
+    <string name="map_areas">Map areas</string>
+    <string name="pack_version">Map and place index · %1$s · %2$s</string>
+    <string name="download_area">Download area</string>
+    <string name="pause_download">Pause download</string>
+    <string name="retry_download">Retry download</string>
+    <string name="download_progress">Download progress</string>
+    <string name="pack_not_installed">Download both files to use this area offline.</string>
+    <string name="pack_downloading">Downloading · %1$s of %2$s</string>
+    <string name="pack_verifying">Verifying the map and place index…</string>
+    <string name="pack_interrupted">Download interrupted. Retry to finish the area.</string>
+    <string name="pack_ready">Ready offline. Map and place index verified.</string>
+    <string name="open_pack_map">Open downloaded map</string>
+    <string name="pack_map_failed">Couldn’t open the downloaded map. Go back to check the area.</string>
+    <string name="pack_attribution">%1$s · %2$s
+© OpenStreetMap contributors. Map and place data are available under ODbL 1.0.
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/</string>
+    <string name="offline_place_search">Offline place search</string>
+    <string name="place_query_hint">Try %1$s</string>
+    <string name="search_places">Search places</string>
+    <string name="place_query_empty">Enter a place name.</string>
+    <string name="place_searching">Searching the downloaded area…</string>
+    <string name="place_no_matches">No matching places in this area.</string>
+    <string name="place_search_failed">Couldn’t search the downloaded place index. Try again.</string>
+    <string name="map_place_details">%1$s · %2$s</string>
+    <plurals name="place_result_count">
+        <item quantity="one">%d matching place</item>
+        <item quantity="other">%d matching places</item>
+    </plurals>
 </resources>

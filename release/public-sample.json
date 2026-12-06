@@ -1,6 +1,6 @@
 {
   "id": "posa-offline-ask",
-  "version": "2026-12-05.1",
+  "version": "2026-12-06.1",
   "catalog_version": "2026-11-14.1",
   "assets": [
     {
@@ -204,5 +204,11 @@
         }
       }
     }
+  },
+  "downloadable_map_pack": {
+    "id": "pittsburgh",
+    "version": "2026-12-06.1",
+    "manifest": "https://github.com/Unplugged-AI-org/POSA/releases/download/map-pittsburgh-2026-12-06.1/manifest.json",
+    "bundled": false
   }
 }
