@@ -25,6 +25,7 @@ import java.util.concurrent.Future
 
 class MapActivity : PosaActivity() {
     private var mapView: MapView? = null
+    private var waypoints: MapWaypoints? = null
     private var loading: Future<*>? = null
     private var center = LatLong(40.4417, -80.0051) // Downtown Pittsburgh, near Point State Park
     private var zoom: Byte = 15
@@ -54,7 +55,7 @@ class MapActivity : PosaActivity() {
                 if (isFinishing || isDestroyed) {
                     data?.close()
                 } else if (data != null) {
-                    displayMap(data)
+                    displayMap(data, savedInstanceState)
                 } else {
                     findViewById<TextView>(R.id.map_status).setText(R.string.map_failed)
                 }
@@ -62,7 +63,7 @@ class MapActivity : PosaActivity() {
         }
     }
 
-    private fun displayMap(data: MapFile) {
+    private fun displayMap(data: MapFile, savedInstanceState: Bundle?) {
         AndroidGraphicFactory.createInstance(applicationContext)
         val map = MapView(this)
         mapView = map
@@ -82,11 +83,13 @@ class MapActivity : PosaActivity() {
         )
         map.addLayer(AndroidUtil.createTileRendererLayer(InMemoryTileCache(cacheSize), position, data, MapsforgeThemes.DEFAULT))
         findViewById<TextView>(R.id.map_status).visibility = View.GONE
-        findViewById<FrameLayout>(R.id.map_container).addView(map)
+        findViewById<FrameLayout>(R.id.map_container).addView(map, 0)
+        waypoints = MapWaypoints(this, map, mapWorker).also { it.open(savedInstanceState) }
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
+        waypoints?.saveState(outState)
         val position = mapView?.model?.mapViewPosition?.mapPosition
         val savedCenter = position?.latLong ?: center
         outState.putDouble("latitude", savedCenter.latitude)

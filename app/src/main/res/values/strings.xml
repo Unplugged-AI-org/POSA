@@ -31,4 +31,17 @@
     <string name="sources_heading">Source excerpts and citations</string>
     <string name="source_id">[S1]</string>
     <string name="source_attribution">%1$s\n%2$s</string>
+    <string name="add_waypoint">Add waypoint</string>
+    <string name="use_map_center">Use map center</string>
+    <string name="save_waypoint">Save</string>
+    <string name="saved_waypoints">Saved waypoints (%d)</string>
+    <string name="waypoint_list_title">Saved waypoints</string>
+    <string name="waypoint_select_hint">Tap a point, or move the map under the circle and use the map center.</string>
+    <string name="waypoint_name">Waypoint name</string>
+    <string name="waypoint_missing_name">Enter a waypoint name.</string>
+    <string name="waypoint_coordinates">%1$.5f, %2$.5f</string>
+    <string name="waypoint_saved">Saved %1$s</string>
+    <string name="waypoint_outside">Choose a point inside the map area.</string>
+    <string name="waypoint_save_failed">Couldn’t save the waypoint. Check available storage and try again.</string>
+    <string name="waypoint_read_failed">Couldn’t read saved waypoints. Reopen the map to try again.</string>
 </resources>
