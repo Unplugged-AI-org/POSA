@@ -1,25 +1,76 @@
 <resources>
     <string name="app_name">POSA</string>
     <string name="welcome_title">Portable Offline Survival Assistant</string>
-    <string name="welcome_body">Search field guide cards by keyword, or try the reviewed emergency kit question. The cards and the emergency kit passage are stored on this phone.</string>
+    <string name="welcome_body">Explore the Pennsylvania map or search 808 field guide cards. Both work offline.</string>
     <string name="open_ask">Open Ask</string>
+    <string name="open_map">Open Map</string>
+    <string name="map_title">Pennsylvania map</string>
+    <string name="back">Back</string>
+    <string name="map_loading">Opening offline map…</string>
+    <string name="map_failed">Couldn’t open the offline map. Check available storage and reopen Map.</string>
+    <string name="map_attribution">© OpenStreetMap contributors · ODbL</string>
+    <string name="map_notice">Map attribution</string>
+    <string name="zoom_in">Zoom in</string>
+    <string name="zoom_out">Zoom out</string>
     <string name="ask">Ask</string>
-    <string name="question_label">Search by keyword. Try shelter.</string>
+    <string name="question_label">Ask a field guide question. Try “Where should I pitch camp tonight?”</string>
     <string name="use_example">Use emergency kit question</string>
     <string name="search">Search</string>
     <string name="searching">Searching cards…</string>
     <string name="back_to_results">Back to results</string>
-    <plurals name="matching_cards">
-        <item quantity="one">%d matching card</item>
-        <item quantity="other">%d matching cards</item>
+    <plurals name="related_cards">
+        <item quantity="one">%d related card</item>
+        <item quantity="other">Top %d related cards</item>
     </plurals>
     <string name="answer">Answer</string>
     <string name="reviewed">Reviewed</string>
-    <string name="unhandled">No matching cards. Try another keyword.</string>
+    <string name="search_failed">Offline search could not finish. Tap Search to try again.</string>
     <string name="steps_format">%1$d. %2$s</string>
     <string name="show_sources">Show sources (1)</string>
     <string name="hide_sources">Hide sources</string>
     <string name="sources_heading">Source excerpts and citations</string>
     <string name="source_id">[S1]</string>
     <string name="source_attribution">%1$s\n%2$s</string>
+    <string name="add_waypoint">Add waypoint</string>
+    <string name="use_map_center">Use map center</string>
+    <string name="save_waypoint">Save</string>
+    <string name="saved_waypoints">Saved waypoints (%d)</string>
+    <string name="waypoint_list_title">Saved waypoints</string>
+    <string name="waypoint_select_hint">Tap a point, or move the map under the circle and use the map center.</string>
+    <string name="waypoint_name">Waypoint name</string>
+    <string name="waypoint_missing_name">Enter a waypoint name.</string>
+    <string name="waypoint_coordinates">%1$.5f, %2$.5f</string>
+    <string name="waypoint_saved">Saved %1$s</string>
+    <string name="waypoint_outside">Choose a point inside the map area.</string>
+    <string name="waypoint_save_failed">Couldn’t save the waypoint. Check available storage and try again.</string>
+    <string name="waypoint_read_failed">Couldn’t read saved waypoints. Reopen the map to try again.</string>
+    <string name="map_areas">Map areas</string>
+    <string name="pack_version">Map and place index · %1$s · %2$s</string>
+    <string name="download_area">Download area</string>
+    <string name="pause_download">Pause download</string>
+    <string name="retry_download">Retry download</string>
+    <string name="download_progress">Download progress</string>
+    <string name="pack_not_installed">Download both files to use this area offline.</string>
+    <string name="pack_downloading">Downloading · %1$s of %2$s</string>
+    <string name="pack_verifying">Verifying the map and place index…</string>
+    <string name="pack_interrupted">Download interrupted. Retry to finish the area.</string>
+    <string name="pack_ready">Ready offline. Map and place index verified.</string>
+    <string name="open_pack_map">Open downloaded map</string>
+    <string name="pack_map_failed">Couldn’t open the downloaded map. Go back to check the area.</string>
+    <string name="pack_attribution">%1$s · %2$s
+© OpenStreetMap contributors. Map and place data are available under ODbL 1.0.
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/</string>
+    <string name="offline_place_search">Offline place search</string>
+    <string name="place_query_hint">Try %1$s</string>
+    <string name="search_places">Search places</string>
+    <string name="place_query_empty">Enter a place name.</string>
+    <string name="place_searching">Searching the downloaded area…</string>
+    <string name="place_no_matches">No matching places in this area.</string>
+    <string name="place_search_failed">Couldn’t search the downloaded place index. Try again.</string>
+    <string name="map_place_details">%1$s · %2$s</string>
+    <plurals name="place_result_count">
+        <item quantity="one">%d matching place</item>
+        <item quantity="other">%d matching places</item>
+    </plurals>
 </resources>

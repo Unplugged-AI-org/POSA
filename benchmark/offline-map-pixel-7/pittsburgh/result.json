@@ -1,0 +1,89 @@
+{
+  "date": "2026-12-05",
+  "result": "pass",
+  "device": "Physical Google Pixel 7",
+  "android": "17",
+  "api_level": 37,
+  "android_build": "CP3A.261005.002.A1",
+  "profile": "Fresh secondary user. Package absent before installation.",
+  "source_commit": "7699ebb515a67d2ef9b70188dbd984f0d86b48f3",
+  "app_id": "ai.unplugged.posa.debug",
+  "app_version": "0.1.0-preview.5-debug",
+  "version_code": 11,
+  "apk_bytes": 468647252,
+  "apk_sha256": "b83201648980bc71372a88467d564148b8cc945815013fbbd4b1dac0b029d920",
+  "installed_base_apk_hash_matched": true,
+  "bundled_map": {
+    "path": "maps/pennsylvania.map",
+    "version": "2026-09-25",
+    "format": "Mapsforge v5",
+    "bytes": 270846851,
+    "sha256": "0a7d98acce86d95ec572eb6c704c915e58815f998b6169f51a6fb6e230d45ba9"
+  },
+  "requested_android_permissions": [],
+  "offline_before_install": {
+    "airplane_mode": true,
+    "wifi_enabled": false,
+    "mobile_data_enabled": false,
+    "default_network": "none",
+    "location_services_enabled": false
+  },
+  "offline_after_walkthrough": {
+    "airplane_mode": true,
+    "wifi_enabled": false,
+    "mobile_data_enabled": false,
+    "default_network": "none",
+    "location_services_enabled": false
+  },
+  "observations": [
+    {
+      "action": "Open Map from welcome",
+      "labels": [
+        "Point State Park",
+        "Allegheny River",
+        "Monongahela River",
+        "Gateway Station",
+        "Wood Street"
+      ],
+      "scale_m": 200,
+      "screenshot": "01-open.png",
+      "screenshot_sha256": "144ff7d5ac3e1095332a3e419903c8e98e329fa89d2aa87d65c99075934e4158"
+    },
+    {
+      "action": "Pan up and left",
+      "labels": [
+        "Pittsburgh Union Station",
+        "Steel Plaza",
+        "First Avenue"
+      ],
+      "scale_m": 200,
+      "screenshot": "02-pan.png",
+      "screenshot_sha256": "a5ebba2c345799862545b506fa83bf2d4a7c25c5070aed9743dad0185a3c2c49"
+    },
+    {
+      "action": "Tap Zoom in",
+      "labels": [
+        "Ross Street",
+        "Crosstown Boulevard",
+        "Station Square Trail"
+      ],
+      "scale_m": 100,
+      "screenshot": "03-zoom.png",
+      "screenshot_sha256": "ead4f011be85c5d75a73e6feab1e42a513994c1c56c2a8c90d57b93e60a7bc65"
+    },
+    {
+      "action": "Open Ask, wait for Search, force-stop and relaunch POSA, then open Map from Ask",
+      "result": "Returned to Point State Park at 200 m with both rivers labeled.",
+      "retry_note": "An initial forced stop immediately after tapping Open Ask returned to Welcome on relaunch. The retry confirmed Ask was visible before stopping the process."
+    },
+    {
+      "action": "Tap attribution",
+      "result": "Local notice displayed the Pennsylvania map name, OpenStreetMap credits, and September 25, 2026 Mapsforge date."
+    }
+  ],
+  "opening_view": {
+    "latitude": 40.4417,
+    "longitude": -80.0051,
+    "zoom": 15
+  }
+}

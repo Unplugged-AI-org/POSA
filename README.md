@@ -2,22 +2,22 @@
 
 Portable Offline Survival Assistant (POSA) is a free, open-source Android field companion from Unplugged AI. We’re building it for hikers and campers who want to carry guidance, maps, checklists, and field notes into places where cell coverage drops.
 
-## Day 5 · Offline Pennsylvania map
+## Day 6 · Offline place search and saved waypoints
 
-The Pennsylvania map now opens in downtown Pittsburgh. On a fresh Pixel 7 install with Wi-Fi, mobile data, and location services off, we could see Point State Park between the Allegheny and Monongahela rivers. After a pan and a zoom, Station Square Trail was readable. [Pixel 7 walkthrough and screenshots](https://github.com/Unplugged-AI-org/POSA/blob/67a33cb5e25e13ec373685c6a8f504a9098a9fbc/benchmark/offline-map-pixel-7/pittsburgh/README.md)
+Download downtown Pittsburgh before a trip to search for places by name in airplane mode. On the bundled Pennsylvania map you can mark a spot, name it, and return to it after reopening POSA. [Day 6 Android preview and SHA-256 checksum](https://github.com/Unplugged-AI-org/POSA/releases/tag/v0.1.0-preview.6) · [Build source](https://github.com/Unplugged-AI-org/POSA/tree/v0.1.0-preview.6)
 
-[Download the Android preview and SHA-256 checksum](https://github.com/Unplugged-AI-org/POSA/releases/tag/v0.1.0-preview.5) · [Browse the tested source](https://github.com/Unplugged-AI-org/POSA/tree/v0.1.0-preview.5)
+On the Pixel 7, an interrupted download left the 263,901-byte map on disk. The place index was missing and **Open downloaded map** stayed disabled. After reopening POSA, **Retry download** fetched the index and both files matched their SHA-256 checksums. With Wi-Fi off and no default network, a fresh launch returned one result for **Fort Pitt Museum** at 40.44068, −80.00966. [Day 6 Pixel 7 walkthrough](benchmark/offline-map-pixel-7/day-6/README.md)
 
 ### Try it on Android
 
-Alongside the statewide map, Ask searches 808 General Survival Skills cards by meaning in airplane mode. Snowflake Arctic Embed M v1.5 ranks the three most closely related cards for each question. Even a question outside the guide’s coverage can return cards. The emergency-kit example includes a reviewed answer and its source passage.
+Install the debug APK on a phone running Android 12 or later. If Android asks, allow the app you opened the APK with to install it. You can turn this permission off afterward. [Download the Day 6 APK](https://github.com/Unplugged-AI-org/POSA/releases/download/v0.1.0-preview.6/posa-0.1.0-preview.6-debug.apk)
 
-1. Open the [Day 5 preview APK](https://github.com/Unplugged-AI-org/POSA/releases/download/v0.1.0-preview.5/posa-0.1.0-preview.5-debug.apk) on a phone running Android 12 or later and tap **Install**. If Android asks, allow the app you opened the file with to install it. You can turn this permission off afterward.
-2. Enable airplane mode and switch off Wi-Fi. Launch POSA and tap **Open Map**. The map opens in downtown Pittsburgh, near Point State Park. Drag to pan and zoom in to read street and river names. Map works with location permission denied.
-3. Go back, tap **Open Ask**, enter `Where should I pitch camp tonight?`, and tap **Search**. Under **Top 3 related cards**, open **Choose and use a low-impact campsite**. **Back to results** returns to the list.
-4. For the reviewed example, tap **Use emergency kit question**, **Answer**, and **Show sources (1)** to read **Build A Kit**.
+1. **Download Pittsburgh.** While connected, tap **Open Map → Map areas** and then **Download area** under **Downtown Pittsburgh**. The map and place index total 538,333 bytes. You can tap **Pause download** during a transfer. After an interruption, reconnect and tap **Retry download**. Search becomes available when the screen says **Ready offline. Map and place index verified.**
+2. **Find a place offline.** Turn on airplane mode and switch off Wi-Fi. In **Map areas**, enter `Fort Pitt Museum` and tap **Search places**. Tap the result to see the museum marked on the downloaded map. **Open downloaded map** also lets you browse the area without a search.
+3. **Save a waypoint.** Return to the Pennsylvania map, then tap **Add waypoint**. Tap a point, or pan and choose **Use map center**. Enter a sample name and tap **Save**. Close POSA, reopen it offline, and tap **Open Map**. Look for the label at the same spot, or tap **Saved waypoints** to see its name and coordinates.
+4. **Try Ask offline.** Tap **Open Ask**, enter `Where should I pitch camp tonight?`, and tap **Search**. Under **Top 3 related cards**, open **Choose and use a low-impact campsite**. For the reviewed example, tap **Use emergency kit question**, **Answer**, then **Show sources (1)** to read **Build A Kit**.
 
-The APK includes the map and search data. On first opening Map, POSA makes a 271 MB copy in its private cache so Mapsforge can read tiles from disk. POSA requests neither internet nor location permission. Map data © OpenStreetMap contributors, licensed under the Open Database License. [Map attribution](https://www.openstreetmap.org/copyright)
+The APK includes the statewide map and search data for 808 General Survival Skills cards. Opening the bundled map the first time uses about 271 MB of private cache. The optional Pittsburgh download uses Android’s internet permission. Map and Ask work with location services turned off, and the app requests no location permission. Both Pittsburgh files come from the same OpenStreetMap extract. [Pack manifest, checksums and source](tools/map-packs/pittsburgh/README.md) · [Map attribution](https://www.openstreetmap.org/copyright)
 
 ## Why we’re building POSA
 
@@ -32,14 +32,14 @@ POSA’s public retrieval benchmark pairs the 808 preview cards with 100 labeled
 
 ## Build and install
 
-For the same Pittsburgh preview tested on the Pixel 7, start from the release tag in a fresh directory.
+Build the Day 6 preview from its release tag in a fresh directory.
 
 ```sh
-git clone --branch v0.1.0-preview.5 --depth 1 https://github.com/Unplugged-AI-org/POSA.git POSA-preview.5
-cd POSA-preview.5
+git clone --branch v0.1.0-preview.6 --depth 1 https://github.com/Unplugged-AI-org/POSA.git POSA-preview.6
+cd POSA-preview.6
 ```
 
-Use JDK 17 or 21, Python 3.9 or later, and the Android SDK with platform 36, Build Tools 35.0.0 and Platform Tools. Set `JAVA_HOME` to the JDK and `ANDROID_HOME` to the SDK. On the first build, Gradle downloads its build dependencies and prepares Snowflake’s pinned INT8 ONNX model, tokenizer, and the published POSA card index. These search assets total about 119 MB. Gradle also fetches the pinned Pennsylvania map (270,846,851 bytes, September 25, 2026). The build verifies the SHA-256 checksums and packages the map, the Mapsforge renderer, the search assets, and ONNX Runtime in the APK. Both features work offline on first launch.
+Use JDK 17 or 21, Python 3.9 or later, and the Android SDK with platform 36, Build Tools 35.0.0 and Platform Tools. Set `JAVA_HOME` to the JDK and `ANDROID_HOME` to the SDK. On the first build, Gradle downloads its build dependencies and prepares Snowflake’s pinned INT8 ONNX model, tokenizer, and the published POSA card index. These search assets total about 119 MB. Gradle also fetches the pinned Pennsylvania map (270,846,851 bytes, September 25, 2026). The build verifies the SHA-256 checksums and packages the map, the Mapsforge renderer, the search assets, and ONNX Runtime in the APK. The app downloads the optional Pittsburgh area when you select it in Map.
 
 ```sh
 ./gradlew :app:assembleDebug :app:testDebugUnitTest :app:lintDebug
@@ -48,11 +48,17 @@ python3 scripts/verify_sample.py app/build/outputs/apk/debug/app-debug.apk
 "$ANDROID_HOME/platform-tools/adb" -d install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-The debug APK is `ai.unplugged.posa.debug`, version `0.1.0-preview.5-debug` (11), targeting Android API 36. The [asset manifest](https://github.com/Unplugged-AI-org/POSA/blob/v0.1.0-preview.5/release/public-sample.json) identifies the collection, card count, attribution, sizes, and SHA-256 checksums. The `PennsylvaniaMapTest` unit test reads named features around Ohiopyle, Pittsburgh, Harrisburg, Erie, and Philadelphia from the bundled map. For the focused search test, run `./gradlew :app:testDebugUnitTest --tests '*FieldGuideTest'`.
+The debug APK is `ai.unplugged.posa.debug`, version `0.1.0-preview.6-debug` (12), targeting Android API 36. The asset manifest lists the collection, card count, attribution, sizes and SHA-256 checksums. [Asset manifest](release/public-sample.json)
+
+`PennsylvaniaMapTest` reads named features around Ohiopyle, Pittsburgh, Harrisburg, Erie, and Philadelphia from the bundled map. To run the two focused tests for the downloaded area, use the Gradle test filters below.
+
+```sh
+./gradlew :app:testDebugUnitTest --tests '*MapPackRetryPolicyTest' --tests '*MapPoiSearchServiceTest'
+```
 
 ## Verification
 
-Map opened from both the welcome screen and Ask on the Pixel 7. The test record includes the installed APK checksum, the map version, and the observed network and location settings. [Pittsburgh device record](https://github.com/Unplugged-AI-org/POSA/blob/67a33cb5e25e13ec373685c6a8f504a9098a9fbc/benchmark/offline-map-pixel-7/pittsburgh/result.json) · [Earlier Ohiopyle walkthrough](https://github.com/Unplugged-AI-org/POSA/blob/67a33cb5e25e13ec373685c6a8f504a9098a9fbc/benchmark/offline-map-pixel-7/README.md)
+On Day 5, the bundled map opened near Point State Park from both the welcome screen and Ask on a Pixel 7 in airplane mode. The Allegheny and Monongahela rivers were labeled, and Station Square Trail was readable after panning and zooming. The device record includes the installed APK checksum, map version, and observed network and location settings. [Pittsburgh device record](https://github.com/Unplugged-AI-org/POSA/blob/67a33cb5e25e13ec373685c6a8f504a9098a9fbc/benchmark/offline-map-pixel-7/pittsburgh/result.json) · [Earlier Ohiopyle walkthrough](https://github.com/Unplugged-AI-org/POSA/blob/67a33cb5e25e13ec373685c6a8f504a9098a9fbc/benchmark/offline-map-pixel-7/README.md)
 
 Ask reproduced all 105 of Snowflake’s ordered result lists in airplane mode on a physical Pixel 7 and an Android emulator. An accepted card ranked first on 97/100 answerable questions and in the top three on 100/100. The five unsupported questions also returned three related cards.
 
@@ -65,7 +71,7 @@ Each timing runs from tapping Search to the first accessibility-visible result t
 
 The [Day 2 walkthrough](https://github.com/Unplugged-AI-org/POSA/blob/v0.1.0-preview.5/benchmark/offline-keyword.json) covers shelter search, opening a result, a query with no match, and the reviewed emergency-kit passage. The [Day 1 record](https://github.com/Unplugged-AI-org/POSA/blob/v0.1.0-preview.5/benchmark/offline-source.json) documents the earlier staged build on a physical Pixel 7 running Android 17. Its emergency-kit passage opened in 4.62 seconds.
 
-Release signing is pending. The release bundle uses `ai.unplugged.posa`, version `0.1.0-preview.5` (11). In the release environment, set `POSA_RELEASE_STORE_FILE`, `POSA_RELEASE_STORE_PASSWORD`, `POSA_RELEASE_KEY_ALIAS` and `POSA_RELEASE_KEY_PASSWORD` for the designated upload key.
+Release signing is pending. The release bundle uses `ai.unplugged.posa`, version `0.1.0-preview.6` (12). In the release environment, set `POSA_RELEASE_STORE_FILE`, `POSA_RELEASE_STORE_PASSWORD`, `POSA_RELEASE_KEY_ALIAS` and `POSA_RELEASE_KEY_PASSWORD` for the designated upload key.
 
 ```sh
 ./gradlew :app:bundleRelease
@@ -77,4 +83,4 @@ keytool -printcert -jarfile "$bundle"
 
 Confirm that `jarsigner` reports a verified JAR and that the certificate SHA-256 matches the designated upload certificate. Record the bundle checksum separately from the APK checksum.
 
-POSA code is licensed under Apache 2.0. The Pennsylvania map uses ODbL 1.0, and the Mapsforge renderer uses LGPL v3 with the upstream linking exceptions. [POSA license](LICENSE) · [Project notice](NOTICE) · [Map and renderer notices](https://github.com/Unplugged-AI-org/POSA/tree/v0.1.0-preview.5/app/src/main/assets/notices)
+POSA code is licensed under Apache 2.0. Both maps and the Pittsburgh place index include data © OpenStreetMap contributors under ODbL 1.0. The Mapsforge renderer uses LGPL v3 with the upstream linking exceptions. [POSA license](LICENSE) · [Project notice](NOTICE) · [Map and renderer notices](app/src/main/assets/notices) · [Pittsburgh source and redistribution terms](tools/map-packs/pittsburgh/README.md#source-and-redistribution)

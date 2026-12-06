@@ -1,6 +1,6 @@
 {
   "id": "posa-offline-ask",
-  "version": "2026-12-02.2",
+  "version": "2026-12-06.1",
   "catalog_version": "2026-11-14.1",
   "assets": [
     {
@@ -34,13 +34,181 @@
       "attribution": "Unplugged AI, 2026 (Apache-2.0)",
       "bytes": 306,
       "sha256": "049d0eb18474baf95ce84ac62b231eef6b1be2346f3b44ca396d4988e098c534"
+    },
+    {
+      "path": "notices/SNOWFLAKE-NOTICE.txt",
+      "attribution": "Snowflake model and tokenizer attribution, and POSA index provenance.",
+      "source": "https://huggingface.co/Snowflake/snowflake-arctic-embed-m-v1.5/tree/e58a8f756156a1293d763f17e3aae643474e9b8a",
+      "bytes": 475,
+      "sha256": "9f675a836524f620b43cdcfdf3918064d3117dcd585a40be1008a4fd107bc589"
+    },
+    {
+      "path": "notices/ONNXRUNTIME-LICENSE.txt",
+      "attribution": "Microsoft ONNX Runtime 1.22.0 (MIT).",
+      "source": "https://github.com/microsoft/onnxruntime/blob/v1.22.0/LICENSE",
+      "bytes": 1073,
+      "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c"
+    },
+    {
+      "path": "notices/ONNXRUNTIME-THIRD-PARTY-NOTICES.txt",
+      "attribution": "Third-party licenses distributed with Microsoft ONNX Runtime 1.22.0.",
+      "source": "https://github.com/microsoft/onnxruntime/blob/v1.22.0/ThirdPartyNotices.txt",
+      "bytes": 326866,
+      "sha256": "e9e90971a8e75a9a8ac0c6412e29c1202d079998389915aa485f46c816c3b4cc"
+    },
+    {
+      "path": "retrieval/snowflake/model_int8.onnx",
+      "generated": true,
+      "attribution": "Snowflake Arctic Embed M v1.5, upstream INT8 ONNX model (Apache-2.0).",
+      "source": "https://huggingface.co/Snowflake/snowflake-arctic-embed-m-v1.5/resolve/e58a8f756156a1293d763f17e3aae643474e9b8a/onnx/model_int8.onnx",
+      "bytes": 110145162,
+      "sha256": "a18f437b2466863901a0bdc14904cf93246f5ecce0b656fc773bc2b7b2f84f6e"
+    },
+    {
+      "path": "retrieval/snowflake/tokenizer.json",
+      "generated": true,
+      "attribution": "Snowflake Arctic Embed M v1.5, upstream tokenizer (Apache-2.0).",
+      "source": "https://huggingface.co/Snowflake/snowflake-arctic-embed-m-v1.5/resolve/e58a8f756156a1293d763f17e3aae643474e9b8a/tokenizer.json",
+      "bytes": 711649,
+      "sha256": "91f1def9b9391fdabe028cd3f3fcc4efd34e5d1f08c3bf2de513ebb5911a1854"
+    },
+    {
+      "path": "retrieval/snowflake/index.f32",
+      "generated": true,
+      "attribution": "POSA normalized float32 embeddings of the 808 released General Survival Skills cards.",
+      "source": "https://huggingface.co/datasets/UnpluggedAI/posa-retrieval-bench/resolve/de3815091bb4b7dbe24e90808990f1a2e2e9f286/benchmark/retrieval/indexes/snowflake.npz",
+      "bytes": 7750656,
+      "sha256": "f700e39b733be50fd51422a550b0162291ec4df376edb62e32fa982520cbe689"
+    },
+    {
+      "path": "retrieval/snowflake/cards.json",
+      "generated": true,
+      "attribution": "POSA public card IDs and their first window offsets in the Snowflake index.",
+      "source": "https://huggingface.co/datasets/UnpluggedAI/posa-retrieval-bench/resolve/de3815091bb4b7dbe24e90808990f1a2e2e9f286/benchmark/retrieval/indexes/snowflake.npz",
+      "bytes": 9271,
+      "sha256": "2483414446d26f7e087d7d0c21fb1905152593c6c37aa1b11feb86e463e16f74"
+    },
+    {
+      "path": "maps/pennsylvania.sha256",
+      "attribution": "POSA SHA-256 checksum for the bundled statewide Pennsylvania file.",
+      "bytes": 65,
+      "sha256": "850ed4e3a087058db1af69f6814b2be25d59ea80c74a6264e5d6932f69043083"
+    },
+    {
+      "path": "notices/PENNSYLVANIA-MAP.txt",
+      "attribution": "OpenStreetMap, Mapsforge and POSA map provenance and ODbL attribution.",
+      "source": "https://download.mapsforge.org/",
+      "bytes": 735,
+      "sha256": "f095aa971c324703d70c9ce0e01cb29ff92bc19ba82227206a125f41abf1630c"
+    },
+    {
+      "path": "notices/ODbL-1.0.txt",
+      "attribution": "Open Data Commons, Open Database License 1.0.",
+      "source": "https://opendatacommons.org/licenses/odbl/odbl-10.txt",
+      "bytes": 25278,
+      "sha256": "607680718977f6f6c9607972afd98f208573f19251315ed1362a8589b51beaf5"
+    },
+    {
+      "path": "notices/MAP-RENDERER.txt",
+      "attribution": "Mapsforge and AndroidSVG credits and source links.",
+      "source": "https://github.com/mapsforge/mapsforge/tree/0.25.0",
+      "bytes": 676,
+      "sha256": "aa3ce37864bd3326734c61bc528d13e027380e3092c2b10394a2484853197171"
+    },
+    {
+      "path": "notices/MAPSFORGE-LGPL.txt",
+      "attribution": "Free Software Foundation, GNU Lesser General Public License v3 distributed with Mapsforge 0.25.0.",
+      "source": "https://raw.githubusercontent.com/mapsforge/mapsforge/0.25.0/COPYING.LESSER",
+      "bytes": 7651,
+      "sha256": "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768"
+    },
+    {
+      "path": "notices/MAPSFORGE-GPL.txt",
+      "attribution": "Free Software Foundation, GNU General Public License v3 distributed with Mapsforge 0.25.0.",
+      "source": "https://raw.githubusercontent.com/mapsforge/mapsforge/0.25.0/COPYING",
+      "bytes": 35147,
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+    },
+    {
+      "path": "maps/pennsylvania.map",
+      "generated": true,
+      "attribution": "© OpenStreetMap contributors, ODbL 1.0. Statewide Pennsylvania map distributed by Mapsforge.",
+      "version": "2026-09-25",
+      "format": "Mapsforge v5",
+      "license": "ODbL-1.0",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "upstream": "https://download.mapsforge.org/maps/v5/north-america/us/pennsylvania.map",
+      "source": "https://github.com/Unplugged-AI-org/POSA/releases/download/v0.1.0-preview.4/pennsylvania.map",
+      "mirror": "https://ftp-stud.hs-esslingen.de/pub/Mirrors/download.mapsforge.org/maps/v5/north-america/us/pennsylvania.map",
+      "bytes": 270846851,
+      "sha256": "0a7d98acce86d95ec572eb6c704c915e58815f998b6169f51a6fb6e230d45ba9"
     }
   ],
+  "map_theme": {
+    "artifact": "org.mapsforge:mapsforge-themes:0.25.0",
+    "source": "https://repo.maven.apache.org/maven2/org/mapsforge/mapsforge-themes/0.25.0/mapsforge-themes-0.25.0.jar",
+    "jar_sha256": "7385993826463765ec4bd35d00f41a8e55587f1424582dec60be72a8c84dcbba",
+    "file_count": 155,
+    "inventory_sha256": "cf51c65e104944b5eb93cd7e0e89171f87a46349e3b596b8806c2064c55280b1",
+    "inventory_format": "Sort JAR files under assets/ by path. Hash the UTF-8 sha256sum lines with two spaces before each relative path and LF line endings."
+  },
   "field_guide": {
     "name": "General Survival Skills",
     "source_pack_version": "2.0",
     "source_card_count": 817,
     "card_count": 808,
     "path": "cards/field-guide.json"
+  },
+  "semantic_search": {
+    "index_manifest": "benchmark/retrieval/indexes/snowflake.npz.json",
+    "index": {
+      "source": "https://huggingface.co/datasets/UnpluggedAI/posa-retrieval-bench/resolve/de3815091bb4b7dbe24e90808990f1a2e2e9f286/benchmark/retrieval/indexes/snowflake.npz",
+      "bytes": 7770808,
+      "sha256": "5e73531c123ee5df72bb2bf9beaee67926f9b9d82a0eeed6a3274fcbbc850328"
+    },
+    "runtime": {
+      "artifact": "com.microsoft.onnxruntime:onnxruntime-android:1.22.0",
+      "aar_sha256": "04a4617a9c797cf49225595e45b5546081cb34c86ac817581141577d3b7dbfe2",
+      "libraries": {
+        "arm64-v8a/libonnxruntime.so": {
+          "bytes": 18214224,
+          "sha256": "999ecfdb5b5a13e4097487773b6d71ce8a075408a237daab072e8f5e817bd78e"
+        },
+        "arm64-v8a/libonnxruntime4j_jni.so": {
+          "bytes": 100600,
+          "sha256": "5614bd018cca9031c4dbcfc2a3bece42fae52861a92ff09c4bd2491bd93ac758"
+        },
+        "armeabi-v7a/libonnxruntime.so": {
+          "bytes": 13242336,
+          "sha256": "2ca20b18eecc56d066018b4c741dbeaeb2627187e1277b63682377ade6608b39"
+        },
+        "armeabi-v7a/libonnxruntime4j_jni.so": {
+          "bytes": 73676,
+          "sha256": "36be6827cac176340ff9d3bbd170699f6726ef4f7fb495c05598ef78da8951d1"
+        },
+        "x86/libonnxruntime.so": {
+          "bytes": 21520628,
+          "sha256": "569eb4f19cfd11a6248c5019b509cd731444cbe85e74d72bdec4a743b245bea1"
+        },
+        "x86/libonnxruntime4j_jni.so": {
+          "bytes": 84656,
+          "sha256": "4f83b29ed1ed159ea40dc2708addcbef91e1e069f52e61f0a23fcd39a65edc4a"
+        },
+        "x86_64/libonnxruntime.so": {
+          "bytes": 21880016,
+          "sha256": "e3e67500ac56271802355bad3a46dcfcb90ce6392d9c4793b5a2c48da0d2a4e9"
+        },
+        "x86_64/libonnxruntime4j_jni.so": {
+          "bytes": 90728,
+          "sha256": "bc96f7f9245dbf66110dccab9394c9283188ce28c4ad6d8ba3dc1ded842b9324"
+        }
+      }
+    }
+  },
+  "downloadable_map_pack": {
+    "id": "pittsburgh",
+    "version": "2026-12-06.1",
+    "manifest": "https://github.com/Unplugged-AI-org/POSA/releases/download/map-pittsburgh-2026-12-06.1/manifest.json",
+    "bundled": false
   }
 }

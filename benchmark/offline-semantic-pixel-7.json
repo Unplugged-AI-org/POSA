@@ -1,0 +1,1015 @@
+{
+  "device": "Pixel 7",
+  "kind": "physical",
+  "android_api": 37,
+  "android_release": "17",
+  "android_build": "CP3A.261005.002.A1",
+  "conditions_before": {
+    "usb_powered": false,
+    "ac_powered": true,
+    "thermal_status": 0
+  },
+  "conditions_after": {
+    "usb_powered": false,
+    "ac_powered": true,
+    "thermal_status": 0
+  },
+  "apk_sha256": "61550f2c8894899eaa54b7b2f8514aface9770cfc4779c8e1b9d443675a84818",
+  "airplane_mode_wifi_off_no_default_network": true,
+  "opened_welcome": true,
+  "walkthrough": {
+    "id": "campsite",
+    "tap_to_first_visible_title_ms": 105.439901,
+    "query": "Where should I pitch camp tonight?",
+    "ranked_card_ids": [
+      "0601",
+      "0821",
+      "0822"
+    ],
+    "opened_card_id": "0601"
+  },
+  "reviewed_source": "Build A Kit",
+  "samples": [
+    {
+      "id": "q01",
+      "tap_to_first_visible_title_ms": 679.191081,
+      "ranked_card_ids": [
+        "0162",
+        "0093",
+        "0513"
+      ]
+    },
+    {
+      "id": "q02",
+      "tap_to_first_visible_title_ms": 111.030151,
+      "ranked_card_ids": [
+        "0229",
+        "0514",
+        "0382"
+      ]
+    },
+    {
+      "id": "q03",
+      "tap_to_first_visible_title_ms": 126.469483,
+      "ranked_card_ids": [
+        "0506",
+        "0037",
+        "0724"
+      ]
+    },
+    {
+      "id": "q04",
+      "tap_to_first_visible_title_ms": 112.643596,
+      "ranked_card_ids": [
+        "0726",
+        "0178",
+        "0479"
+      ]
+    },
+    {
+      "id": "q05",
+      "tap_to_first_visible_title_ms": 114.272095,
+      "ranked_card_ids": [
+        "0038",
+        "0119",
+        "0093"
+      ]
+    },
+    {
+      "id": "q06",
+      "tap_to_first_visible_title_ms": 119.771485,
+      "ranked_card_ids": [
+        "0482",
+        "0521",
+        "0522"
+      ]
+    },
+    {
+      "id": "q07",
+      "tap_to_first_visible_title_ms": 115.547892,
+      "ranked_card_ids": [
+        "0336",
+        "0660",
+        "0651"
+      ]
+    },
+    {
+      "id": "q08",
+      "tap_to_first_visible_title_ms": 130.380737,
+      "ranked_card_ids": [
+        "0384",
+        "0393",
+        "0762"
+      ]
+    },
+    {
+      "id": "q09",
+      "tap_to_first_visible_title_ms": 146.103678,
+      "ranked_card_ids": [
+        "0093",
+        "0393",
+        "0269"
+      ]
+    },
+    {
+      "id": "q10",
+      "tap_to_first_visible_title_ms": 119.395345,
+      "ranked_card_ids": [
+        "0844",
+        "0513",
+        "0093"
+      ]
+    },
+    {
+      "id": "q11",
+      "tap_to_first_visible_title_ms": 114.960328,
+      "ranked_card_ids": [
+        "0428",
+        "0596",
+        "0427"
+      ]
+    },
+    {
+      "id": "q12",
+      "tap_to_first_visible_title_ms": 133.763468,
+      "ranked_card_ids": [
+        "0712",
+        "0597",
+        "0822"
+      ]
+    },
+    {
+      "id": "q13",
+      "tap_to_first_visible_title_ms": 113.44694,
+      "ranked_card_ids": [
+        "0517",
+        "0821",
+        "0601"
+      ]
+    },
+    {
+      "id": "q14",
+      "tap_to_first_visible_title_ms": 120.472412,
+      "ranked_card_ids": [
+        "0431",
+        "0428",
+        "0842"
+      ]
+    },
+    {
+      "id": "q15",
+      "tap_to_first_visible_title_ms": 126.463664,
+      "ranked_card_ids": [
+        "0032",
+        "0764",
+        "0511"
+      ]
+    },
+    {
+      "id": "q16",
+      "tap_to_first_visible_title_ms": 115.12382,
+      "ranked_card_ids": [
+        "0007",
+        "0207",
+        "0599"
+      ]
+    },
+    {
+      "id": "q17",
+      "tap_to_first_visible_title_ms": 151.055704,
+      "ranked_card_ids": [
+        "0250",
+        "0414",
+        "0251"
+      ]
+    },
+    {
+      "id": "q18",
+      "tap_to_first_visible_title_ms": 140.222616,
+      "ranked_card_ids": [
+        "0836",
+        "0045",
+        "0413"
+      ]
+    },
+    {
+      "id": "q19",
+      "tap_to_first_visible_title_ms": 133.270305,
+      "ranked_card_ids": [
+        "0829",
+        "0206",
+        "0828"
+      ]
+    },
+    {
+      "id": "q20",
+      "tap_to_first_visible_title_ms": 128.958211,
+      "ranked_card_ids": [
+        "0598",
+        "0596",
+        "0760"
+      ]
+    },
+    {
+      "id": "q21",
+      "tap_to_first_visible_title_ms": 118.864502,
+      "ranked_card_ids": [
+        "0089",
+        "0824",
+        "0190"
+      ]
+    },
+    {
+      "id": "q22",
+      "tap_to_first_visible_title_ms": 129.802409,
+      "ranked_card_ids": [
+        "0381",
+        "0157",
+        "0258"
+      ]
+    },
+    {
+      "id": "q23",
+      "tap_to_first_visible_title_ms": 137.308146,
+      "ranked_card_ids": [
+        "0420",
+        "0706",
+        "0306"
+      ]
+    },
+    {
+      "id": "q24",
+      "tap_to_first_visible_title_ms": 126.528605,
+      "ranked_card_ids": [
+        "0719",
+        "0358",
+        "0007"
+      ]
+    },
+    {
+      "id": "q25",
+      "tap_to_first_visible_title_ms": 141.906006,
+      "ranked_card_ids": [
+        "0085",
+        "0757",
+        "0357"
+      ]
+    },
+    {
+      "id": "q26",
+      "tap_to_first_visible_title_ms": 129.422201,
+      "ranked_card_ids": [
+        "0188",
+        "0282",
+        "0085"
+      ]
+    },
+    {
+      "id": "q27",
+      "tap_to_first_visible_title_ms": 122.585937,
+      "ranked_card_ids": [
+        "0766",
+        "0341",
+        "0259"
+      ]
+    },
+    {
+      "id": "q28",
+      "tap_to_first_visible_title_ms": 125.263916,
+      "ranked_card_ids": [
+        "0824",
+        "0516",
+        "0823"
+      ]
+    },
+    {
+      "id": "q29",
+      "tap_to_first_visible_title_ms": 138.275553,
+      "ranked_card_ids": [
+        "0164",
+        "0603",
+        "0404"
+      ]
+    },
+    {
+      "id": "q30",
+      "tap_to_first_visible_title_ms": 136.809001,
+      "ranked_card_ids": [
+        "0718",
+        "0281",
+        "0705"
+      ]
+    },
+    {
+      "id": "q31",
+      "tap_to_first_visible_title_ms": 129.743571,
+      "ranked_card_ids": [
+        "0033",
+        "0022",
+        "0442"
+      ]
+    },
+    {
+      "id": "q32",
+      "tap_to_first_visible_title_ms": 135.942505,
+      "ranked_card_ids": [
+        "0022",
+        "0066",
+        "0033"
+      ]
+    },
+    {
+      "id": "q33",
+      "tap_to_first_visible_title_ms": 120.09554,
+      "ranked_card_ids": [
+        "0106",
+        "0022",
+        "0066"
+      ]
+    },
+    {
+      "id": "q34",
+      "tap_to_first_visible_title_ms": 120.087239,
+      "ranked_card_ids": [
+        "0383",
+        "0763",
+        "0624"
+      ]
+    },
+    {
+      "id": "q35",
+      "tap_to_first_visible_title_ms": 119.070516,
+      "ranked_card_ids": [
+        "0624",
+        "0601",
+        "0282"
+      ]
+    },
+    {
+      "id": "q36",
+      "tap_to_first_visible_title_ms": 126.570679,
+      "ranked_card_ids": [
+        "0557",
+        "0305",
+        "0565"
+      ]
+    },
+    {
+      "id": "q37",
+      "tap_to_first_visible_title_ms": 110.079794,
+      "ranked_card_ids": [
+        "0401",
+        "0084",
+        "0356"
+      ]
+    },
+    {
+      "id": "q38",
+      "tap_to_first_visible_title_ms": 107.024129,
+      "ranked_card_ids": [
+        "0117",
+        "0572",
+        "0785"
+      ]
+    },
+    {
+      "id": "q39",
+      "tap_to_first_visible_title_ms": 125.988729,
+      "ranked_card_ids": [
+        "0571",
+        "0785",
+        "0598"
+      ]
+    },
+    {
+      "id": "q40",
+      "tap_to_first_visible_title_ms": 131.594197,
+      "ranked_card_ids": [
+        "0305",
+        "0818",
+        "0566"
+      ]
+    },
+    {
+      "id": "q41",
+      "tap_to_first_visible_title_ms": 113.901407,
+      "ranked_card_ids": [
+        "0442",
+        "0238",
+        "0636"
+      ]
+    },
+    {
+      "id": "q42",
+      "tap_to_first_visible_title_ms": 123.233847,
+      "ranked_card_ids": [
+        "0132",
+        "0635",
+        "0059"
+      ]
+    },
+    {
+      "id": "q43",
+      "tap_to_first_visible_title_ms": 116.391805,
+      "ranked_card_ids": [
+        "0326",
+        "0069",
+        "0635"
+      ]
+    },
+    {
+      "id": "q44",
+      "tap_to_first_visible_title_ms": 128.846069,
+      "ranked_card_ids": [
+        "0319",
+        "0141",
+        "0632"
+      ]
+    },
+    {
+      "id": "q45",
+      "tap_to_first_visible_title_ms": 119.326335,
+      "ranked_card_ids": [
+        "0629",
+        "0628",
+        "0634"
+      ]
+    },
+    {
+      "id": "q46",
+      "tap_to_first_visible_title_ms": 126.296793,
+      "ranked_card_ids": [
+        "0074",
+        "0445",
+        "0446"
+      ]
+    },
+    {
+      "id": "q47",
+      "tap_to_first_visible_title_ms": 116.456706,
+      "ranked_card_ids": [
+        "0620",
+        "0416",
+        "0018"
+      ]
+    },
+    {
+      "id": "q48",
+      "tap_to_first_visible_title_ms": 120.971517,
+      "ranked_card_ids": [
+        "0131",
+        "0315",
+        "0316"
+      ]
+    },
+    {
+      "id": "q49",
+      "tap_to_first_visible_title_ms": 134.820191,
+      "ranked_card_ids": [
+        "0244",
+        "0607",
+        "0801"
+      ]
+    },
+    {
+      "id": "q50",
+      "tap_to_first_visible_title_ms": 111.445313,
+      "ranked_card_ids": [
+        "0035",
+        "0762",
+        "0843"
+      ]
+    },
+    {
+      "id": "q51",
+      "tap_to_first_visible_title_ms": 136.770549,
+      "ranked_card_ids": [
+        "0724",
+        "0506",
+        "0656"
+      ]
+    },
+    {
+      "id": "q52",
+      "tap_to_first_visible_title_ms": 135.86259,
+      "ranked_card_ids": [
+        "0477",
+        "0659",
+        "0376"
+      ]
+    },
+    {
+      "id": "q53",
+      "tap_to_first_visible_title_ms": 124.433553,
+      "ranked_card_ids": [
+        "0191",
+        "0382",
+        "0108"
+      ]
+    },
+    {
+      "id": "q54",
+      "tap_to_first_visible_title_ms": 134.87968,
+      "ranked_card_ids": [
+        "0099",
+        "0179",
+        "0507"
+      ]
+    },
+    {
+      "id": "q55",
+      "tap_to_first_visible_title_ms": 123.25118,
+      "ranked_card_ids": [
+        "0727",
+        "0150",
+        "0508"
+      ]
+    },
+    {
+      "id": "q56",
+      "tap_to_first_visible_title_ms": 125.319865,
+      "ranked_card_ids": [
+        "0051",
+        "0728",
+        "0479"
+      ]
+    },
+    {
+      "id": "q57",
+      "tap_to_first_visible_title_ms": 120.834473,
+      "ranked_card_ids": [
+        "0166",
+        "0384",
+        "0483"
+      ]
+    },
+    {
+      "id": "q58",
+      "tap_to_first_visible_title_ms": 128.490357,
+      "ranked_card_ids": [
+        "0656",
+        "0334",
+        "0513"
+      ]
+    },
+    {
+      "id": "q59",
+      "tap_to_first_visible_title_ms": 130.317465,
+      "ranked_card_ids": [
+        "0269",
+        "0759",
+        "0521"
+      ]
+    },
+    {
+      "id": "q60",
+      "tap_to_first_visible_title_ms": 140.219279,
+      "ranked_card_ids": [
+        "0660",
+        "0336",
+        "0067"
+      ]
+    },
+    {
+      "id": "q61",
+      "tap_to_first_visible_title_ms": 138.010824,
+      "ranked_card_ids": [
+        "0013",
+        "0839",
+        "0148"
+      ]
+    },
+    {
+      "id": "q62",
+      "tap_to_first_visible_title_ms": 133.894491,
+      "ranked_card_ids": [
+        "0837",
+        "0839",
+        "0332"
+      ]
+    },
+    {
+      "id": "q63",
+      "tap_to_first_visible_title_ms": 127.384522,
+      "ranked_card_ids": [
+        "0104",
+        "0393",
+        "0093"
+      ]
+    },
+    {
+      "id": "q64",
+      "tap_to_first_visible_title_ms": 116.072469,
+      "ranked_card_ids": [
+        "0043",
+        "0649",
+        "0045"
+      ]
+    },
+    {
+      "id": "q65",
+      "tap_to_first_visible_title_ms": 130.222941,
+      "ranked_card_ids": [
+        "0427",
+        "0167",
+        "0821"
+      ]
+    },
+    {
+      "id": "q66",
+      "tap_to_first_visible_title_ms": 117.331054,
+      "ranked_card_ids": [
+        "0346",
+        "0049",
+        "0842"
+      ]
+    },
+    {
+      "id": "q67",
+      "tap_to_first_visible_title_ms": 132.24414,
+      "ranked_card_ids": [
+        "0306",
+        "0598",
+        "0032"
+      ]
+    },
+    {
+      "id": "q68",
+      "tap_to_first_visible_title_ms": 137.01298,
+      "ranked_card_ids": [
+        "0763",
+        "0383",
+        "0821"
+      ]
+    },
+    {
+      "id": "q69",
+      "tap_to_first_visible_title_ms": 133.351684,
+      "ranked_card_ids": [
+        "0133",
+        "0601",
+        "0517"
+      ]
+    },
+    {
+      "id": "q70",
+      "tap_to_first_visible_title_ms": 132.022095,
+      "ranked_card_ids": [
+        "0767",
+        "0427",
+        "0388"
+      ]
+    },
+    {
+      "id": "q71",
+      "tap_to_first_visible_title_ms": 123.512329,
+      "ranked_card_ids": [
+        "0010",
+        "0669",
+        "0422"
+      ]
+    },
+    {
+      "id": "q72",
+      "tap_to_first_visible_title_ms": 116.958781,
+      "ranked_card_ids": [
+        "0047",
+        "0164",
+        "0085"
+      ]
+    },
+    {
+      "id": "q73",
+      "tap_to_first_visible_title_ms": 135.59314,
+      "ranked_card_ids": [
+        "0516",
+        "0824",
+        "0805"
+      ]
+    },
+    {
+      "id": "q74",
+      "tap_to_first_visible_title_ms": 133.093343,
+      "ranked_card_ids": [
+        "0603",
+        "0604",
+        "0280"
+      ]
+    },
+    {
+      "id": "q75",
+      "tap_to_first_visible_title_ms": 115.519206,
+      "ranked_card_ids": [
+        "0009",
+        "0719",
+        "0757"
+      ]
+    },
+    {
+      "id": "q76",
+      "tap_to_first_visible_title_ms": 139.576416,
+      "ranked_card_ids": [
+        "0756",
+        "0722",
+        "0412"
+      ]
+    },
+    {
+      "id": "q77",
+      "tap_to_first_visible_title_ms": 121.249023,
+      "ranked_card_ids": [
+        "0707",
+        "0756",
+        "0357"
+      ]
+    },
+    {
+      "id": "q78",
+      "tap_to_first_visible_title_ms": 119.853882,
+      "ranked_card_ids": [
+        "0797",
+        "0404",
+        "0843"
+      ]
+    },
+    {
+      "id": "q79",
+      "tap_to_first_visible_title_ms": 122.766195,
+      "ranked_card_ids": [
+        "0342",
+        "0210",
+        "0090"
+      ]
+    },
+    {
+      "id": "q80",
+      "tap_to_first_visible_title_ms": 123.106812,
+      "ranked_card_ids": [
+        "0757",
+        "0474",
+        "0719"
+      ]
+    },
+    {
+      "id": "q81",
+      "tap_to_first_visible_title_ms": 109.600382,
+      "ranked_card_ids": [
+        "0356",
+        "0084",
+        "0422"
+      ]
+    },
+    {
+      "id": "q82",
+      "tap_to_first_visible_title_ms": 135.690715,
+      "ranked_card_ids": [
+        "0422",
+        "0569",
+        "0305"
+      ]
+    },
+    {
+      "id": "q83",
+      "tap_to_first_visible_title_ms": 138.188152,
+      "ranked_card_ids": [
+        "0165",
+        "0383",
+        "0818"
+      ]
+    },
+    {
+      "id": "q84",
+      "tap_to_first_visible_title_ms": 129.356649,
+      "ranked_card_ids": [
+        "0173",
+        "0818",
+        "0058"
+      ]
+    },
+    {
+      "id": "q85",
+      "tap_to_first_visible_title_ms": 130.619832,
+      "ranked_card_ids": [
+        "0386",
+        "0811",
+        "0401"
+      ]
+    },
+    {
+      "id": "q86",
+      "tap_to_first_visible_title_ms": 112.388061,
+      "ranked_card_ids": [
+        "0001",
+        "0551",
+        "0561"
+      ]
+    },
+    {
+      "id": "q87",
+      "tap_to_first_visible_title_ms": 131.919109,
+      "ranked_card_ids": [
+        "0788",
+        "0703",
+        "0602"
+      ]
+    },
+    {
+      "id": "q88",
+      "tap_to_first_visible_title_ms": 116.889282,
+      "ranked_card_ids": [
+        "0231",
+        "0202",
+        "0352"
+      ]
+    },
+    {
+      "id": "q89",
+      "tap_to_first_visible_title_ms": 123.052816,
+      "ranked_card_ids": [
+        "0252",
+        "0491",
+        "0202"
+      ]
+    },
+    {
+      "id": "q90",
+      "tap_to_first_visible_title_ms": 119.465169,
+      "ranked_card_ids": [
+        "0298",
+        "0488",
+        "0252"
+      ]
+    },
+    {
+      "id": "q91",
+      "tap_to_first_visible_title_ms": 143.84021,
+      "ranked_card_ids": [
+        "0059",
+        "0323",
+        "0325"
+      ]
+    },
+    {
+      "id": "q92",
+      "tap_to_first_visible_title_ms": 133.780477,
+      "ranked_card_ids": [
+        "0238",
+        "0325",
+        "0059"
+      ]
+    },
+    {
+      "id": "q93",
+      "tap_to_first_visible_title_ms": 129.711711,
+      "ranked_card_ids": [
+        "0628",
+        "0629",
+        "0318"
+      ]
+    },
+    {
+      "id": "q94",
+      "tap_to_first_visible_title_ms": 104.836101,
+      "ranked_card_ids": [
+        "0161",
+        "0074",
+        "0446"
+      ]
+    },
+    {
+      "id": "q95",
+      "tap_to_first_visible_title_ms": 135.944702,
+      "ranked_card_ids": [
+        "0446",
+        "0416",
+        "0244"
+      ]
+    },
+    {
+      "id": "q96",
+      "tap_to_first_visible_title_ms": 122.470215,
+      "ranked_card_ids": [
+        "0243",
+        "0182",
+        "0753"
+      ]
+    },
+    {
+      "id": "q97",
+      "tap_to_first_visible_title_ms": 120.6486,
+      "ranked_card_ids": [
+        "0315",
+        "0446",
+        "0066"
+      ]
+    },
+    {
+      "id": "q98",
+      "tap_to_first_visible_title_ms": 120.798462,
+      "ranked_card_ids": [
+        "0005",
+        "0180",
+        "0716"
+      ]
+    },
+    {
+      "id": "q99",
+      "tap_to_first_visible_title_ms": 134.858236,
+      "ranked_card_ids": [
+        "0124",
+        "0507",
+        "0093"
+      ]
+    },
+    {
+      "id": "q100",
+      "tap_to_first_visible_title_ms": 119.458822,
+      "ranked_card_ids": [
+        "0160",
+        "0053",
+        "0841"
+      ]
+    },
+    {
+      "id": "n01",
+      "tap_to_first_visible_title_ms": 116.242636,
+      "ranked_card_ids": [
+        "0072",
+        "0324",
+        "0621"
+      ]
+    },
+    {
+      "id": "n02",
+      "tap_to_first_visible_title_ms": 138.436605,
+      "ranked_card_ids": [
+        "0047",
+        "0754",
+        "0033"
+      ]
+    },
+    {
+      "id": "n03",
+      "tap_to_first_visible_title_ms": 135.088867,
+      "ranked_card_ids": [
+        "0514",
+        "0754",
+        "0249"
+      ]
+    },
+    {
+      "id": "n04",
+      "tap_to_first_visible_title_ms": 115.4705,
+      "ranked_card_ids": [
+        "0105",
+        "0139",
+        "0479"
+      ]
+    },
+    {
+      "id": "n05",
+      "tap_to_first_visible_title_ms": 133.811564,
+      "ranked_card_ids": [
+        "0660",
+        "0178",
+        "0813"
+      ]
+    }
+  ],
+  "inputs": {
+    "corpus_sha256": "3f33916bfb4e6bd3c6530dacfd2c5592a909b047edb2e76c2d6c104801695c4c",
+    "queries_sha256": "f94c139cca55e1813636650108ecd7d7bfd5756cbfa33c8e3b115833911e87a3",
+    "negatives_sha256": "40202798a7b842c1c399df3dad5dd79ebc925b0d3b2b99a98a1890e6908709ac"
+  },
+  "reference_sha256": "919fc26bfe3c6e64b5b2ed430568c2a3304a0cd7f36ff2e396ccad0ddf99e4d0",
+  "scores": {
+    "overall": {
+      "total": 100,
+      "top1_hits": 97,
+      "top3_hits": 100
+    },
+    "topic": {
+      "total": 50,
+      "top1_hits": 50,
+      "top3_hits": 50
+    },
+    "detail": {
+      "total": 50,
+      "top1_hits": 47,
+      "top3_hits": 50
+    },
+    "no_answer": {
+      "total": 5,
+      "correct_empty": 0,
+      "false_returns": 5
+    }
+  },
+  "opened_card_id": "0162",
+  "scope": "Search touch down/up through first accessibility-visible result title. First query includes model setup.",
+  "first_tap_ms": 679.191081,
+  "warm_sample_count": 104,
+  "warm_median_ms": 126.38022849999999,
+  "warm_p95_ms": 140.219279,
+  "matched_rankings": 105,
+  "mismatches": []
+}

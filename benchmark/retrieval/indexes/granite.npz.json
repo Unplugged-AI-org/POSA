@@ -1,0 +1,28 @@
+{
+  "format": 1,
+  "corpus_sha256": "3f33916bfb4e6bd3c6530dacfd2c5592a909b047edb2e76c2d6c104801695c4c",
+  "encoder": {
+    "id": "ibm-granite/granite-embedding-30m-english",
+    "revision": "9b5b096411652ec1189c68fcfb90d0a82c5b45af",
+    "weights": "model.onnx",
+    "weights_sha256": "3a85876825c5144a646dd4da8d05271e2536774481849e8825102ca2126770fc",
+    "tokenizer_sha256": "33465117406b9007673e8ba283f7f1383d9b5094df947481af60eec94ed7d7bd",
+    "output": "logits",
+    "precision": "FP32",
+    "pooling": "CLS",
+    "query_prefix": "",
+    "document_prefix": "",
+    "pad_token": "<pad>",
+    "runtime": "ONNX Runtime CPU",
+    "max_tokens": 512,
+    "threads": 2,
+    "versions": {
+      "numpy": "1.26.4",
+      "onnxruntime": "1.22.0",
+      "tokenizers": "0.19.1"
+    }
+  },
+  "batch_size": 8,
+  "body_words": 128,
+  "index_sha256": "2b08a86b722cd60ab6b5c60c5341597ecaaf43cc6ae7e7a316a899f77654fbb1"
+}

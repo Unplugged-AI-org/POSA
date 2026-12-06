@@ -1,0 +1,1204 @@
+{
+  "format": "posa-device-report",
+  "schema_version": 1,
+  "execution": "native_app",
+  "packaged_at": "2026-12-03T16:12:43.421047+00:00",
+  "recorder_sha256": "65c9953745cef86d9c0e0dd98375faaf7a0788a060da429fea008b012956628d",
+  "device": {
+    "name": "Google sdk_gphone64_arm64",
+    "kind": "emulator",
+    "reported_os": "Android 12 (API 31)",
+    "conditions": "Android shell process. Timed FieldGuide.search after catalog setup, including reflection dispatch. Headless Android 12 API 31 arm64 emulator on an Apple M1 host. USB/network and power settings were not changed. One sequential pass after catalog setup.",
+    "observed_platform": "Android 12 (API 31)",
+    "processor": "ranchu",
+    "runtime": "Android Runtime (ART app_process)"
+  },
+  "run_sha256": "ada017cbca3f088a3a21304cb28fe05a047f0229bf2ac1197edeb95abc03fcec",
+  "run": {
+    "schema_version": 1,
+    "method": "keyword",
+    "dataset_edition": "0.1.0",
+    "inputs": {
+      "corpus_sha256": "3f33916bfb4e6bd3c6530dacfd2c5592a909b047edb2e76c2d6c104801695c4c",
+      "queries_sha256": "f94c139cca55e1813636650108ecd7d7bfd5756cbfa33c8e3b115833911e87a3",
+      "negatives_sha256": "40202798a7b842c1c399df3dad5dd79ebc925b0d3b2b99a98a1890e6908709ac"
+    },
+    "settings": {
+      "id": "FieldGuide.kt",
+      "revision": "ddf1378abf346fc5404f0661b2de69fae46619a3",
+      "runtime": "Android Runtime (ART app_process)",
+      "no_match_rule": "empty unless every non-stopword matches"
+    },
+    "environment": {
+      "platform": "Android 12 (API 31)",
+      "processor": "ranchu",
+      "architecture": "arm64-v8a"
+    },
+    "device_capture": {
+      "device": "Google sdk_gphone64_arm64",
+      "kind": "emulator",
+      "os": "Android 12 (API 31)",
+      "artifact": "POSA 0.1.0-preview.2-debug (8) APK, loaded by ART app_process",
+      "artifact_sha256": "7c3191479d9b5f6b01a6e0564b59c67b59db367f0e8f77ad0f781e61fe010052",
+      "source_revision": "ddf1378abf346fc5404f0661b2de69fae46619a3",
+      "conditions": "Android shell process. Timed FieldGuide.search after catalog setup, including reflection dispatch. Headless Android 12 API 31 arm64 emulator on an Apple M1 host. USB/network and power settings were not changed. One sequential pass after catalog setup."
+    },
+    "measurements": {
+      "native": {
+        "process_high_water_rss_bytes": 302235648,
+        "rss_method": "Linux /proc/self/status VmHWM for the entire ART process, including setup and all queries."
+      }
+    },
+    "predictions": [
+      {
+        "id": "q01",
+        "ranked_card_ids": [],
+        "native_search_ms": 12.042292
+      },
+      {
+        "id": "q02",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.76175
+      },
+      {
+        "id": "q03",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.529375
+      },
+      {
+        "id": "q04",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.674542
+      },
+      {
+        "id": "q05",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.969916
+      },
+      {
+        "id": "q06",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.72075
+      },
+      {
+        "id": "q07",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.531958
+      },
+      {
+        "id": "q08",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.637167
+      },
+      {
+        "id": "q09",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.957833
+      },
+      {
+        "id": "q10",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.628417
+      },
+      {
+        "id": "q11",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.631916
+      },
+      {
+        "id": "q12",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.669459
+      },
+      {
+        "id": "q13",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.561792
+      },
+      {
+        "id": "q14",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.476291
+      },
+      {
+        "id": "q15",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.459041
+      },
+      {
+        "id": "q16",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.540958
+      },
+      {
+        "id": "q17",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.433667
+      },
+      {
+        "id": "q18",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.478709
+      },
+      {
+        "id": "q19",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.43925
+      },
+      {
+        "id": "q20",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.500417
+      },
+      {
+        "id": "q21",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.558208
+      },
+      {
+        "id": "q22",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.723792
+      },
+      {
+        "id": "q23",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.55325
+      },
+      {
+        "id": "q24",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.6165
+      },
+      {
+        "id": "q25",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.683458
+      },
+      {
+        "id": "q26",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.491542
+      },
+      {
+        "id": "q27",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.419791
+      },
+      {
+        "id": "q28",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.528875
+      },
+      {
+        "id": "q29",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.384
+      },
+      {
+        "id": "q30",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.464792
+      },
+      {
+        "id": "q31",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.487708
+      },
+      {
+        "id": "q32",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.442542
+      },
+      {
+        "id": "q33",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.452167
+      },
+      {
+        "id": "q34",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.428667
+      },
+      {
+        "id": "q35",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.483375
+      },
+      {
+        "id": "q36",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.445833
+      },
+      {
+        "id": "q37",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.419042
+      },
+      {
+        "id": "q38",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.659042
+      },
+      {
+        "id": "q39",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.517333
+      },
+      {
+        "id": "q40",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.433583
+      },
+      {
+        "id": "q41",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.4715
+      },
+      {
+        "id": "q42",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.522666
+      },
+      {
+        "id": "q43",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.500958
+      },
+      {
+        "id": "q44",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.480083
+      },
+      {
+        "id": "q45",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.434291
+      },
+      {
+        "id": "q46",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.582875
+      },
+      {
+        "id": "q47",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.450916
+      },
+      {
+        "id": "q48",
+        "ranked_card_ids": [],
+        "native_search_ms": 1.054458
+      },
+      {
+        "id": "q49",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.548959
+      },
+      {
+        "id": "q50",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.500041
+      },
+      {
+        "id": "q51",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.920709
+      },
+      {
+        "id": "q52",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.301834
+      },
+      {
+        "id": "q53",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.31225
+      },
+      {
+        "id": "q54",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.54325
+      },
+      {
+        "id": "q55",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.411666
+      },
+      {
+        "id": "q56",
+        "ranked_card_ids": [],
+        "native_search_ms": 1.355792
+      },
+      {
+        "id": "q57",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.361542
+      },
+      {
+        "id": "q58",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.387125
+      },
+      {
+        "id": "q59",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.411
+      },
+      {
+        "id": "q60",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.365083
+      },
+      {
+        "id": "q61",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.285916
+      },
+      {
+        "id": "q62",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.358833
+      },
+      {
+        "id": "q63",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.329833
+      },
+      {
+        "id": "q64",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.418958
+      },
+      {
+        "id": "q65",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.310333
+      },
+      {
+        "id": "q66",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.281291
+      },
+      {
+        "id": "q67",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.474958
+      },
+      {
+        "id": "q68",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.346791
+      },
+      {
+        "id": "q69",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.334625
+      },
+      {
+        "id": "q70",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.320292
+      },
+      {
+        "id": "q71",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.380458
+      },
+      {
+        "id": "q72",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.440875
+      },
+      {
+        "id": "q73",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.518917
+      },
+      {
+        "id": "q74",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.255334
+      },
+      {
+        "id": "q75",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.297042
+      },
+      {
+        "id": "q76",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.283166
+      },
+      {
+        "id": "q77",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.307375
+      },
+      {
+        "id": "q78",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.311208
+      },
+      {
+        "id": "q79",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.287959
+      },
+      {
+        "id": "q80",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.281417
+      },
+      {
+        "id": "q81",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.658958
+      },
+      {
+        "id": "q82",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.347458
+      },
+      {
+        "id": "q83",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.34525
+      },
+      {
+        "id": "q84",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.85125
+      },
+      {
+        "id": "q85",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.489208
+      },
+      {
+        "id": "q86",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.306167
+      },
+      {
+        "id": "q87",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.50325
+      },
+      {
+        "id": "q88",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.299458
+      },
+      {
+        "id": "q89",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.378125
+      },
+      {
+        "id": "q90",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.279084
+      },
+      {
+        "id": "q91",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.290583
+      },
+      {
+        "id": "q92",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.57975
+      },
+      {
+        "id": "q93",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.691416
+      },
+      {
+        "id": "q94",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.525583
+      },
+      {
+        "id": "q95",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.43875
+      },
+      {
+        "id": "q96",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.70275
+      },
+      {
+        "id": "q97",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.437083
+      },
+      {
+        "id": "q98",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.464292
+      },
+      {
+        "id": "q99",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.47875
+      },
+      {
+        "id": "q100",
+        "ranked_card_ids": [],
+        "native_search_ms": 1.05325
+      },
+      {
+        "id": "n01",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.535917
+      },
+      {
+        "id": "n02",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.4415
+      },
+      {
+        "id": "n03",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.307875
+      },
+      {
+        "id": "n04",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.295583
+      },
+      {
+        "id": "n05",
+        "ranked_card_ids": [],
+        "native_search_ms": 0.326042
+      }
+    ],
+    "examples": [
+      {
+        "query": "shelter",
+        "total_matches": 129,
+        "ranked_card_ids": [
+          "0821",
+          "0690",
+          "0721"
+        ]
+      },
+      {
+        "query": "Where should I pitch camp tonight?",
+        "total_matches": 0,
+        "ranked_card_ids": []
+      },
+      {
+        "query": "xylophonicquasar",
+        "total_matches": 0,
+        "ranked_card_ids": []
+      }
+    ],
+    "source_sha256": {
+      "android/run.py": "9f7aacdefa95968b5e70745d667b7cb28c0b683942ca3d03fe2b40cbfe7e4f66",
+      "android/KeywordProbe.java": "29c49c5b7fcf8d1ca5b7fba17a95f0b5243424fbf4c63785151a8e5d4d4cacde"
+    },
+    "scores": {
+      "overall": {
+        "total": 100,
+        "top1_hits": 0,
+        "top3_hits": 0
+      },
+      "topic": {
+        "total": 50,
+        "top1_hits": 0,
+        "top3_hits": 0
+      },
+      "detail": {
+        "total": 50,
+        "top1_hits": 0,
+        "top3_hits": 0
+      },
+      "no_answer": {
+        "total": 5,
+        "correct_empty": 5,
+        "false_returns": 0
+      }
+    }
+  },
+  "samples": [
+    {
+      "scope": "native_retrieval",
+      "procedure": "One retrieval per scored query in recorded order, after setup.",
+      "run_sha256": "ada017cbca3f088a3a21304cb28fe05a047f0229bf2ac1197edeb95abc03fcec",
+      "samples": [
+        {
+          "query_id": "q01",
+          "phase": "first_after_setup",
+          "elapsed_ms": 12.042292
+        },
+        {
+          "query_id": "q02",
+          "phase": "warm",
+          "elapsed_ms": 0.76175
+        },
+        {
+          "query_id": "q03",
+          "phase": "warm",
+          "elapsed_ms": 0.529375
+        },
+        {
+          "query_id": "q04",
+          "phase": "warm",
+          "elapsed_ms": 0.674542
+        },
+        {
+          "query_id": "q05",
+          "phase": "warm",
+          "elapsed_ms": 0.969916
+        },
+        {
+          "query_id": "q06",
+          "phase": "warm",
+          "elapsed_ms": 0.72075
+        },
+        {
+          "query_id": "q07",
+          "phase": "warm",
+          "elapsed_ms": 0.531958
+        },
+        {
+          "query_id": "q08",
+          "phase": "warm",
+          "elapsed_ms": 0.637167
+        },
+        {
+          "query_id": "q09",
+          "phase": "warm",
+          "elapsed_ms": 0.957833
+        },
+        {
+          "query_id": "q10",
+          "phase": "warm",
+          "elapsed_ms": 0.628417
+        },
+        {
+          "query_id": "q11",
+          "phase": "warm",
+          "elapsed_ms": 0.631916
+        },
+        {
+          "query_id": "q12",
+          "phase": "warm",
+          "elapsed_ms": 0.669459
+        },
+        {
+          "query_id": "q13",
+          "phase": "warm",
+          "elapsed_ms": 0.561792
+        },
+        {
+          "query_id": "q14",
+          "phase": "warm",
+          "elapsed_ms": 0.476291
+        },
+        {
+          "query_id": "q15",
+          "phase": "warm",
+          "elapsed_ms": 0.459041
+        },
+        {
+          "query_id": "q16",
+          "phase": "warm",
+          "elapsed_ms": 0.540958
+        },
+        {
+          "query_id": "q17",
+          "phase": "warm",
+          "elapsed_ms": 0.433667
+        },
+        {
+          "query_id": "q18",
+          "phase": "warm",
+          "elapsed_ms": 0.478709
+        },
+        {
+          "query_id": "q19",
+          "phase": "warm",
+          "elapsed_ms": 0.43925
+        },
+        {
+          "query_id": "q20",
+          "phase": "warm",
+          "elapsed_ms": 0.500417
+        },
+        {
+          "query_id": "q21",
+          "phase": "warm",
+          "elapsed_ms": 0.558208
+        },
+        {
+          "query_id": "q22",
+          "phase": "warm",
+          "elapsed_ms": 0.723792
+        },
+        {
+          "query_id": "q23",
+          "phase": "warm",
+          "elapsed_ms": 0.55325
+        },
+        {
+          "query_id": "q24",
+          "phase": "warm",
+          "elapsed_ms": 0.6165
+        },
+        {
+          "query_id": "q25",
+          "phase": "warm",
+          "elapsed_ms": 0.683458
+        },
+        {
+          "query_id": "q26",
+          "phase": "warm",
+          "elapsed_ms": 0.491542
+        },
+        {
+          "query_id": "q27",
+          "phase": "warm",
+          "elapsed_ms": 0.419791
+        },
+        {
+          "query_id": "q28",
+          "phase": "warm",
+          "elapsed_ms": 0.528875
+        },
+        {
+          "query_id": "q29",
+          "phase": "warm",
+          "elapsed_ms": 0.384
+        },
+        {
+          "query_id": "q30",
+          "phase": "warm",
+          "elapsed_ms": 0.464792
+        },
+        {
+          "query_id": "q31",
+          "phase": "warm",
+          "elapsed_ms": 0.487708
+        },
+        {
+          "query_id": "q32",
+          "phase": "warm",
+          "elapsed_ms": 0.442542
+        },
+        {
+          "query_id": "q33",
+          "phase": "warm",
+          "elapsed_ms": 0.452167
+        },
+        {
+          "query_id": "q34",
+          "phase": "warm",
+          "elapsed_ms": 0.428667
+        },
+        {
+          "query_id": "q35",
+          "phase": "warm",
+          "elapsed_ms": 0.483375
+        },
+        {
+          "query_id": "q36",
+          "phase": "warm",
+          "elapsed_ms": 0.445833
+        },
+        {
+          "query_id": "q37",
+          "phase": "warm",
+          "elapsed_ms": 0.419042
+        },
+        {
+          "query_id": "q38",
+          "phase": "warm",
+          "elapsed_ms": 0.659042
+        },
+        {
+          "query_id": "q39",
+          "phase": "warm",
+          "elapsed_ms": 0.517333
+        },
+        {
+          "query_id": "q40",
+          "phase": "warm",
+          "elapsed_ms": 0.433583
+        },
+        {
+          "query_id": "q41",
+          "phase": "warm",
+          "elapsed_ms": 0.4715
+        },
+        {
+          "query_id": "q42",
+          "phase": "warm",
+          "elapsed_ms": 0.522666
+        },
+        {
+          "query_id": "q43",
+          "phase": "warm",
+          "elapsed_ms": 0.500958
+        },
+        {
+          "query_id": "q44",
+          "phase": "warm",
+          "elapsed_ms": 0.480083
+        },
+        {
+          "query_id": "q45",
+          "phase": "warm",
+          "elapsed_ms": 0.434291
+        },
+        {
+          "query_id": "q46",
+          "phase": "warm",
+          "elapsed_ms": 0.582875
+        },
+        {
+          "query_id": "q47",
+          "phase": "warm",
+          "elapsed_ms": 0.450916
+        },
+        {
+          "query_id": "q48",
+          "phase": "warm",
+          "elapsed_ms": 1.054458
+        },
+        {
+          "query_id": "q49",
+          "phase": "warm",
+          "elapsed_ms": 0.548959
+        },
+        {
+          "query_id": "q50",
+          "phase": "warm",
+          "elapsed_ms": 0.500041
+        },
+        {
+          "query_id": "q51",
+          "phase": "warm",
+          "elapsed_ms": 0.920709
+        },
+        {
+          "query_id": "q52",
+          "phase": "warm",
+          "elapsed_ms": 0.301834
+        },
+        {
+          "query_id": "q53",
+          "phase": "warm",
+          "elapsed_ms": 0.31225
+        },
+        {
+          "query_id": "q54",
+          "phase": "warm",
+          "elapsed_ms": 0.54325
+        },
+        {
+          "query_id": "q55",
+          "phase": "warm",
+          "elapsed_ms": 0.411666
+        },
+        {
+          "query_id": "q56",
+          "phase": "warm",
+          "elapsed_ms": 1.355792
+        },
+        {
+          "query_id": "q57",
+          "phase": "warm",
+          "elapsed_ms": 0.361542
+        },
+        {
+          "query_id": "q58",
+          "phase": "warm",
+          "elapsed_ms": 0.387125
+        },
+        {
+          "query_id": "q59",
+          "phase": "warm",
+          "elapsed_ms": 0.411
+        },
+        {
+          "query_id": "q60",
+          "phase": "warm",
+          "elapsed_ms": 0.365083
+        },
+        {
+          "query_id": "q61",
+          "phase": "warm",
+          "elapsed_ms": 0.285916
+        },
+        {
+          "query_id": "q62",
+          "phase": "warm",
+          "elapsed_ms": 0.358833
+        },
+        {
+          "query_id": "q63",
+          "phase": "warm",
+          "elapsed_ms": 0.329833
+        },
+        {
+          "query_id": "q64",
+          "phase": "warm",
+          "elapsed_ms": 0.418958
+        },
+        {
+          "query_id": "q65",
+          "phase": "warm",
+          "elapsed_ms": 0.310333
+        },
+        {
+          "query_id": "q66",
+          "phase": "warm",
+          "elapsed_ms": 0.281291
+        },
+        {
+          "query_id": "q67",
+          "phase": "warm",
+          "elapsed_ms": 0.474958
+        },
+        {
+          "query_id": "q68",
+          "phase": "warm",
+          "elapsed_ms": 0.346791
+        },
+        {
+          "query_id": "q69",
+          "phase": "warm",
+          "elapsed_ms": 0.334625
+        },
+        {
+          "query_id": "q70",
+          "phase": "warm",
+          "elapsed_ms": 0.320292
+        },
+        {
+          "query_id": "q71",
+          "phase": "warm",
+          "elapsed_ms": 0.380458
+        },
+        {
+          "query_id": "q72",
+          "phase": "warm",
+          "elapsed_ms": 0.440875
+        },
+        {
+          "query_id": "q73",
+          "phase": "warm",
+          "elapsed_ms": 0.518917
+        },
+        {
+          "query_id": "q74",
+          "phase": "warm",
+          "elapsed_ms": 0.255334
+        },
+        {
+          "query_id": "q75",
+          "phase": "warm",
+          "elapsed_ms": 0.297042
+        },
+        {
+          "query_id": "q76",
+          "phase": "warm",
+          "elapsed_ms": 0.283166
+        },
+        {
+          "query_id": "q77",
+          "phase": "warm",
+          "elapsed_ms": 0.307375
+        },
+        {
+          "query_id": "q78",
+          "phase": "warm",
+          "elapsed_ms": 0.311208
+        },
+        {
+          "query_id": "q79",
+          "phase": "warm",
+          "elapsed_ms": 0.287959
+        },
+        {
+          "query_id": "q80",
+          "phase": "warm",
+          "elapsed_ms": 0.281417
+        },
+        {
+          "query_id": "q81",
+          "phase": "warm",
+          "elapsed_ms": 0.658958
+        },
+        {
+          "query_id": "q82",
+          "phase": "warm",
+          "elapsed_ms": 0.347458
+        },
+        {
+          "query_id": "q83",
+          "phase": "warm",
+          "elapsed_ms": 0.34525
+        },
+        {
+          "query_id": "q84",
+          "phase": "warm",
+          "elapsed_ms": 0.85125
+        },
+        {
+          "query_id": "q85",
+          "phase": "warm",
+          "elapsed_ms": 0.489208
+        },
+        {
+          "query_id": "q86",
+          "phase": "warm",
+          "elapsed_ms": 0.306167
+        },
+        {
+          "query_id": "q87",
+          "phase": "warm",
+          "elapsed_ms": 0.50325
+        },
+        {
+          "query_id": "q88",
+          "phase": "warm",
+          "elapsed_ms": 0.299458
+        },
+        {
+          "query_id": "q89",
+          "phase": "warm",
+          "elapsed_ms": 0.378125
+        },
+        {
+          "query_id": "q90",
+          "phase": "warm",
+          "elapsed_ms": 0.279084
+        },
+        {
+          "query_id": "q91",
+          "phase": "warm",
+          "elapsed_ms": 0.290583
+        },
+        {
+          "query_id": "q92",
+          "phase": "warm",
+          "elapsed_ms": 0.57975
+        },
+        {
+          "query_id": "q93",
+          "phase": "warm",
+          "elapsed_ms": 0.691416
+        },
+        {
+          "query_id": "q94",
+          "phase": "warm",
+          "elapsed_ms": 0.525583
+        },
+        {
+          "query_id": "q95",
+          "phase": "warm",
+          "elapsed_ms": 0.43875
+        },
+        {
+          "query_id": "q96",
+          "phase": "warm",
+          "elapsed_ms": 0.70275
+        },
+        {
+          "query_id": "q97",
+          "phase": "warm",
+          "elapsed_ms": 0.437083
+        },
+        {
+          "query_id": "q98",
+          "phase": "warm",
+          "elapsed_ms": 0.464292
+        },
+        {
+          "query_id": "q99",
+          "phase": "warm",
+          "elapsed_ms": 0.47875
+        },
+        {
+          "query_id": "q100",
+          "phase": "warm",
+          "elapsed_ms": 1.05325
+        },
+        {
+          "query_id": "n01",
+          "phase": "warm",
+          "elapsed_ms": 0.535917
+        },
+        {
+          "query_id": "n02",
+          "phase": "warm",
+          "elapsed_ms": 0.4415
+        },
+        {
+          "query_id": "n03",
+          "phase": "warm",
+          "elapsed_ms": 0.307875
+        },
+        {
+          "query_id": "n04",
+          "phase": "warm",
+          "elapsed_ms": 0.295583
+        },
+        {
+          "query_id": "n05",
+          "phase": "warm",
+          "elapsed_ms": 0.326042
+        }
+      ]
+    }
+  ],
+  "scores": {
+    "overall": {
+      "total": 100,
+      "top1_hits": 0,
+      "top3_hits": 0
+    },
+    "topic": {
+      "total": 50,
+      "top1_hits": 0,
+      "top3_hits": 0
+    },
+    "detail": {
+      "total": 50,
+      "top1_hits": 0,
+      "top3_hits": 0
+    },
+    "no_answer": {
+      "total": 5,
+      "correct_empty": 5,
+      "false_returns": 0
+    }
+  },
+  "summary": [
+    {
+      "scope": "native_retrieval",
+      "procedure": "One retrieval per scored query in recorded order, after setup.",
+      "cold": {
+        "count": 0,
+        "p50_ms": null,
+        "p95_ms": null
+      },
+      "first_after_setup": {
+        "count": 1,
+        "p50_ms": 12.042292,
+        "p95_ms": 12.042292
+      },
+      "warm": {
+        "count": 104,
+        "p50_ms": 0.464542,
+        "p95_ms": 0.920709
+      }
+    }
+  ]
+}

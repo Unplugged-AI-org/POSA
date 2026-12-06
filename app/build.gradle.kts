@@ -12,6 +12,38 @@ val uploadKeyPassword = providers.environmentVariable("POSA_RELEASE_KEY_PASSWORD
 val hasUploadKey = listOf(uploadStoreFile, uploadStorePassword, uploadKeyAlias, uploadKeyPassword)
     .all { !it.orNull.isNullOrBlank() }
 
+val onnxRuntime = "com.microsoft.onnxruntime:onnxruntime-android:1.22.0"
+val runtimeArchive by configurations.creating {
+    isCanBeConsumed = false
+    isTransitive = false
+}
+val semanticAssets = layout.buildDirectory.dir("generated/assets/semantic")
+val prepareSemanticAssets by tasks.registering(Exec::class) {
+    workingDir(rootDir)
+    commandLine("python3", "scripts/prepare_semantic_assets.py", "--output", semanticAssets.get().asFile)
+    if (gradle.startParameter.isOffline) args("--offline")
+    inputs.files(
+        rootProject.file("scripts/prepare_semantic_assets.py"),
+        rootProject.file("release/public-sample.json"),
+        rootProject.file("benchmark/retrieval/indexes/snowflake.npz.json"),
+        file("src/main/assets/cards/field-guide.json"),
+    )
+    outputs.dir(semanticAssets)
+}
+val mapAssets = layout.buildDirectory.dir("generated/assets/map")
+val prepareMapAsset by tasks.registering(Exec::class) {
+    workingDir(rootDir)
+    commandLine("python3", "scripts/prepare_map_asset.py", "--output", mapAssets.get().asFile)
+    if (gradle.startParameter.isOffline) args("--offline")
+    inputs.files(
+        rootProject.file("scripts/prepare_map_asset.py"),
+        rootProject.file("scripts/prepare_semantic_assets.py"),
+        rootProject.file("release/public-sample.json"),
+        file("src/main/assets/maps/pennsylvania.sha256"),
+    )
+    outputs.dir(mapAssets)
+}
+
 android {
     namespace = "ai.unplugged.posa"
     compileSdk = 36
@@ -20,8 +52,8 @@ android {
         applicationId = "ai.unplugged.posa"
         minSdk = 31
         targetSdk = 36
-        versionCode = 8
-        versionName = "0.1.0-preview.2"
+        versionCode = 12
+        versionName = "0.1.0-preview.6"
     }
 
     signingConfigs {
@@ -50,7 +82,12 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     sourceSets.getByName("main").java.srcDir("src/main/posa")
+    sourceSets.getByName("main").assets.srcDir(semanticAssets)
+    sourceSets.getByName("main").assets.srcDir(mapAssets)
     sourceSets.getByName("test").resources.srcDir("src/main/assets")
+    androidResources.noCompress += listOf("onnx", "f32", "map")
+    // These prebuilt Maven binaries are already stripped. Preserve the release checksums.
+    packaging.jniLibs.keepDebugSymbols += "**/libonnxruntime*.so"
 }
 
 kotlin {
@@ -58,6 +95,12 @@ kotlin {
 }
 
 dependencies {
+    implementation(onnxRuntime)
+    val mapsforgeVersion = "0.25.0"
+    implementation("org.mapsforge:mapsforge-map-android:$mapsforgeVersion")
+    implementation("org.mapsforge:mapsforge-map-reader:$mapsforgeVersion")
+    implementation("org.mapsforge:mapsforge-themes:$mapsforgeVersion")
+    add(runtimeArchive.name, "$onnxRuntime@aar")
     testImplementation("junit:junit:4.13.2")
 }
 
@@ -71,8 +114,17 @@ tasks.matching { it.name == "preReleaseBuild" }.configureEach {
 }
 
 val verifyPublicSample by tasks.registering(Exec::class) {
+    dependsOn(prepareSemanticAssets, prepareMapAsset)
     workingDir(rootDir)
-    commandLine("python3", "scripts/verify_sample.py")
+    commandLine(
+        "python3", "scripts/verify_sample.py",
+        "--generated-assets", semanticAssets.get().asFile,
+        "--generated-assets", mapAssets.get().asFile,
+    )
+    inputs.dir(semanticAssets)
+    inputs.dir(mapAssets)
+    inputs.files(runtimeArchive)
+    doFirst { args("--runtime-aar", runtimeArchive.singleFile) }
     inputs.files(
         rootProject.file("scripts/verify_sample.py"),
         rootProject.file("release/public-sample.json"),

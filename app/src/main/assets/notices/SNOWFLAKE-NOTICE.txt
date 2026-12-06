@@ -1,0 +1,6 @@
+Snowflake Arctic Embed M v1.5
+Model and tokenizer by Snowflake, licensed under the Apache License, Version 2.0 (LICENSE.txt).
+Upstream release: https://huggingface.co/Snowflake/snowflake-arctic-embed-m-v1.5/tree/e58a8f756156a1293d763f17e3aae643474e9b8a
+POSA uses the upstream INT8 ONNX model and tokenizer without modification.
+Unplugged AI prepared the companion vector index from the General Survival Skills field guide.
+Card attribution is in GENERAL-SURVIVAL-NOTICE.txt.

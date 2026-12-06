@@ -1,0 +1,1063 @@
+{
+  "schema_version": 1,
+  "dataset_edition": "0.1.0",
+  "method": "bge",
+  "inputs": {
+    "corpus_sha256": "3f33916bfb4e6bd3c6530dacfd2c5592a909b047edb2e76c2d6c104801695c4c",
+    "queries_sha256": "f94c139cca55e1813636650108ecd7d7bfd5756cbfa33c8e3b115833911e87a3",
+    "negatives_sha256": "40202798a7b842c1c399df3dad5dd79ebc925b0d3b2b99a98a1890e6908709ac"
+  },
+  "settings": {
+    "id": "BAAI/bge-small-en-v1.5",
+    "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "weights": "onnx/model.onnx",
+    "weights_sha256": "828e1496d7fabb79cfa4dcd84fa38625c0d3d21da474a00f08db0f559940cf35",
+    "tokenizer_sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+    "output": "last_hidden_state",
+    "precision": "FP32",
+    "runtime": "ONNX Runtime CPU",
+    "pooling": "CLS",
+    "max_tokens": 512,
+    "query_prefix": "Represent this sentence for searching relevant passages: ",
+    "threads": 2,
+    "versions": {
+      "numpy": "1.26.4",
+      "onnxruntime": "1.22.0",
+      "tokenizers": "0.19.1"
+    },
+    "batch_size": 8,
+    "body_words_per_window": 128,
+    "document_text": "title + newline + summary + newline + consecutive body window",
+    "scoring": "maximum normalized float32 cosine across windows; ties by card ID",
+    "no_match_rule": "always return top 3",
+    "min_cosine": null
+  },
+  "source_sha256": {
+    "run.py": "4acf6c3708af0ed04b0227b43b96bff78f5fb8ac5c5685e0327e1c8af3349455",
+    "score.py": "fc69f785eb39d29b73c574d066d663091c9233852d9ecab40ae101e9dffaea73",
+    "keyword_search.py": "6212672592be92106c74b213761d3ee29e221ef8b9ac58ef51fead9a5a927ff1",
+    "embeddings.py": "0bf52efc64eb171421a08c0470d0dccbe7503e779bc8affa158f05bcbc29bf9a"
+  },
+  "environment": {
+    "platform": "macOS-26.1-arm64-arm-64bit",
+    "architecture": "arm64",
+    "processor": "Apple M1",
+    "python": "3.10.13",
+    "logical_cpu_count": 8
+  },
+  "measurements": {
+    "host": {
+      "model_download_bytes": 133804886,
+      "model_size_method": "combined ONNX weights and tokenizer.json",
+      "index_file_bytes": 3895480,
+      "index_sha256": "08ae81ecddf2ebb2718959af2b61189b88ad68cd201558433d065212becbbf0f",
+      "index_format": "uncompressed NPZ (float32 vectors, public IDs, start rows)",
+      "windows": 2523,
+      "dimensions": 384,
+      "scope": "one host call per scored query; encoding plus ranking after model/index setup",
+      "first_query_after_setup_ms": 18.8415,
+      "warm_count": 104,
+      "warm_median_ms": 40.3681,
+      "warm_p95_ms": 55.6137,
+      "p95_method": "nearest rank",
+      "peak_search_rss_bytes": 392069120,
+      "rss_method": "process RSS sampled every 20 ms during scored queries"
+    },
+    "pixel_7": null
+  },
+  "predictions": [
+    {
+      "id": "q01",
+      "ranked_card_ids": [
+        "0162",
+        "0037",
+        "0093"
+      ],
+      "host_search_ms": 18.8415
+    },
+    {
+      "id": "q02",
+      "ranked_card_ids": [
+        "0514",
+        "0229",
+        "0382"
+      ],
+      "host_search_ms": 45.2222
+    },
+    {
+      "id": "q03",
+      "ranked_card_ids": [
+        "0506",
+        "0037",
+        "0724"
+      ],
+      "host_search_ms": 35.336
+    },
+    {
+      "id": "q04",
+      "ranked_card_ids": [
+        "0726",
+        "0178",
+        "0657"
+      ],
+      "host_search_ms": 15.8245
+    },
+    {
+      "id": "q05",
+      "ranked_card_ids": [
+        "0038",
+        "0119",
+        "0790"
+      ],
+      "host_search_ms": 49.9264
+    },
+    {
+      "id": "q06",
+      "ranked_card_ids": [
+        "0269",
+        "0521",
+        "0522"
+      ],
+      "host_search_ms": 48.7567
+    },
+    {
+      "id": "q07",
+      "ranked_card_ids": [
+        "0336",
+        "0660",
+        "0626"
+      ],
+      "host_search_ms": 46.745
+    },
+    {
+      "id": "q08",
+      "ranked_card_ids": [
+        "0384",
+        "0762",
+        "0079"
+      ],
+      "host_search_ms": 40.1962
+    },
+    {
+      "id": "q09",
+      "ranked_card_ids": [
+        "0093",
+        "0269",
+        "0769"
+      ],
+      "host_search_ms": 67.7202
+    },
+    {
+      "id": "q10",
+      "ranked_card_ids": [
+        "0844",
+        "0093",
+        "0267"
+      ],
+      "host_search_ms": 34.9316
+    },
+    {
+      "id": "q11",
+      "ranked_card_ids": [
+        "0428",
+        "0427",
+        "0822"
+      ],
+      "host_search_ms": 50.8732
+    },
+    {
+      "id": "q12",
+      "ranked_card_ids": [
+        "0712",
+        "0597",
+        "0690"
+      ],
+      "host_search_ms": 46.5704
+    },
+    {
+      "id": "q13",
+      "ranked_card_ids": [
+        "0517",
+        "0821",
+        "0601"
+      ],
+      "host_search_ms": 30.321
+    },
+    {
+      "id": "q14",
+      "ranked_card_ids": [
+        "0431",
+        "0428",
+        "0598"
+      ],
+      "host_search_ms": 36.9678
+    },
+    {
+      "id": "q15",
+      "ranked_card_ids": [
+        "0032",
+        "0120",
+        "0511"
+      ],
+      "host_search_ms": 28.2572
+    },
+    {
+      "id": "q16",
+      "ranked_card_ids": [
+        "0599",
+        "0007",
+        "0207"
+      ],
+      "host_search_ms": 38.374
+    },
+    {
+      "id": "q17",
+      "ranked_card_ids": [
+        "0414",
+        "0250",
+        "0837"
+      ],
+      "host_search_ms": 31.828
+    },
+    {
+      "id": "q18",
+      "ranked_card_ids": [
+        "0836",
+        "0837",
+        "0839"
+      ],
+      "host_search_ms": 39.9515
+    },
+    {
+      "id": "q19",
+      "ranked_card_ids": [
+        "0829",
+        "0206",
+        "0828"
+      ],
+      "host_search_ms": 40.9323
+    },
+    {
+      "id": "q20",
+      "ranked_card_ids": [
+        "0598",
+        "0306",
+        "0427"
+      ],
+      "host_search_ms": 43.2156
+    },
+    {
+      "id": "q21",
+      "ranked_card_ids": [
+        "0089",
+        "0824",
+        "0109"
+      ],
+      "host_search_ms": 42.385
+    },
+    {
+      "id": "q22",
+      "ranked_card_ids": [
+        "0381",
+        "0157",
+        "0258"
+      ],
+      "host_search_ms": 41.8232
+    },
+    {
+      "id": "q23",
+      "ranked_card_ids": [
+        "0420",
+        "0686",
+        "0827"
+      ],
+      "host_search_ms": 37.6078
+    },
+    {
+      "id": "q24",
+      "ranked_card_ids": [
+        "0719",
+        "0757",
+        "0358"
+      ],
+      "host_search_ms": 61.5797
+    },
+    {
+      "id": "q25",
+      "ranked_card_ids": [
+        "0085",
+        "0404",
+        "0357"
+      ],
+      "host_search_ms": 41.4612
+    },
+    {
+      "id": "q26",
+      "ranked_card_ids": [
+        "0411",
+        "0188",
+        "0720"
+      ],
+      "host_search_ms": 46.7218
+    },
+    {
+      "id": "q27",
+      "ranked_card_ids": [
+        "0766",
+        "0259",
+        "0341"
+      ],
+      "host_search_ms": 46.7767
+    },
+    {
+      "id": "q28",
+      "ranked_card_ids": [
+        "0824",
+        "0420",
+        "0823"
+      ],
+      "host_search_ms": 36.4372
+    },
+    {
+      "id": "q29",
+      "ranked_card_ids": [
+        "0164",
+        "0358",
+        "0766"
+      ],
+      "host_search_ms": 38.0013
+    },
+    {
+      "id": "q30",
+      "ranked_card_ids": [
+        "0718",
+        "0281",
+        "0705"
+      ],
+      "host_search_ms": 41.3257
+    },
+    {
+      "id": "q31",
+      "ranked_card_ids": [
+        "0033",
+        "0022",
+        "0066"
+      ],
+      "host_search_ms": 40.1227
+    },
+    {
+      "id": "q32",
+      "ranked_card_ids": [
+        "0022",
+        "0066",
+        "0033"
+      ],
+      "host_search_ms": 43.1811
+    },
+    {
+      "id": "q33",
+      "ranked_card_ids": [
+        "0106",
+        "0022",
+        "0066"
+      ],
+      "host_search_ms": 36.612
+    },
+    {
+      "id": "q34",
+      "ranked_card_ids": [
+        "0383",
+        "0561",
+        "0624"
+      ],
+      "host_search_ms": 34.9722
+    },
+    {
+      "id": "q35",
+      "ranked_card_ids": [
+        "0624",
+        "0564",
+        "0601"
+      ],
+      "host_search_ms": 28.4127
+    },
+    {
+      "id": "q36",
+      "ranked_card_ids": [
+        "0557",
+        "0565",
+        "0675"
+      ],
+      "host_search_ms": 40.0146
+    },
+    {
+      "id": "q37",
+      "ranked_card_ids": [
+        "0401",
+        "0422",
+        "0386"
+      ],
+      "host_search_ms": 40.54
+    },
+    {
+      "id": "q38",
+      "ranked_card_ids": [
+        "0117",
+        "0572",
+        "0571"
+      ],
+      "host_search_ms": 38.6137
+    },
+    {
+      "id": "q39",
+      "ranked_card_ids": [
+        "0571",
+        "0572",
+        "0785"
+      ],
+      "host_search_ms": 28.5565
+    },
+    {
+      "id": "q40",
+      "ranked_card_ids": [
+        "0305",
+        "0818",
+        "0561"
+      ],
+      "host_search_ms": 55.6137
+    },
+    {
+      "id": "q41",
+      "ranked_card_ids": [
+        "0442",
+        "0238",
+        "0636"
+      ],
+      "host_search_ms": 61.4422
+    },
+    {
+      "id": "q42",
+      "ranked_card_ids": [
+        "0132",
+        "0635",
+        "0059"
+      ],
+      "host_search_ms": 35.1639
+    },
+    {
+      "id": "q43",
+      "ranked_card_ids": [
+        "0326",
+        "0069",
+        "0635"
+      ],
+      "host_search_ms": 38.9153
+    },
+    {
+      "id": "q44",
+      "ranked_card_ids": [
+        "0319",
+        "0321",
+        "0141"
+      ],
+      "host_search_ms": 31.926
+    },
+    {
+      "id": "q45",
+      "ranked_card_ids": [
+        "0628",
+        "0632",
+        "0629"
+      ],
+      "host_search_ms": 35.0702
+    },
+    {
+      "id": "q46",
+      "ranked_card_ids": [
+        "0445",
+        "0446",
+        "0074"
+      ],
+      "host_search_ms": 34.1505
+    },
+    {
+      "id": "q47",
+      "ranked_card_ids": [
+        "0620",
+        "0416",
+        "0317"
+      ],
+      "host_search_ms": 30.0425
+    },
+    {
+      "id": "q48",
+      "ranked_card_ids": [
+        "0131",
+        "0615",
+        "0316"
+      ],
+      "host_search_ms": 33.1137
+    },
+    {
+      "id": "q49",
+      "ranked_card_ids": [
+        "0244",
+        "0607",
+        "0801"
+      ],
+      "host_search_ms": 33.0577
+    },
+    {
+      "id": "q50",
+      "ranked_card_ids": [
+        "0035",
+        "0762",
+        "0385"
+      ],
+      "host_search_ms": 45.7244
+    },
+    {
+      "id": "q51",
+      "ranked_card_ids": [
+        "0724",
+        "0506",
+        "0656"
+      ],
+      "host_search_ms": 31.0483
+    },
+    {
+      "id": "q52",
+      "ranked_card_ids": [
+        "0477",
+        "0514",
+        "0382"
+      ],
+      "host_search_ms": 55.265
+    },
+    {
+      "id": "q53",
+      "ranked_card_ids": [
+        "0191",
+        "0108",
+        "0724"
+      ],
+      "host_search_ms": 29.9335
+    },
+    {
+      "id": "q54",
+      "ranked_card_ids": [
+        "0099",
+        "0179",
+        "0655"
+      ],
+      "host_search_ms": 38.9585
+    },
+    {
+      "id": "q55",
+      "ranked_card_ids": [
+        "0727",
+        "0150",
+        "0179"
+      ],
+      "host_search_ms": 29.7503
+    },
+    {
+      "id": "q56",
+      "ranked_card_ids": [
+        "0051",
+        "0759",
+        "0728"
+      ],
+      "host_search_ms": 38.3158
+    },
+    {
+      "id": "q57",
+      "ranked_card_ids": [
+        "0166",
+        "0483",
+        "0657"
+      ],
+      "host_search_ms": 44.1495
+    },
+    {
+      "id": "q58",
+      "ranked_card_ids": [
+        "0656",
+        "0724",
+        "0057"
+      ],
+      "host_search_ms": 47.4725
+    },
+    {
+      "id": "q59",
+      "ranked_card_ids": [
+        "0269",
+        "0482",
+        "0521"
+      ],
+      "host_search_ms": 32.4523
+    },
+    {
+      "id": "q60",
+      "ranked_card_ids": [
+        "0660",
+        "0067",
+        "0336"
+      ],
+      "host_search_ms": 41.6147
+    },
+    {
+      "id": "q61",
+      "ranked_card_ids": [
+        "0013",
+        "0414",
+        "0043"
+      ],
+      "host_search_ms": 51.3253
+    },
+    {
+      "id": "q62",
+      "ranked_card_ids": [
+        "0837",
+        "0414",
+        "0251"
+      ],
+      "host_search_ms": 45.426
+    },
+    {
+      "id": "q63",
+      "ranked_card_ids": [
+        "0104",
+        "0093",
+        "0393"
+      ],
+      "host_search_ms": 43.305
+    },
+    {
+      "id": "q64",
+      "ranked_card_ids": [
+        "0043",
+        "0649",
+        "0045"
+      ],
+      "host_search_ms": 38.1557
+    },
+    {
+      "id": "q65",
+      "ranked_card_ids": [
+        "0427",
+        "0167",
+        "0596"
+      ],
+      "host_search_ms": 45.0364
+    },
+    {
+      "id": "q66",
+      "ranked_card_ids": [
+        "0346",
+        "0257",
+        "0594"
+      ],
+      "host_search_ms": 42.8831
+    },
+    {
+      "id": "q67",
+      "ranked_card_ids": [
+        "0306",
+        "0595",
+        "0598"
+      ],
+      "host_search_ms": 31.0115
+    },
+    {
+      "id": "q68",
+      "ranked_card_ids": [
+        "0763",
+        "0821",
+        "0601"
+      ],
+      "host_search_ms": 41.6247
+    },
+    {
+      "id": "q69",
+      "ranked_card_ids": [
+        "0133",
+        "0601",
+        "0123"
+      ],
+      "host_search_ms": 45.6598
+    },
+    {
+      "id": "q70",
+      "ranked_card_ids": [
+        "0767",
+        "0388",
+        "0763"
+      ],
+      "host_search_ms": 32.7779
+    },
+    {
+      "id": "q71",
+      "ranked_card_ids": [
+        "0010",
+        "0669",
+        "0705"
+      ],
+      "host_search_ms": 38.5148
+    },
+    {
+      "id": "q72",
+      "ranked_card_ids": [
+        "0047",
+        "0570",
+        "0164"
+      ],
+      "host_search_ms": 37.9561
+    },
+    {
+      "id": "q73",
+      "ranked_card_ids": [
+        "0516",
+        "0824",
+        "0189"
+      ],
+      "host_search_ms": 39.1294
+    },
+    {
+      "id": "q74",
+      "ranked_card_ids": [
+        "0603",
+        "0604",
+        "0280"
+      ],
+      "host_search_ms": 48.473
+    },
+    {
+      "id": "q75",
+      "ranked_card_ids": [
+        "0009",
+        "0719",
+        "0757"
+      ],
+      "host_search_ms": 41.6978
+    },
+    {
+      "id": "q76",
+      "ranked_card_ids": [
+        "0756",
+        "0758",
+        "0752"
+      ],
+      "host_search_ms": 50.73
+    },
+    {
+      "id": "q77",
+      "ranked_card_ids": [
+        "0707",
+        "0708",
+        "0357"
+      ],
+      "host_search_ms": 41.2985
+    },
+    {
+      "id": "q78",
+      "ranked_card_ids": [
+        "0797",
+        "0404",
+        "0809"
+      ],
+      "host_search_ms": 49.5785
+    },
+    {
+      "id": "q79",
+      "ranked_card_ids": [
+        "0342",
+        "0210",
+        "0090"
+      ],
+      "host_search_ms": 33.6203
+    },
+    {
+      "id": "q80",
+      "ranked_card_ids": [
+        "0757",
+        "0474",
+        "0719"
+      ],
+      "host_search_ms": 49.724
+    },
+    {
+      "id": "q81",
+      "ranked_card_ids": [
+        "0356",
+        "0084",
+        "0569"
+      ],
+      "host_search_ms": 32.2233
+    },
+    {
+      "id": "q82",
+      "ranked_card_ids": [
+        "0422",
+        "0001",
+        "0561"
+      ],
+      "host_search_ms": 46.5092
+    },
+    {
+      "id": "q83",
+      "ranked_card_ids": [
+        "0165",
+        "0383",
+        "0401"
+      ],
+      "host_search_ms": 41.2113
+    },
+    {
+      "id": "q84",
+      "ranked_card_ids": [
+        "0173",
+        "0818",
+        "0411"
+      ],
+      "host_search_ms": 41.4127
+    },
+    {
+      "id": "q85",
+      "ranked_card_ids": [
+        "0386",
+        "0811",
+        "0401"
+      ],
+      "host_search_ms": 44.2239
+    },
+    {
+      "id": "q86",
+      "ranked_card_ids": [
+        "0001",
+        "0525",
+        "0552"
+      ],
+      "host_search_ms": 41.8784
+    },
+    {
+      "id": "q87",
+      "ranked_card_ids": [
+        "0788",
+        "0831",
+        "0084"
+      ],
+      "host_search_ms": 27.3875
+    },
+    {
+      "id": "q88",
+      "ranked_card_ids": [
+        "0231",
+        "0202",
+        "0214"
+      ],
+      "host_search_ms": 49.4563
+    },
+    {
+      "id": "q89",
+      "ranked_card_ids": [
+        "0252",
+        "0491",
+        "0623"
+      ],
+      "host_search_ms": 21.6664
+    },
+    {
+      "id": "q90",
+      "ranked_card_ids": [
+        "0298",
+        "0488",
+        "0252"
+      ],
+      "host_search_ms": 35.1868
+    },
+    {
+      "id": "q91",
+      "ranked_card_ids": [
+        "0059",
+        "0325",
+        "0135"
+      ],
+      "host_search_ms": 53.8456
+    },
+    {
+      "id": "q92",
+      "ranked_card_ids": [
+        "0325",
+        "0238",
+        "0059"
+      ],
+      "host_search_ms": 19.6008
+    },
+    {
+      "id": "q93",
+      "ranked_card_ids": [
+        "0628",
+        "0629",
+        "0632"
+      ],
+      "host_search_ms": 55.1922
+    },
+    {
+      "id": "q94",
+      "ranked_card_ids": [
+        "0161",
+        "0445",
+        "0446"
+      ],
+      "host_search_ms": 42.9809
+    },
+    {
+      "id": "q95",
+      "ranked_card_ids": [
+        "0446",
+        "0416",
+        "0607"
+      ],
+      "host_search_ms": 42.242
+    },
+    {
+      "id": "q96",
+      "ranked_card_ids": [
+        "0243",
+        "0752",
+        "0244"
+      ],
+      "host_search_ms": 39.1673
+    },
+    {
+      "id": "q97",
+      "ranked_card_ids": [
+        "0315",
+        "0131",
+        "0066"
+      ],
+      "host_search_ms": 30.4118
+    },
+    {
+      "id": "q98",
+      "ranked_card_ids": [
+        "0005",
+        "0180",
+        "0666"
+      ],
+      "host_search_ms": 32.7455
+    },
+    {
+      "id": "q99",
+      "ranked_card_ids": [
+        "0124",
+        "0423",
+        "0772"
+      ],
+      "host_search_ms": 30.0275
+    },
+    {
+      "id": "q100",
+      "ranked_card_ids": [
+        "0160",
+        "0841",
+        "0053"
+      ],
+      "host_search_ms": 60.3551
+    },
+    {
+      "id": "n01",
+      "ranked_card_ids": [
+        "0072",
+        "0622",
+        "0326"
+      ],
+      "host_search_ms": 22.1409
+    },
+    {
+      "id": "n02",
+      "ranked_card_ids": [
+        "0047",
+        "0488",
+        "0530"
+      ],
+      "host_search_ms": 52.8877
+    },
+    {
+      "id": "n03",
+      "ranked_card_ids": [
+        "0780",
+        "0514",
+        "0621"
+      ],
+      "host_search_ms": 58.1392
+    },
+    {
+      "id": "n04",
+      "ranked_card_ids": [
+        "0178",
+        "0621",
+        "0166"
+      ],
+      "host_search_ms": 22.0614
+    },
+    {
+      "id": "n05",
+      "ranked_card_ids": [
+        "0660",
+        "0178",
+        "0067"
+      ],
+      "host_search_ms": 41.2207
+    }
+  ],
+  "examples": [
+    {
+      "query": "shelter",
+      "ranked_card_ids": [
+        "0186",
+        "0346",
+        "0722"
+      ]
+    },
+    {
+      "query": "Where should I pitch camp tonight?",
+      "ranked_card_ids": [
+        "0601",
+        "0774",
+        "0821"
+      ]
+    },
+    {
+      "query": "xylophonicquasar",
+      "ranked_card_ids": [
+        "0838",
+        "0648",
+        "0480"
+      ]
+    }
+  ],
+  "scores": {
+    "overall": {
+      "total": 100,
+      "top1_hits": 89,
+      "top3_hits": 98
+    },
+    "topic": {
+      "total": 50,
+      "top1_hits": 47,
+      "top3_hits": 49
+    },
+    "detail": {
+      "total": 50,
+      "top1_hits": 42,
+      "top3_hits": 49
+    },
+    "no_answer": {
+      "total": 5,
+      "correct_empty": 0,
+      "false_returns": 5
+    }
+  }
+}

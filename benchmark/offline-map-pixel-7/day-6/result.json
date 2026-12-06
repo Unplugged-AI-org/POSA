@@ -1,0 +1,211 @@
+{
+  "date": "2026-12-06",
+  "result": "pass",
+  "device": "Physical Google Pixel 7",
+  "android": "17",
+  "api_level": 37,
+  "android_build": "CP3A.261005.002.A1",
+  "profile": "Fresh temporary secondary Android user",
+  "source_commit": "07619bc1d6b268c6838e1d60dfa7aff65a77d76a",
+  "app_id": "ai.unplugged.posa.debug",
+  "app_version": "0.1.0-preview.6-debug",
+  "version_code": 12,
+  "apk_bytes": 468873679,
+  "apk_sha256": "b093a12bd153813a0f137130a31e6b5f56b51522136591932f2f87f1320a7df9",
+  "installed_base_apk_hash_matched": true,
+  "requested_android_permissions": [
+    "android.permission.INTERNET"
+  ],
+  "location_permission_requested": false,
+  "download_pack": {
+    "name": "Downtown Pittsburgh",
+    "version": "2026-12-06.1",
+    "bytes": 538333,
+    "manifest": "../../../tools/map-packs/pittsburgh/manifest.json",
+    "known_place": "Fort Pitt Museum",
+    "asset_sha256_on_phone": {
+      "pittsburgh.map": "55dbd43c119b9642d9db2fbdb1b012e115e37dce5e49380279fc6ae894576ebe",
+      "pittsburgh.poi": "a69eed8ce88fcddf90bdb3b4dd2aacddac1de6bf392d7acebcfd12784d1a2569"
+    }
+  },
+  "download_start": {
+    "airplane_mode": true,
+    "wifi_enabled": true,
+    "default_network_present": true,
+    "location_services_enabled": false,
+    "network_rate_limit": false,
+    "proxy_used": false
+  },
+  "interruption": {
+    "action": "Disabled Wi-Fi after the first verified file, before the pair was ready.",
+    "seconds_from_start_to_wifi_cut": 1.634,
+    "staged_verified_map_bytes": 263901,
+    "staged_index_present": false,
+    "observed_message": "Download interrupted. Check your connection and retry.",
+    "observed_action": "Retry download",
+    "open_downloaded_map_enabled": false,
+    "search_field_visible": false,
+    "network": {
+      "airplane_mode": true,
+      "wifi_enabled": false,
+      "default_network": "none",
+      "location_services_enabled": false
+    },
+    "screenshot": "01-interrupted.webp"
+  },
+  "retry": {
+    "action": "Force-stop, reopen Map areas offline, restore Wi-Fi and tap Retry download.",
+    "observed": "Ready offline. Map and place index verified.",
+    "map_inode_before": 74572,
+    "map_inode_after": 74572,
+    "screenshot": "02-ready.webp"
+  },
+  "offline_search": {
+    "action": "Disable Wi-Fi, force-stop and reopen Map areas; search and open the sole result.",
+    "query": "Fort Pitt Museum",
+    "matches": 1,
+    "result": "Fort Pitt Museum · 40.44068, -80.00966",
+    "map_heading": "Downtown Pittsburgh",
+    "opened_map_label": "Fort Pitt Museum · 40.44068, -80.00966",
+    "network": {
+      "airplane_mode": true,
+      "wifi_enabled": false,
+      "default_network": "none",
+      "location_services_enabled": false
+    },
+    "screenshots": [
+      "03-offline-result.webp",
+      "04-offline-map.webp"
+    ]
+  },
+  "bundled_map": {
+    "action": "Open the Pennsylvania map, drag from (800, 1400) to (320, 980) over 600 ms, then tap Zoom in.",
+    "version": "2026-09-25",
+    "sha256": "0a7d98acce86d95ec572eb6c704c915e58815f998b6169f51a6fb6e230d45ba9",
+    "observations": [
+      {
+        "view": "open",
+        "scale_m": 200,
+        "labels": [
+          "Point State Park",
+          "Allegheny River",
+          "Monongahela River"
+        ],
+        "screenshot": "05-bundled-open.webp"
+      },
+      {
+        "view": "pan",
+        "scale_m": 200,
+        "labels": [
+          "Steel Plaza",
+          "First Avenue"
+        ],
+        "screenshot": "06-bundled-pan.webp"
+      },
+      {
+        "view": "zoom",
+        "scale_m": 100,
+        "labels": [
+          "Ross Street",
+          "Crosstown Boulevard"
+        ],
+        "screenshot": "07-bundled-zoom.webp"
+      }
+    ]
+  },
+  "waypoint": {
+    "action": "Save a named waypoint on the bundled map; force-stop POSA, reopen the bundled map and inspect the saved list.",
+    "name": "Trail meetup",
+    "position_before_restart": "40.43586, -79.99634",
+    "waypoint_visible_after_restart": true,
+    "saved_list_text_after_restart": "Trail meetup\n40.43586, -79.99634",
+    "network": {
+      "airplane_mode": true,
+      "wifi_enabled": false,
+      "default_network": "none",
+      "location_services_enabled": false
+    },
+    "screenshots": [
+      "08-waypoint-marker.webp",
+      "09-waypoint-list.webp"
+    ]
+  },
+  "focused_jvm_tests": {
+    "MapPackRetryPolicyTest": {
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0
+    },
+    "MapPoiSearchServiceTest": {
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "rehearsal_note": "An earlier, separate rehearsal used an artificial 48 kB/s limit and reached a read timeout. The recorded walkthrough began after clearing the app data and used ordinary Wi-Fi without throttling or a proxy.",
+  "screenshots": {
+    "01-interrupted": {
+      "file": "01-interrupted.webp",
+      "width": 1080,
+      "height": 2400,
+      "sha256": "84efb2e8ef548c6df4fa65d828cc87edf65d68f9c6e739fc18eec8019449b61a",
+      "original_png_sha256": "2cb10a531dcd304fb9573fa858a57c9b8190572ce42e182d0481d64719eb21c0"
+    },
+    "02-ready": {
+      "file": "02-ready.webp",
+      "width": 1080,
+      "height": 2400,
+      "sha256": "fe203742e3e07a554004366057f89c8504afb65288a88678da267981e635a284",
+      "original_png_sha256": "8b618c35abd071d909ee50f130cfff6032b5644842d40f72c7eeb5b89ef5feca"
+    },
+    "03-offline-result": {
+      "file": "03-offline-result.webp",
+      "width": 1080,
+      "height": 2400,
+      "sha256": "829b034d8e1aac7dd02dae1a233eed73922375939277078036d37d85aad7e4a4",
+      "original_png_sha256": "5c505cc24ab999b83583be092041ad4460219887cc7e31cde4d86dc297eb4c26"
+    },
+    "04-offline-map": {
+      "file": "04-offline-map.webp",
+      "width": 810,
+      "height": 1800,
+      "sha256": "f174a6df1178f12996c3bbae2b459879ae7e6a48d4433b3d3b4d360b751d98dd",
+      "original_png_sha256": "d2100dfcba01a16596f8b1c5f561642239d98587cd6dac2d86752dd32773b439"
+    },
+    "05-bundled-open": {
+      "file": "05-bundled-open.webp",
+      "width": 810,
+      "height": 1800,
+      "sha256": "f753093f83567fb43d79da2e1e41294148c272e9051d0f3ec28f38d575dcf867",
+      "original_png_sha256": "4544dffaa6cd552af82ece38acd3bd5ac7e18003e15070153fce49d8c7aeee19"
+    },
+    "06-bundled-pan": {
+      "file": "06-bundled-pan.webp",
+      "width": 810,
+      "height": 1800,
+      "sha256": "82d160b3cfc4a6283d73f2244eac47375f304ab722308ea32297f952fd3c7c49",
+      "original_png_sha256": "7873f59e6eed6da8dcef05e0a828b79e53fd08119086b6e34e3eb0a2ed502b06"
+    },
+    "07-bundled-zoom": {
+      "file": "07-bundled-zoom.webp",
+      "width": 810,
+      "height": 1800,
+      "sha256": "91362af5b5e693f5711cce0c00758f515a8541b88efc7a2f72c8b57f8b83fa79",
+      "original_png_sha256": "a66a856e963b0ed248b9ee041c7ddb29bfa60769ce15b58b8e02206761e8797b"
+    },
+    "08-waypoint-marker": {
+      "file": "08-waypoint-marker.webp",
+      "width": 810,
+      "height": 1800,
+      "sha256": "d83818093b7523dba79a3c4ee22acaa7034146cafb96eadac1a4fed9bf9e3224",
+      "original_png_sha256": "6c49b359f9ae9dd4906bb0f6b64bd0c5bafc95aa609414506c2185ba884c8df5"
+    },
+    "09-waypoint-list": {
+      "file": "09-waypoint-list.webp",
+      "width": 810,
+      "height": 1800,
+      "sha256": "0f5f822ab2eafaed42f59e4b394a860f5fb54c0e976903e3b2cffe9370908cce",
+      "original_png_sha256": "b9fc3da23e0438a4dcec000df2398ab9b3f1f354025647af43c26776b5374d09"
+    }
+  }
+}

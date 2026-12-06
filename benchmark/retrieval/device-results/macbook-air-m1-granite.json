@@ -1,0 +1,1660 @@
+{
+  "format": "posa-device-report",
+  "schema_version": 1,
+  "execution": "local_python",
+  "packaged_at": "2026-12-03T16:13:35.608748+00:00",
+  "recorder_sha256": "65c9953745cef86d9c0e0dd98375faaf7a0788a060da429fea008b012956628d",
+  "device": {
+    "name": "Apple MacBook Air M1 (MacBookAir10,1)",
+    "kind": "physical",
+    "reported_os": "macOS 26.1",
+    "conditions": "Local CPU retrieval on an 8 GiB Mac. The runner loaded the cached FP32 ONNX model and verified 2,523-window index before timing. Two ONNX Runtime threads. Each case ran once, including query encoding and card ranking.",
+    "observed_platform": "macOS-26.1-arm64-arm-64bit",
+    "processor": "Apple M1",
+    "runtime": "ONNX Runtime CPU"
+  },
+  "run_sha256": "d8ef7754a6d78b57be9db47895213b3b63d56ca75a4e8b3d58da3706b2a965fa",
+  "run": {
+    "schema_version": 1,
+    "dataset_edition": "0.1.0",
+    "method": "granite",
+    "inputs": {
+      "corpus_sha256": "3f33916bfb4e6bd3c6530dacfd2c5592a909b047edb2e76c2d6c104801695c4c",
+      "queries_sha256": "f94c139cca55e1813636650108ecd7d7bfd5756cbfa33c8e3b115833911e87a3",
+      "negatives_sha256": "40202798a7b842c1c399df3dad5dd79ebc925b0d3b2b99a98a1890e6908709ac"
+    },
+    "settings": {
+      "id": "ibm-granite/granite-embedding-30m-english",
+      "revision": "9b5b096411652ec1189c68fcfb90d0a82c5b45af",
+      "weights": "model.onnx",
+      "weights_sha256": "3a85876825c5144a646dd4da8d05271e2536774481849e8825102ca2126770fc",
+      "tokenizer_sha256": "33465117406b9007673e8ba283f7f1383d9b5094df947481af60eec94ed7d7bd",
+      "output": "logits",
+      "precision": "FP32",
+      "pooling": "CLS",
+      "query_prefix": "",
+      "document_prefix": "",
+      "pad_token": "<pad>",
+      "runtime": "ONNX Runtime CPU",
+      "max_tokens": 512,
+      "threads": 2,
+      "versions": {
+        "numpy": "1.26.4",
+        "onnxruntime": "1.22.0",
+        "tokenizers": "0.19.1"
+      },
+      "batch_size": 8,
+      "body_words_per_window": 128,
+      "document_text": "title + newline + summary + newline + consecutive body window",
+      "scoring": "maximum normalized float32 cosine across windows; ties by card ID",
+      "no_match_rule": "always return top 3",
+      "min_cosine": null
+    },
+    "source_sha256": {
+      "run.py": "d580833fc32a7b7623091864e5ded6c2efed6d90bff05a111a01485dd72edc3b",
+      "score.py": "c6fe9d388980fe7de254e410f6db8615e681a35aabb22805375456227a2e0e61",
+      "suite.py": "e0dfd281a8491246b52baf762043dc00de896d79b1c0c0e6618bad6bbe2f2403",
+      "keyword_search.py": "6212672592be92106c74b213761d3ee29e221ef8b9ac58ef51fead9a5a927ff1",
+      "embeddings.py": "234193ad79548c8f60c851d7b9b99a5dd0011fd4786b7ee8808f2109c8854a97"
+    },
+    "environment": {
+      "platform": "macOS-26.1-arm64-arm-64bit",
+      "architecture": "arm64",
+      "processor": "Apple M1",
+      "python": "3.10.13",
+      "logical_cpu_count": 8
+    },
+    "measurements": {
+      "host": {
+        "model_download_bytes": 122662814,
+        "model_size_method": "combined ONNX weights and tokenizer.json",
+        "index_file_bytes": 3895480,
+        "index_sha256": "2b08a86b722cd60ab6b5c60c5341597ecaaf43cc6ae7e7a316a899f77654fbb1",
+        "index_format": "uncompressed NPZ (float32 vectors, public IDs, start rows)",
+        "windows": 2523,
+        "dimensions": 384,
+        "scope": "one host call per scored query; encoding plus ranking after model/index setup",
+        "first_query_after_setup_ms": 21.9273,
+        "warm_count": 104,
+        "warm_median_ms": 20.94815,
+        "warm_p95_ms": 40.6875,
+        "p95_method": "nearest rank",
+        "peak_search_rss_bytes": 365772800,
+        "rss_method": "process RSS sampled every 20 ms during scored queries"
+      },
+      "pixel_7": null
+    },
+    "predictions": [
+      {
+        "id": "q01",
+        "ranked_card_ids": [
+          "0162",
+          "0513",
+          "0656"
+        ],
+        "host_search_ms": 21.9273
+      },
+      {
+        "id": "q02",
+        "ranked_card_ids": [
+          "0080",
+          "0229",
+          "0382"
+        ],
+        "host_search_ms": 25.4725
+      },
+      {
+        "id": "q03",
+        "ranked_card_ids": [
+          "0506",
+          "0724",
+          "0037"
+        ],
+        "host_search_ms": 26.2037
+      },
+      {
+        "id": "q04",
+        "ranked_card_ids": [
+          "0726",
+          "0178",
+          "0397"
+        ],
+        "host_search_ms": 10.9276
+      },
+      {
+        "id": "q05",
+        "ranked_card_ids": [
+          "0038",
+          "0119",
+          "0708"
+        ],
+        "host_search_ms": 25.2929
+      },
+      {
+        "id": "q06",
+        "ranked_card_ids": [
+          "0521",
+          "0269",
+          "0229"
+        ],
+        "host_search_ms": 25.8627
+      },
+      {
+        "id": "q07",
+        "ranked_card_ids": [
+          "0336",
+          "0660",
+          "0726"
+        ],
+        "host_search_ms": 15.4455
+      },
+      {
+        "id": "q08",
+        "ranked_card_ids": [
+          "0384",
+          "0601",
+          "0765"
+        ],
+        "host_search_ms": 9.5508
+      },
+      {
+        "id": "q09",
+        "ranked_card_ids": [
+          "0093",
+          "0483",
+          "0759"
+        ],
+        "host_search_ms": 29.2038
+      },
+      {
+        "id": "q10",
+        "ranked_card_ids": [
+          "0844",
+          "0057",
+          "0505"
+        ],
+        "host_search_ms": 28.3375
+      },
+      {
+        "id": "q11",
+        "ranked_card_ids": [
+          "0428",
+          "0822",
+          "0596"
+        ],
+        "host_search_ms": 19.6602
+      },
+      {
+        "id": "q12",
+        "ranked_card_ids": [
+          "0712",
+          "0597",
+          "0523"
+        ],
+        "host_search_ms": 16.9148
+      },
+      {
+        "id": "q13",
+        "ranked_card_ids": [
+          "0517",
+          "0111",
+          "0601"
+        ],
+        "host_search_ms": 8.6849
+      },
+      {
+        "id": "q14",
+        "ranked_card_ids": [
+          "0431",
+          "0428",
+          "0765"
+        ],
+        "host_search_ms": 14.6326
+      },
+      {
+        "id": "q15",
+        "ranked_card_ids": [
+          "0032",
+          "0118",
+          "0033"
+        ],
+        "host_search_ms": 5.5092
+      },
+      {
+        "id": "q16",
+        "ranked_card_ids": [
+          "0207",
+          "0007",
+          "0357"
+        ],
+        "host_search_ms": 17.9505
+      },
+      {
+        "id": "q17",
+        "ranked_card_ids": [
+          "0250",
+          "0414",
+          "0836"
+        ],
+        "host_search_ms": 14.601
+      },
+      {
+        "id": "q18",
+        "ranked_card_ids": [
+          "0836",
+          "0330",
+          "0250"
+        ],
+        "host_search_ms": 16.441
+      },
+      {
+        "id": "q19",
+        "ranked_card_ids": [
+          "0829",
+          "0206",
+          "0734"
+        ],
+        "host_search_ms": 12.1175
+      },
+      {
+        "id": "q20",
+        "ranked_card_ids": [
+          "0598",
+          "0306",
+          "0187"
+        ],
+        "host_search_ms": 27.5138
+      },
+      {
+        "id": "q21",
+        "ranked_card_ids": [
+          "0089",
+          "0824",
+          "0408"
+        ],
+        "host_search_ms": 10.8804
+      },
+      {
+        "id": "q22",
+        "ranked_card_ids": [
+          "0381",
+          "0258",
+          "0157"
+        ],
+        "host_search_ms": 8.5437
+      },
+      {
+        "id": "q23",
+        "ranked_card_ids": [
+          "0420",
+          "0827",
+          "0757"
+        ],
+        "host_search_ms": 13.6749
+      },
+      {
+        "id": "q24",
+        "ranked_card_ids": [
+          "0719",
+          "0009",
+          "0757"
+        ],
+        "host_search_ms": 16.2933
+      },
+      {
+        "id": "q25",
+        "ranked_card_ids": [
+          "0085",
+          "0357",
+          "0757"
+        ],
+        "host_search_ms": 25.8128
+      },
+      {
+        "id": "q26",
+        "ranked_card_ids": [
+          "0188",
+          "0411",
+          "0085"
+        ],
+        "host_search_ms": 20.9483
+      },
+      {
+        "id": "q27",
+        "ranked_card_ids": [
+          "0766",
+          "0164",
+          "0358"
+        ],
+        "host_search_ms": 24.9731
+      },
+      {
+        "id": "q28",
+        "ranked_card_ids": [
+          "0824",
+          "0516",
+          "0089"
+        ],
+        "host_search_ms": 6.1894
+      },
+      {
+        "id": "q29",
+        "ranked_card_ids": [
+          "0164",
+          "0007",
+          "0169"
+        ],
+        "host_search_ms": 18.1554
+      },
+      {
+        "id": "q30",
+        "ranked_card_ids": [
+          "0718",
+          "0281",
+          "0705"
+        ],
+        "host_search_ms": 20.8186
+      },
+      {
+        "id": "q31",
+        "ranked_card_ids": [
+          "0033",
+          "0767",
+          "0002"
+        ],
+        "host_search_ms": 20.121
+      },
+      {
+        "id": "q32",
+        "ranked_card_ids": [
+          "0022",
+          "0066",
+          "0311"
+        ],
+        "host_search_ms": 26.7928
+      },
+      {
+        "id": "q33",
+        "ranked_card_ids": [
+          "0106",
+          "0447",
+          "0022"
+        ],
+        "host_search_ms": 43.9438
+      },
+      {
+        "id": "q34",
+        "ranked_card_ids": [
+          "0383",
+          "0058",
+          "0002"
+        ],
+        "host_search_ms": 46.2622
+      },
+      {
+        "id": "q35",
+        "ranked_card_ids": [
+          "0624",
+          "0564",
+          "0708"
+        ],
+        "host_search_ms": 24.8419
+      },
+      {
+        "id": "q36",
+        "ranked_card_ids": [
+          "0557",
+          "0565",
+          "0305"
+        ],
+        "host_search_ms": 19.298
+      },
+      {
+        "id": "q37",
+        "ranked_card_ids": [
+          "0401",
+          "0084",
+          "0232"
+        ],
+        "host_search_ms": 11.9046
+      },
+      {
+        "id": "q38",
+        "ranked_card_ids": [
+          "0117",
+          "0572",
+          "0571"
+        ],
+        "host_search_ms": 22.8742
+      },
+      {
+        "id": "q39",
+        "ranked_card_ids": [
+          "0571",
+          "0572",
+          "0570"
+        ],
+        "host_search_ms": 19.7112
+      },
+      {
+        "id": "q40",
+        "ranked_card_ids": [
+          "0305",
+          "0422",
+          "0569"
+        ],
+        "host_search_ms": 20.948
+      },
+      {
+        "id": "q41",
+        "ranked_card_ids": [
+          "0442",
+          "0239",
+          "0636"
+        ],
+        "host_search_ms": 20.7266
+      },
+      {
+        "id": "q42",
+        "ranked_card_ids": [
+          "0132",
+          "0635",
+          "0322"
+        ],
+        "host_search_ms": 20.4447
+      },
+      {
+        "id": "q43",
+        "ranked_card_ids": [
+          "0326",
+          "0069",
+          "0322"
+        ],
+        "host_search_ms": 29.2217
+      },
+      {
+        "id": "q44",
+        "ranked_card_ids": [
+          "0319",
+          "0141",
+          "0632"
+        ],
+        "host_search_ms": 25.5414
+      },
+      {
+        "id": "q45",
+        "ranked_card_ids": [
+          "0634",
+          "0632",
+          "0633"
+        ],
+        "host_search_ms": 33.9094
+      },
+      {
+        "id": "q46",
+        "ranked_card_ids": [
+          "0074",
+          "0445",
+          "0446"
+        ],
+        "host_search_ms": 29.693
+      },
+      {
+        "id": "q47",
+        "ranked_card_ids": [
+          "0620",
+          "0416",
+          "0317"
+        ],
+        "host_search_ms": 40.8114
+      },
+      {
+        "id": "q48",
+        "ranked_card_ids": [
+          "0131",
+          "0066",
+          "0315"
+        ],
+        "host_search_ms": 28.334
+      },
+      {
+        "id": "q49",
+        "ranked_card_ids": [
+          "0244",
+          "0073",
+          "0607"
+        ],
+        "host_search_ms": 27.4016
+      },
+      {
+        "id": "q50",
+        "ranked_card_ids": [
+          "0035",
+          "0843",
+          "0762"
+        ],
+        "host_search_ms": 15.5197
+      },
+      {
+        "id": "q51",
+        "ranked_card_ids": [
+          "0724",
+          "0506",
+          "0513"
+        ],
+        "host_search_ms": 10.8622
+      },
+      {
+        "id": "q52",
+        "ranked_card_ids": [
+          "0477",
+          "0376",
+          "0382"
+        ],
+        "host_search_ms": 6.6529
+      },
+      {
+        "id": "q53",
+        "ranked_card_ids": [
+          "0191",
+          "0108",
+          "0724"
+        ],
+        "host_search_ms": 15.9698
+      },
+      {
+        "id": "q54",
+        "ranked_card_ids": [
+          "0099",
+          "0179",
+          "0507"
+        ],
+        "host_search_ms": 20.8907
+      },
+      {
+        "id": "q55",
+        "ranked_card_ids": [
+          "0727",
+          "0150",
+          "0179"
+        ],
+        "host_search_ms": 15.7686
+      },
+      {
+        "id": "q56",
+        "ranked_card_ids": [
+          "0728",
+          "0479",
+          "0521"
+        ],
+        "host_search_ms": 19.4247
+      },
+      {
+        "id": "q57",
+        "ranked_card_ids": [
+          "0166",
+          "0657",
+          "0483"
+        ],
+        "host_search_ms": 9.2588
+      },
+      {
+        "id": "q58",
+        "ranked_card_ids": [
+          "0724",
+          "0057",
+          "0334"
+        ],
+        "host_search_ms": 25.4717
+      },
+      {
+        "id": "q59",
+        "ranked_card_ids": [
+          "0269",
+          "0482",
+          "0521"
+        ],
+        "host_search_ms": 23.9094
+      },
+      {
+        "id": "q60",
+        "ranked_card_ids": [
+          "0660",
+          "0336",
+          "0726"
+        ],
+        "host_search_ms": 29.3319
+      },
+      {
+        "id": "q61",
+        "ranked_card_ids": [
+          "0455",
+          "0013",
+          "0250"
+        ],
+        "host_search_ms": 14.6248
+      },
+      {
+        "id": "q62",
+        "ranked_card_ids": [
+          "0837",
+          "0455",
+          "0332"
+        ],
+        "host_search_ms": 25.4914
+      },
+      {
+        "id": "q63",
+        "ranked_card_ids": [
+          "0104",
+          "0093",
+          "0414"
+        ],
+        "host_search_ms": 26.561
+      },
+      {
+        "id": "q64",
+        "ranked_card_ids": [
+          "0045",
+          "0836",
+          "0043"
+        ],
+        "host_search_ms": 20.8893
+      },
+      {
+        "id": "q65",
+        "ranked_card_ids": [
+          "0427",
+          "0821",
+          "0167"
+        ],
+        "host_search_ms": 23.7497
+      },
+      {
+        "id": "q66",
+        "ranked_card_ids": [
+          "0346",
+          "0594",
+          "0049"
+        ],
+        "host_search_ms": 14.279
+      },
+      {
+        "id": "q67",
+        "ranked_card_ids": [
+          "0306",
+          "0032",
+          "0511"
+        ],
+        "host_search_ms": 10.9703
+      },
+      {
+        "id": "q68",
+        "ranked_card_ids": [
+          "0763",
+          "0383",
+          "0601"
+        ],
+        "host_search_ms": 8.7362
+      },
+      {
+        "id": "q69",
+        "ranked_card_ids": [
+          "0133",
+          "0269",
+          "0601"
+        ],
+        "host_search_ms": 19.5166
+      },
+      {
+        "id": "q70",
+        "ranked_card_ids": [
+          "0767",
+          "0383",
+          "0427"
+        ],
+        "host_search_ms": 29.4343
+      },
+      {
+        "id": "q71",
+        "ranked_card_ids": [
+          "0010",
+          "0669",
+          "0112"
+        ],
+        "host_search_ms": 11.7804
+      },
+      {
+        "id": "q72",
+        "ranked_card_ids": [
+          "0047",
+          "0572",
+          "0274"
+        ],
+        "host_search_ms": 15.2631
+      },
+      {
+        "id": "q73",
+        "ranked_card_ids": [
+          "0824",
+          "0516",
+          "0189"
+        ],
+        "host_search_ms": 49.8663
+      },
+      {
+        "id": "q74",
+        "ranked_card_ids": [
+          "0603",
+          "0604",
+          "0280"
+        ],
+        "host_search_ms": 18.9959
+      },
+      {
+        "id": "q75",
+        "ranked_card_ids": [
+          "0009",
+          "0757",
+          "0164"
+        ],
+        "host_search_ms": 36.014
+      },
+      {
+        "id": "q76",
+        "ranked_card_ids": [
+          "0756",
+          "0758",
+          "0169"
+        ],
+        "host_search_ms": 24.1337
+      },
+      {
+        "id": "q77",
+        "ranked_card_ids": [
+          "0707",
+          "0708",
+          "0306"
+        ],
+        "host_search_ms": 16.1363
+      },
+      {
+        "id": "q78",
+        "ranked_card_ids": [
+          "0797",
+          "0404",
+          "0736"
+        ],
+        "host_search_ms": 40.6875
+      },
+      {
+        "id": "q79",
+        "ranked_card_ids": [
+          "0342",
+          "0210",
+          "0307"
+        ],
+        "host_search_ms": 24.4509
+      },
+      {
+        "id": "q80",
+        "ranked_card_ids": [
+          "0757",
+          "0474",
+          "0009"
+        ],
+        "host_search_ms": 26.8075
+      },
+      {
+        "id": "q81",
+        "ranked_card_ids": [
+          "0356",
+          "0084",
+          "0569"
+        ],
+        "host_search_ms": 25.1112
+      },
+      {
+        "id": "q82",
+        "ranked_card_ids": [
+          "0422",
+          "0305",
+          "0544"
+        ],
+        "host_search_ms": 33.8565
+      },
+      {
+        "id": "q83",
+        "ranked_card_ids": [
+          "0165",
+          "0561",
+          "0383"
+        ],
+        "host_search_ms": 27.8617
+      },
+      {
+        "id": "q84",
+        "ranked_card_ids": [
+          "0173",
+          "0058",
+          "0002"
+        ],
+        "host_search_ms": 17.0376
+      },
+      {
+        "id": "q85",
+        "ranked_card_ids": [
+          "0386",
+          "0401",
+          "0811"
+        ],
+        "host_search_ms": 15.0636
+      },
+      {
+        "id": "q86",
+        "ranked_card_ids": [
+          "0001",
+          "0197",
+          "0552"
+        ],
+        "host_search_ms": 22.9512
+      },
+      {
+        "id": "q87",
+        "ranked_card_ids": [
+          "0788",
+          "0831",
+          "0569"
+        ],
+        "host_search_ms": 14.0567
+      },
+      {
+        "id": "q88",
+        "ranked_card_ids": [
+          "0231",
+          "0646",
+          "0202"
+        ],
+        "host_search_ms": 16.3313
+      },
+      {
+        "id": "q89",
+        "ranked_card_ids": [
+          "0252",
+          "0822",
+          "0491"
+        ],
+        "host_search_ms": 23.6295
+      },
+      {
+        "id": "q90",
+        "ranked_card_ids": [
+          "0298",
+          "0488",
+          "0169"
+        ],
+        "host_search_ms": 31.7195
+      },
+      {
+        "id": "q91",
+        "ranked_card_ids": [
+          "0059",
+          "0635",
+          "0323"
+        ],
+        "host_search_ms": 28.6492
+      },
+      {
+        "id": "q92",
+        "ranked_card_ids": [
+          "0238",
+          "0059",
+          "0325"
+        ],
+        "host_search_ms": 25.0955
+      },
+      {
+        "id": "q93",
+        "ranked_card_ids": [
+          "0629",
+          "0628",
+          "0634"
+        ],
+        "host_search_ms": 23.2289
+      },
+      {
+        "id": "q94",
+        "ranked_card_ids": [
+          "0161",
+          "0445",
+          "0074"
+        ],
+        "host_search_ms": 23.0905
+      },
+      {
+        "id": "q95",
+        "ranked_card_ids": [
+          "0446",
+          "0416",
+          "0445"
+        ],
+        "host_search_ms": 46.7569
+      },
+      {
+        "id": "q96",
+        "ranked_card_ids": [
+          "0243",
+          "0395",
+          "0752"
+        ],
+        "host_search_ms": 22.5538
+      },
+      {
+        "id": "q97",
+        "ranked_card_ids": [
+          "0315",
+          "0066",
+          "0752"
+        ],
+        "host_search_ms": 23.2504
+      },
+      {
+        "id": "q98",
+        "ranked_card_ids": [
+          "0005",
+          "0666",
+          "0176"
+        ],
+        "host_search_ms": 26.9057
+      },
+      {
+        "id": "q99",
+        "ranked_card_ids": [
+          "0124",
+          "0424",
+          "0772"
+        ],
+        "host_search_ms": 17.2162
+      },
+      {
+        "id": "q100",
+        "ranked_card_ids": [
+          "0160",
+          "0841",
+          "0209"
+        ],
+        "host_search_ms": 15.5409
+      },
+      {
+        "id": "n01",
+        "ranked_card_ids": [
+          "0072",
+          "0088",
+          "0508"
+        ],
+        "host_search_ms": 22.1747
+      },
+      {
+        "id": "n02",
+        "ranked_card_ids": [
+          "0047",
+          "0709",
+          "0176"
+        ],
+        "host_search_ms": 35.2962
+      },
+      {
+        "id": "n03",
+        "ranked_card_ids": [
+          "0658",
+          "0621",
+          "0315"
+        ],
+        "host_search_ms": 27.1421
+      },
+      {
+        "id": "n04",
+        "ranked_card_ids": [
+          "0022",
+          "0166",
+          "0626"
+        ],
+        "host_search_ms": 14.7613
+      },
+      {
+        "id": "n05",
+        "ranked_card_ids": [
+          "0660",
+          "0178",
+          "0067"
+        ],
+        "host_search_ms": 7.5835
+      }
+    ],
+    "examples": [
+      {
+        "query": "shelter",
+        "ranked_card_ids": [
+          "0528",
+          "0829",
+          "0304"
+        ]
+      },
+      {
+        "query": "Where should I pitch camp tonight?",
+        "ranked_card_ids": [
+          "0133",
+          "0601",
+          "0427"
+        ]
+      },
+      {
+        "query": "xylophonicquasar",
+        "ranked_card_ids": [
+          "0509",
+          "0209",
+          "0650"
+        ]
+      }
+    ],
+    "scores": {
+      "overall": {
+        "total": 100,
+        "top1_hits": 87,
+        "top3_hits": 95
+      },
+      "topic": {
+        "total": 50,
+        "top1_hits": 47,
+        "top3_hits": 49
+      },
+      "detail": {
+        "total": 50,
+        "top1_hits": 40,
+        "top3_hits": 46
+      },
+      "no_answer": {
+        "total": 5,
+        "correct_empty": 0,
+        "false_returns": 5
+      }
+    }
+  },
+  "samples": [
+    {
+      "scope": "python_retrieval",
+      "procedure": "One retrieval per scored query in recorded order, after setup.",
+      "run_sha256": "d8ef7754a6d78b57be9db47895213b3b63d56ca75a4e8b3d58da3706b2a965fa",
+      "samples": [
+        {
+          "query_id": "q01",
+          "phase": "first_after_setup",
+          "elapsed_ms": 21.9273
+        },
+        {
+          "query_id": "q02",
+          "phase": "warm",
+          "elapsed_ms": 25.4725
+        },
+        {
+          "query_id": "q03",
+          "phase": "warm",
+          "elapsed_ms": 26.2037
+        },
+        {
+          "query_id": "q04",
+          "phase": "warm",
+          "elapsed_ms": 10.9276
+        },
+        {
+          "query_id": "q05",
+          "phase": "warm",
+          "elapsed_ms": 25.2929
+        },
+        {
+          "query_id": "q06",
+          "phase": "warm",
+          "elapsed_ms": 25.8627
+        },
+        {
+          "query_id": "q07",
+          "phase": "warm",
+          "elapsed_ms": 15.4455
+        },
+        {
+          "query_id": "q08",
+          "phase": "warm",
+          "elapsed_ms": 9.5508
+        },
+        {
+          "query_id": "q09",
+          "phase": "warm",
+          "elapsed_ms": 29.2038
+        },
+        {
+          "query_id": "q10",
+          "phase": "warm",
+          "elapsed_ms": 28.3375
+        },
+        {
+          "query_id": "q11",
+          "phase": "warm",
+          "elapsed_ms": 19.6602
+        },
+        {
+          "query_id": "q12",
+          "phase": "warm",
+          "elapsed_ms": 16.9148
+        },
+        {
+          "query_id": "q13",
+          "phase": "warm",
+          "elapsed_ms": 8.6849
+        },
+        {
+          "query_id": "q14",
+          "phase": "warm",
+          "elapsed_ms": 14.6326
+        },
+        {
+          "query_id": "q15",
+          "phase": "warm",
+          "elapsed_ms": 5.5092
+        },
+        {
+          "query_id": "q16",
+          "phase": "warm",
+          "elapsed_ms": 17.9505
+        },
+        {
+          "query_id": "q17",
+          "phase": "warm",
+          "elapsed_ms": 14.601
+        },
+        {
+          "query_id": "q18",
+          "phase": "warm",
+          "elapsed_ms": 16.441
+        },
+        {
+          "query_id": "q19",
+          "phase": "warm",
+          "elapsed_ms": 12.1175
+        },
+        {
+          "query_id": "q20",
+          "phase": "warm",
+          "elapsed_ms": 27.5138
+        },
+        {
+          "query_id": "q21",
+          "phase": "warm",
+          "elapsed_ms": 10.8804
+        },
+        {
+          "query_id": "q22",
+          "phase": "warm",
+          "elapsed_ms": 8.5437
+        },
+        {
+          "query_id": "q23",
+          "phase": "warm",
+          "elapsed_ms": 13.6749
+        },
+        {
+          "query_id": "q24",
+          "phase": "warm",
+          "elapsed_ms": 16.2933
+        },
+        {
+          "query_id": "q25",
+          "phase": "warm",
+          "elapsed_ms": 25.8128
+        },
+        {
+          "query_id": "q26",
+          "phase": "warm",
+          "elapsed_ms": 20.9483
+        },
+        {
+          "query_id": "q27",
+          "phase": "warm",
+          "elapsed_ms": 24.9731
+        },
+        {
+          "query_id": "q28",
+          "phase": "warm",
+          "elapsed_ms": 6.1894
+        },
+        {
+          "query_id": "q29",
+          "phase": "warm",
+          "elapsed_ms": 18.1554
+        },
+        {
+          "query_id": "q30",
+          "phase": "warm",
+          "elapsed_ms": 20.8186
+        },
+        {
+          "query_id": "q31",
+          "phase": "warm",
+          "elapsed_ms": 20.121
+        },
+        {
+          "query_id": "q32",
+          "phase": "warm",
+          "elapsed_ms": 26.7928
+        },
+        {
+          "query_id": "q33",
+          "phase": "warm",
+          "elapsed_ms": 43.9438
+        },
+        {
+          "query_id": "q34",
+          "phase": "warm",
+          "elapsed_ms": 46.2622
+        },
+        {
+          "query_id": "q35",
+          "phase": "warm",
+          "elapsed_ms": 24.8419
+        },
+        {
+          "query_id": "q36",
+          "phase": "warm",
+          "elapsed_ms": 19.298
+        },
+        {
+          "query_id": "q37",
+          "phase": "warm",
+          "elapsed_ms": 11.9046
+        },
+        {
+          "query_id": "q38",
+          "phase": "warm",
+          "elapsed_ms": 22.8742
+        },
+        {
+          "query_id": "q39",
+          "phase": "warm",
+          "elapsed_ms": 19.7112
+        },
+        {
+          "query_id": "q40",
+          "phase": "warm",
+          "elapsed_ms": 20.948
+        },
+        {
+          "query_id": "q41",
+          "phase": "warm",
+          "elapsed_ms": 20.7266
+        },
+        {
+          "query_id": "q42",
+          "phase": "warm",
+          "elapsed_ms": 20.4447
+        },
+        {
+          "query_id": "q43",
+          "phase": "warm",
+          "elapsed_ms": 29.2217
+        },
+        {
+          "query_id": "q44",
+          "phase": "warm",
+          "elapsed_ms": 25.5414
+        },
+        {
+          "query_id": "q45",
+          "phase": "warm",
+          "elapsed_ms": 33.9094
+        },
+        {
+          "query_id": "q46",
+          "phase": "warm",
+          "elapsed_ms": 29.693
+        },
+        {
+          "query_id": "q47",
+          "phase": "warm",
+          "elapsed_ms": 40.8114
+        },
+        {
+          "query_id": "q48",
+          "phase": "warm",
+          "elapsed_ms": 28.334
+        },
+        {
+          "query_id": "q49",
+          "phase": "warm",
+          "elapsed_ms": 27.4016
+        },
+        {
+          "query_id": "q50",
+          "phase": "warm",
+          "elapsed_ms": 15.5197
+        },
+        {
+          "query_id": "q51",
+          "phase": "warm",
+          "elapsed_ms": 10.8622
+        },
+        {
+          "query_id": "q52",
+          "phase": "warm",
+          "elapsed_ms": 6.6529
+        },
+        {
+          "query_id": "q53",
+          "phase": "warm",
+          "elapsed_ms": 15.9698
+        },
+        {
+          "query_id": "q54",
+          "phase": "warm",
+          "elapsed_ms": 20.8907
+        },
+        {
+          "query_id": "q55",
+          "phase": "warm",
+          "elapsed_ms": 15.7686
+        },
+        {
+          "query_id": "q56",
+          "phase": "warm",
+          "elapsed_ms": 19.4247
+        },
+        {
+          "query_id": "q57",
+          "phase": "warm",
+          "elapsed_ms": 9.2588
+        },
+        {
+          "query_id": "q58",
+          "phase": "warm",
+          "elapsed_ms": 25.4717
+        },
+        {
+          "query_id": "q59",
+          "phase": "warm",
+          "elapsed_ms": 23.9094
+        },
+        {
+          "query_id": "q60",
+          "phase": "warm",
+          "elapsed_ms": 29.3319
+        },
+        {
+          "query_id": "q61",
+          "phase": "warm",
+          "elapsed_ms": 14.6248
+        },
+        {
+          "query_id": "q62",
+          "phase": "warm",
+          "elapsed_ms": 25.4914
+        },
+        {
+          "query_id": "q63",
+          "phase": "warm",
+          "elapsed_ms": 26.561
+        },
+        {
+          "query_id": "q64",
+          "phase": "warm",
+          "elapsed_ms": 20.8893
+        },
+        {
+          "query_id": "q65",
+          "phase": "warm",
+          "elapsed_ms": 23.7497
+        },
+        {
+          "query_id": "q66",
+          "phase": "warm",
+          "elapsed_ms": 14.279
+        },
+        {
+          "query_id": "q67",
+          "phase": "warm",
+          "elapsed_ms": 10.9703
+        },
+        {
+          "query_id": "q68",
+          "phase": "warm",
+          "elapsed_ms": 8.7362
+        },
+        {
+          "query_id": "q69",
+          "phase": "warm",
+          "elapsed_ms": 19.5166
+        },
+        {
+          "query_id": "q70",
+          "phase": "warm",
+          "elapsed_ms": 29.4343
+        },
+        {
+          "query_id": "q71",
+          "phase": "warm",
+          "elapsed_ms": 11.7804
+        },
+        {
+          "query_id": "q72",
+          "phase": "warm",
+          "elapsed_ms": 15.2631
+        },
+        {
+          "query_id": "q73",
+          "phase": "warm",
+          "elapsed_ms": 49.8663
+        },
+        {
+          "query_id": "q74",
+          "phase": "warm",
+          "elapsed_ms": 18.9959
+        },
+        {
+          "query_id": "q75",
+          "phase": "warm",
+          "elapsed_ms": 36.014
+        },
+        {
+          "query_id": "q76",
+          "phase": "warm",
+          "elapsed_ms": 24.1337
+        },
+        {
+          "query_id": "q77",
+          "phase": "warm",
+          "elapsed_ms": 16.1363
+        },
+        {
+          "query_id": "q78",
+          "phase": "warm",
+          "elapsed_ms": 40.6875
+        },
+        {
+          "query_id": "q79",
+          "phase": "warm",
+          "elapsed_ms": 24.4509
+        },
+        {
+          "query_id": "q80",
+          "phase": "warm",
+          "elapsed_ms": 26.8075
+        },
+        {
+          "query_id": "q81",
+          "phase": "warm",
+          "elapsed_ms": 25.1112
+        },
+        {
+          "query_id": "q82",
+          "phase": "warm",
+          "elapsed_ms": 33.8565
+        },
+        {
+          "query_id": "q83",
+          "phase": "warm",
+          "elapsed_ms": 27.8617
+        },
+        {
+          "query_id": "q84",
+          "phase": "warm",
+          "elapsed_ms": 17.0376
+        },
+        {
+          "query_id": "q85",
+          "phase": "warm",
+          "elapsed_ms": 15.0636
+        },
+        {
+          "query_id": "q86",
+          "phase": "warm",
+          "elapsed_ms": 22.9512
+        },
+        {
+          "query_id": "q87",
+          "phase": "warm",
+          "elapsed_ms": 14.0567
+        },
+        {
+          "query_id": "q88",
+          "phase": "warm",
+          "elapsed_ms": 16.3313
+        },
+        {
+          "query_id": "q89",
+          "phase": "warm",
+          "elapsed_ms": 23.6295
+        },
+        {
+          "query_id": "q90",
+          "phase": "warm",
+          "elapsed_ms": 31.7195
+        },
+        {
+          "query_id": "q91",
+          "phase": "warm",
+          "elapsed_ms": 28.6492
+        },
+        {
+          "query_id": "q92",
+          "phase": "warm",
+          "elapsed_ms": 25.0955
+        },
+        {
+          "query_id": "q93",
+          "phase": "warm",
+          "elapsed_ms": 23.2289
+        },
+        {
+          "query_id": "q94",
+          "phase": "warm",
+          "elapsed_ms": 23.0905
+        },
+        {
+          "query_id": "q95",
+          "phase": "warm",
+          "elapsed_ms": 46.7569
+        },
+        {
+          "query_id": "q96",
+          "phase": "warm",
+          "elapsed_ms": 22.5538
+        },
+        {
+          "query_id": "q97",
+          "phase": "warm",
+          "elapsed_ms": 23.2504
+        },
+        {
+          "query_id": "q98",
+          "phase": "warm",
+          "elapsed_ms": 26.9057
+        },
+        {
+          "query_id": "q99",
+          "phase": "warm",
+          "elapsed_ms": 17.2162
+        },
+        {
+          "query_id": "q100",
+          "phase": "warm",
+          "elapsed_ms": 15.5409
+        },
+        {
+          "query_id": "n01",
+          "phase": "warm",
+          "elapsed_ms": 22.1747
+        },
+        {
+          "query_id": "n02",
+          "phase": "warm",
+          "elapsed_ms": 35.2962
+        },
+        {
+          "query_id": "n03",
+          "phase": "warm",
+          "elapsed_ms": 27.1421
+        },
+        {
+          "query_id": "n04",
+          "phase": "warm",
+          "elapsed_ms": 14.7613
+        },
+        {
+          "query_id": "n05",
+          "phase": "warm",
+          "elapsed_ms": 7.5835
+        }
+      ]
+    }
+  ],
+  "scores": {
+    "overall": {
+      "total": 100,
+      "top1_hits": 87,
+      "top3_hits": 95
+    },
+    "topic": {
+      "total": 50,
+      "top1_hits": 47,
+      "top3_hits": 49
+    },
+    "detail": {
+      "total": 50,
+      "top1_hits": 40,
+      "top3_hits": 46
+    },
+    "no_answer": {
+      "total": 5,
+      "correct_empty": 0,
+      "false_returns": 5
+    }
+  },
+  "summary": [
+    {
+      "scope": "python_retrieval",
+      "procedure": "One retrieval per scored query in recorded order, after setup.",
+      "cold": {
+        "count": 0,
+        "p50_ms": null,
+        "p95_ms": null
+      },
+      "first_after_setup": {
+        "count": 1,
+        "p50_ms": 21.9273,
+        "p95_ms": 21.9273
+      },
+      "warm": {
+        "count": 104,
+        "p50_ms": 20.94815,
+        "p95_ms": 40.6875
+      }
+    }
+  ]
+}
