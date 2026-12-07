@@ -8,6 +8,11 @@
         android:supportsRtl="true"
         android:theme="@style/PosaTheme">
         <activity
+            android:name=".FieldKitActivity"
+            android:label="@string/field_kit_title"
+            android:windowSoftInputMode="adjustResize|stateAlwaysHidden"
+            android:exported="false" />
+        <activity
             android:name=".MapAreasActivity"
             android:label="@string/map_areas"
             android:windowSoftInputMode="adjustResize|stateAlwaysHidden"

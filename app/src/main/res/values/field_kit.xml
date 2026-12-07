@@ -1,0 +1,66 @@
+<resources>
+    <string name="kit_trips">Trips</string>
+    <string name="kit_new_trip">New trip</string>
+    <string name="kit_empty">Create a trip to start a checklist, link your gear, and keep a field note.</string>
+    <string name="kit_trip_name">Trip name</string>
+    <string name="kit_rename_trip">Rename trip</string>
+    <string name="kit_rename">Rename</string>
+    <string name="kit_checklist">Checklist</string>
+    <string name="kit_add_task">Add task</string>
+    <string name="kit_no_tasks">No tasks yet.</string>
+    <string name="kit_task_name">Task name</string>
+    <string name="kit_edit_task">Edit task</string>
+    <string name="kit_edit">Edit</string>
+    <string name="kit_edit_named">Edit %1$s</string>
+    <string name="kit_uses">Uses %1$s</string>
+    <string name="kit_linked_gear">Linked gear</string>
+    <string name="kit_link_hint">Add gear to this trip to link it to a task.</string>
+    <string name="kit_gear">Gear</string>
+    <string name="kit_add_gear">Add gear</string>
+    <string name="kit_gear_name">Gear name</string>
+    <string name="kit_no_gear">No gear yet.</string>
+    <string name="kit_duplicate_gear">This gear is already on the trip.</string>
+    <string name="kit_missing">Missing</string>
+    <string name="kit_available">Available</string>
+    <string name="kit_gear_missing">Mark as missing</string>
+    <string name="kit_gear_state">%1$s · %2$s</string>
+    <string name="kit_field_note">Field note</string>
+    <string name="kit_add_note">Add note</string>
+    <string name="kit_edit_note">Edit note</string>
+    <string name="kit_empty_note">No note saved.</string>
+    <string name="kit_counts">%1$s · %2$s</string>
+    <plurals name="kit_unfinished">
+        <item quantity="one">%d unfinished task</item>
+        <item quantity="other">%d unfinished tasks</item>
+    </plurals>
+    <plurals name="kit_missing_items">
+        <item quantity="one">%d missing item</item>
+        <item quantity="other">%d missing items</item>
+    </plurals>
+    <string name="kit_save">Save</string>
+    <string name="kit_name_required">Enter a name.</string>
+    <string name="kit_read_failed">Couldn’t open this checklist. Reopen Field Kit to try again.</string>
+    <string name="kit_save_failed">Couldn’t save this change. Check available storage and try again.</string>
+
+    <style name="KitSectionRow">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">12dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">horizontal</item>
+    </style>
+    <style name="KitSectionLabel" parent="SectionTitle">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+    </style>
+    <style name="KitAction" parent="TextButton">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+    </style>
+    <style name="KitList">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">vertical</item>
+    </style>
+</resources>

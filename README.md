@@ -4,6 +4,10 @@ Portable Offline Survival Assistant (POSA) is a free, open-source Android app fr
 
 **Android 12 or later · Day 6 preview** · [Download the APK (469 MB)](https://github.com/Unplugged-AI-org/POSA/releases/download/v0.1.0-preview.6/posa-0.1.0-preview.6-debug.apk) · [Release notes and SHA-256 checksum](https://github.com/Unplugged-AI-org/POSA/releases/tag/v0.1.0-preview.6)
 
+## Field Kit on the Day 7 branch
+
+Build this checkout with `./gradlew :app:assembleDebug` and install the resulting APK on a test device. Tap **Open Field Kit** from the welcome screen or Ask. Create a trip, add gear, and choose which tasks use it. Each missing item counts once across unfinished tasks. The checklist, gear, and field note are saved on the phone. [Offline Pixel 7 walkthrough](benchmark/field-kit-pixel-7/README.md)
+
 ## Try it on Android
 
 Install the APK. If Android prompts you, allow the browser or file manager you opened it with to install apps. You can turn that permission off afterward.

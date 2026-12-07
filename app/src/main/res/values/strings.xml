@@ -1,9 +1,11 @@
 <resources>
     <string name="app_name">POSA</string>
     <string name="welcome_title">Portable Offline Survival Assistant</string>
-    <string name="welcome_body">Explore the Pennsylvania map or search 808 field guide cards. Both work offline.</string>
+    <string name="welcome_body">Explore the Pennsylvania map, search 808 field guide cards, or keep a trip checklist in Field Kit. All three work offline.</string>
     <string name="open_ask">Open Ask</string>
     <string name="open_map">Open Map</string>
+    <string name="open_field_kit">Open Field Kit</string>
+    <string name="field_kit_title">Field Kit</string>
     <string name="map_title">Pennsylvania map</string>
     <string name="back">Back</string>
     <string name="map_loading">Opening offline map…</string>
