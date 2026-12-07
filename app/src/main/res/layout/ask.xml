@@ -4,23 +4,30 @@
     android:focusableInTouchMode="true"
     android:orientation="vertical"
     android:padding="24dp">
+    <TextView
+        style="@style/PageTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/ask" />
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
         android:orientation="horizontal">
-        <TextView
-            style="@style/PageTitle"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="@string/ask" />
         <Button
             android:id="@+id/open_map"
             style="@style/TextButton"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
+            android:layout_weight="1"
             android:layout_height="wrap_content"
             android:text="@string/open_map" />
+        <Button
+            android:id="@+id/open_field_kit"
+            style="@style/TextButton"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:text="@string/open_field_kit" />
     </LinearLayout>
     <TextView
         android:layout_width="match_parent"

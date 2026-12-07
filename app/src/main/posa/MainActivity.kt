@@ -44,6 +44,7 @@ class MainActivity : PosaActivity() {
         } else {
             showPage(R.layout.welcome)
             findViewById<Button>(R.id.open_map).setOnClickListener { openMap() }
+            findViewById<Button>(R.id.open_field_kit).setOnClickListener { openFieldKit() }
             findViewById<Button>(R.id.open_ask).setOnClickListener {
                 preferences.edit().putBoolean("opened_ask", true).apply()
                 showAsk(null)
@@ -58,6 +59,8 @@ class MainActivity : PosaActivity() {
 
     private fun openMap() = startActivity(Intent(this, MapActivity::class.java))
 
+    private fun openFieldKit() = startActivity(Intent(this, FieldKitActivity::class.java))
+
     private fun showAsk(state: Bundle?) {
         val page = ListView(this).apply {
             id = android.R.id.list
@@ -68,6 +71,7 @@ class MainActivity : PosaActivity() {
         }
         val header = layoutInflater.inflate(R.layout.ask, page, false) as ViewGroup
         header.findViewById<Button>(R.id.open_map).setOnClickListener { openMap() }
+        header.findViewById<Button>(R.id.open_field_kit).setOnClickListener { openFieldKit() }
         askHeader = header
         page.addHeaderView(header, null, false)
         val results = ResultAdapter()
