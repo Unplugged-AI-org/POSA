@@ -20,4 +20,14 @@ class MapLocationTest {
         assertFalse(isRecentMapFix(-1L, 1_000L))
         assertFalse(isRecentMapFix(1L, -1L))
     }
+
+    @Test
+    fun gpsWaitsForANewSampleAndCanAcceptOneAfterThirtySeconds() {
+        val start = 100_000_000_000L
+        val later = start + 85_000_000_000L
+        assertFalse(isGpsFixFromRequest(start - 1, start, start))
+        assertFalse(isGpsFixFromRequest(start, start, later))
+        assertFalse(isGpsFixFromRequest(later + 1, start, later))
+        assertTrue(isGpsFixFromRequest(later, start, later))
+    }
 }
