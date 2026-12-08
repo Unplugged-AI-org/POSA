@@ -35,7 +35,7 @@ internal class MapWaypoints(
         selecting
     }
 
-    fun open(state: Bundle?, centerOnNewest: Boolean) {
+    fun open(state: Bundle?, centerOnNewest: () -> Boolean) {
         map.addLayer(layer)
         add.setOnClickListener {
             if (selecting) namePoint(map.model.mapViewPosition.center) else select(true)
@@ -60,7 +60,7 @@ internal class MapWaypoints(
                 }
                 layer.waypoints = points.filter { map.model.mapViewPosition.mapLimit.contains(it.point) }
                 layer.requestRedraw()
-                if (state == null && centerOnNewest) layer.waypoints.firstOrNull()?.let { map.setCenter(it.point) }
+                if (state == null && centerOnNewest()) layer.waypoints.firstOrNull()?.let { map.setCenter(it.point) }
                 select(state?.getBoolean("waypoint_selecting") == true)
                 if (state?.containsKey("waypoint_latitude") == true) {
                     namePoint(

@@ -27,6 +27,9 @@ import java.util.concurrent.Future
 class MapActivity : PosaActivity() {
     private var mapView: MapView? = null
     private var waypoints: MapWaypoints? = null
+    private var location: MapLocation? = null
+    private var locationPermissionResultPending = false
+    private var started = false
     private var stopWatchingPack: (() -> Unit)? = null
     private val downloaded by lazy { intent.getBooleanExtra(EXTRA_DOWNLOADED, false) }
     private val selectedPlace by lazy {
@@ -118,7 +121,7 @@ class MapActivity : PosaActivity() {
         findViewById<TextView>(R.id.map_status).visibility = View.GONE
         findViewById<FrameLayout>(R.id.map_container).addView(map, 0)
         waypoints = MapWaypoints(this, map, mapWorker).also {
-            it.open(savedInstanceState, centerOnNewest = !downloaded)
+            it.open(savedInstanceState) { !downloaded && location?.wasRequested != true }
         }
         selectedPlace?.let { place ->
             map.addLayer(WaypointLayer(resources.displayMetrics) { false }.also { it.waypoints = listOf(place) })
@@ -128,13 +131,44 @@ class MapActivity : PosaActivity() {
                 visibility = View.VISIBLE
             }
         }
+        location = MapLocation(this, map)
+        handleLocationPermissionResult()
+    }
+
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == MapLocation.PERMISSION_REQUEST && grantResults.isNotEmpty()) {
+            locationPermissionResultPending = true
+            handleLocationPermissionResult()
+        }
+    }
+
+    private fun handleLocationPermissionResult() {
+        val ready = location ?: return
+        if (started && locationPermissionResultPending) {
+            locationPermissionResultPending = false
+            ready.locate()
+        }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        started = true
+        handleLocationPermissionResult()
+    }
+
+    override fun onStop() {
+        started = false
+        location?.stop()
+        super.onStop()
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         waypoints?.saveState(outState)
         val position = mapView?.model?.mapViewPosition?.mapPosition
-        val savedCenter = position?.latLong ?: center
+        val mapCenter = position?.latLong ?: center
+        val savedCenter = location?.centerForSavedState(mapCenter) ?: mapCenter
         outState.putDouble("latitude", savedCenter.latitude)
         outState.putDouble("longitude", savedCenter.longitude)
         outState.putByte("zoom", position?.zoomLevel ?: zoom)
