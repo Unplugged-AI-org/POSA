@@ -1,17 +1,20 @@
 # POSA
 
-Portable Offline Survival Assistant (POSA) is a free, open-source Android app from Unplugged AI for hikers and campers. The preview includes a statewide Pennsylvania map, named waypoints, and offline search across 808 field-guide cards. An optional download adds place search in downtown Pittsburgh.
+Portable Offline Survival Assistant (POSA) is a free, open-source Android app from Unplugged AI for hikers and campers. Save a trip checklist in Field Kit, find your location on a statewide Pennsylvania map, mark waypoints, and search 808 field-guide cards offline. An optional download adds place search in downtown Pittsburgh.
 
-**Android 12 or later · Day 6 preview** · [Download the APK (469 MB)](https://github.com/Unplugged-AI-org/POSA/releases/download/v0.1.0-preview.6/posa-0.1.0-preview.6-debug.apk) · [Release notes and SHA-256 checksum](https://github.com/Unplugged-AI-org/POSA/releases/tag/v0.1.0-preview.6)
+**Android 12 or later · Day 8 preview** · [Download the APK](https://github.com/Unplugged-AI-org/POSA/releases/download/v0.1.0-preview.8/posa-0.1.0-preview.8-debug.apk) · [Release notes and SHA-256 checksum](https://github.com/Unplugged-AI-org/POSA/releases/tag/v0.1.0-preview.8)
 
-## Field Kit on the Day 7 branch
+## Field Kit
 
-Build this checkout with `./gradlew :app:assembleDebug` and install the resulting APK on a test device. Tap **Open Field Kit** from the welcome screen or Ask. Create a trip, add gear, and choose which tasks use it. Each missing item counts once across unfinished tasks. The checklist, gear, and field note are saved on the phone. [Offline Pixel 7 walkthrough](benchmark/field-kit-pixel-7/README.md)
+Tap **Open Field Kit** from the welcome screen or Ask. Create a trip, add gear, and choose which tasks use it. The checklist, gear links, and field note are saved on the phone. Each missing item counts once across unfinished tasks, even when two tasks use the same headlamp.
+
+On an offline Pixel 7, we installed Day 8 over Day 7. The edited task, both headlamp links, field note, and saved waypoint survived. The checklist still showed **2 unfinished tasks · 1 missing item**. We marked the headlamp **Available**, force-stopped POSA, and reopened it. The checklist then showed **2 unfinished tasks · 0 missing items**. [Day 7 sample trip](benchmark/field-kit-pixel-7/README.md) · [Repeat the Day 8 upgrade](benchmark/field-kit-pixel-7/day-8/README.md)
 
 ## Try it on Android
 
 Install the APK. If Android prompts you, allow the browser or file manager you opened it with to install apps. You can turn that permission off afterward.
 
+- **Find your location.** Tap **Open Map → My location**. When Android asks, choose approximate or precise access and allow location while using the app. Each tap requests a fix while Map is open. If Android returns no live fix, Map can show a time-stamped **Recent device fix** up to 30 seconds old. The map centers on a blue dot if the fix falls inside the open map. Outside that area, Map shows the coordinates and keeps your current view. For offline GPS, turn on Android Location, allow precise access, and try outdoors with a clear view of the sky.
 - **Find a place offline.** With Wi-Fi on, tap **Open Map → Map areas → Download area** for **Downtown Pittsburgh**. Wait for **Ready offline**. Turn on airplane mode, switch off Wi-Fi, and search for `Fort Pitt Museum`. Tap the result to see its marker. Broader searches display up to 30 places. The map and place index total 538 kB. If the transfer stops, reconnect and tap **Retry download**.
 - **Save a waypoint.** On the bundled Pennsylvania map, tap **Add waypoint**. Tap a spot, or pan and choose **Use map center**. Name it and tap **Save**. Reopen Map to see the marker and its entry under **Saved waypoints**. If you saved it on the downloaded map, reopen the statewide map to refresh that list. The statewide map works on first launch without a download or location permission. Opening it uses about 271 MB of additional storage for a local copy.
 - **Search the field guide.** From the welcome screen, tap **Open Ask** and search for `Where should I pitch camp tonight?`. Open **Choose and use a low-impact campsite** to read the card. To inspect a reviewed answer and its source passage, return to Ask and tap **Use emergency kit question → Answer → Show sources (1)**.
@@ -23,14 +26,14 @@ On a Pixel 7, we switched off Wi-Fi after the Pittsburgh map arrived and before 
 Use JDK 17 or 21, Python 3.9+, and the Android SDK with platform 36, Build Tools 35.0.0, and Platform Tools. Set `JAVA_HOME` and `ANDROID_HOME`. To build the published preview from source, check out its tag.
 
 ```sh
-git clone --branch v0.1.0-preview.6 --depth 1 https://github.com/Unplugged-AI-org/POSA.git POSA-preview.6
-cd POSA-preview.6
+git clone --branch v0.1.0-preview.8 --depth 1 https://github.com/Unplugged-AI-org/POSA.git POSA-preview.8
+cd POSA-preview.8
 ./gradlew :app:assembleDebug :app:testDebugUnitTest :app:lintDebug
 python3 -B -m unittest discover -s scripts
 python3 scripts/verify_sample.py app/build/outputs/apk/debug/app-debug.apk
 ```
 
-The first build fetches the Pennsylvania map and about 119 MB of Snowflake search assets. Gradle verifies their checksums before packaging them. The debug build is `ai.unplugged.posa.debug`, version `0.1.0-preview.6-debug` (12). [Bundled asset versions, sizes, and checksums](release/public-sample.json)
+The first build fetches the Pennsylvania map and about 119 MB of Snowflake search assets. Gradle verifies their checksums before packaging them. The debug build is `ai.unplugged.posa.debug`, version `0.1.0-preview.8-debug` (version code 14). [Bundled asset versions, sizes, and checksums](release/public-sample.json)
 
 Install your build on a test device or emulator. Android allows an in-place update when the installed APK and the replacement share a signing certificate. A local debug key normally differs from the one used for the published APK.
 
