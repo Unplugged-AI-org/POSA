@@ -60,7 +60,27 @@
             android:importantForAccessibility="no"
             android:background="@drawable/waypoint_target"
             android:visibility="gone" />
+        <Button
+            android:id="@+id/my_location"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|start"
+            android:layout_margin="8dp"
+            android:minHeight="48dp"
+            android:textAllCaps="false"
+            android:text="@string/my_location"
+            android:visibility="gone" />
     </FrameLayout>
+    <TextView
+        android:id="@+id/location_status"
+        style="@style/BodyText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="4dp"
+        android:accessibilityLiveRegion="polite"
+        android:saveEnabled="false"
+        android:visibility="gone" />
     <TextView
         android:id="@+id/waypoint_hint"
         style="@style/BodyText"

@@ -1,0 +1,163 @@
+package ai.unplugged.posa
+
+import android.Manifest.permission.ACCESS_COARSE_LOCATION
+import android.Manifest.permission.ACCESS_FINE_LOCATION
+import android.annotation.SuppressLint
+import android.content.pm.PackageManager
+import android.graphics.Color
+import android.location.Location
+import android.location.LocationManager
+import android.location.LocationRequest
+import android.os.CancellationSignal
+import android.text.format.DateFormat
+import android.view.View
+import android.widget.Button
+import android.widget.TextView
+import org.mapsforge.core.graphics.Style
+import org.mapsforge.core.model.LatLong
+import org.mapsforge.map.android.graphics.AndroidGraphicFactory
+import org.mapsforge.map.android.view.MapView
+import org.mapsforge.map.layer.overlay.FixedPixelCircle
+import java.util.Date
+import kotlin.math.roundToInt
+
+internal class MapLocation(private val activity: MapActivity, private val map: MapView) {
+    private val button = activity.findViewById<Button>(R.id.my_location)
+    private val status = activity.findViewById<TextView>(R.id.location_status)
+    private val fill = AndroidGraphicFactory.INSTANCE.createPaint().apply {
+        color = Color.rgb(21, 101, 192)
+    }
+    private val outline = AndroidGraphicFactory.INSTANCE.createPaint().apply {
+        color = Color.WHITE
+        setStyle(Style.STROKE)
+        strokeWidth = 3f * activity.resources.displayMetrics.density
+    }
+    private val dot = FixedPixelCircle(null, 7f, fill, outline)
+    private val pending = mutableSetOf<CancellationSignal>()
+    var wasRequested = false
+        private set
+    private var fixCenter: LatLong? = null
+    private var previousCenter: LatLong? = null
+
+    init {
+        map.addLayer(dot)
+        button.visibility = View.VISIBLE
+        button.setOnClickListener {
+            wasRequested = true
+            if (hasPermission(ACCESS_COARSE_LOCATION)) {
+                locate()
+            } else {
+                activity.requestPermissions(arrayOf(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION), PERMISSION_REQUEST)
+            }
+        }
+    }
+
+    private fun hasPermission(permission: String) =
+        activity.checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED
+
+    @SuppressLint("MissingPermission") // Both the button and the permission callback check the actual grant here.
+    fun locate() {
+        dot.setLatLong(null)
+        dot.requestRedraw()
+        if (!hasPermission(ACCESS_COARSE_LOCATION)) {
+            message(activity.getString(R.string.location_denied))
+            return
+        }
+        val manager = activity.getSystemService(LocationManager::class.java)
+        if (manager == null || !manager.isLocationEnabled) {
+            message(activity.getString(R.string.location_off))
+            return
+        }
+        val fused = LocationManager.FUSED_PROVIDER
+        val candidates = buildList {
+            add(if (manager.isProviderEnabled(fused)) fused else LocationManager.NETWORK_PROVIDER)
+            if (hasPermission(ACCESS_FINE_LOCATION)) add(LocationManager.GPS_PROVIDER)
+        }
+        // Some fused providers give no fix offline. A precise grant can also use GNSS directly.
+        val requests = candidates.filter(manager::isProviderEnabled).associateWith { CancellationSignal() }
+        if (requests.isEmpty()) {
+            message(activity.getString(R.string.location_unavailable))
+            return
+        }
+        pending.addAll(requests.values)
+        button.isEnabled = false
+        message(activity.getString(R.string.location_searching))
+        val parameters = LocationRequest.Builder(0L)
+            .setQuality(LocationRequest.QUALITY_HIGH_ACCURACY)
+            .setDurationMillis(30_000L)
+            .build()
+        for ((provider, signal) in requests) {
+            try {
+                manager.getCurrentLocation(provider, parameters, signal, activity.mainExecutor) { fix ->
+                    received(signal, fix)
+                }
+            } catch (_: SecurityException) {
+                received(signal, null)
+            } catch (_: IllegalArgumentException) {
+                // A provider can disappear between enumeration and the request.
+                received(signal, null)
+            }
+        }
+    }
+
+    private fun received(signal: CancellationSignal, fix: Location?) {
+        if (!pending.remove(signal)) return
+        if (fix != null && fix.latitude in -90.0..90.0 && fix.longitude in -180.0..180.0) {
+            cancelPending()
+            button.isEnabled = true
+            showFix(fix)
+        } else if (pending.isEmpty()) {
+            button.isEnabled = true
+            val failure = if (hasPermission(ACCESS_COARSE_LOCATION)) R.string.location_unavailable else R.string.location_denied
+            message(activity.getString(failure))
+        }
+    }
+
+    private fun showFix(fix: Location) {
+        val clock = DateFormat.getTimeFormat(activity).format(Date(fix.time))
+        val label = if (hasPermission(ACCESS_FINE_LOCATION)) R.string.location_fix else R.string.location_approximate_fix
+        var description = activity.getString(label, clock)
+        if (fix.hasAccuracy() && fix.accuracy.isFinite() && fix.accuracy >= 0f) {
+            description = activity.getString(R.string.location_accuracy, description, fix.accuracy.roundToInt())
+        }
+        if (map.model.mapViewPosition.mapLimit.contains(fix.latitude, fix.longitude)) {
+            previousCenter = centerForSavedState(map.model.mapViewPosition.center)
+            val point = LatLong(fix.latitude, fix.longitude)
+            fixCenter = point
+            dot.setLatLong(point)
+            dot.requestRedraw()
+            map.setCenter(point)
+        } else {
+            val coordinates = activity.getString(R.string.waypoint_coordinates, fix.latitude, fix.longitude)
+            description = activity.getString(R.string.location_outside, description, coordinates)
+        }
+        message(description)
+    }
+
+    // The activity saves its viewport across rotations. Keep the one-shot fix out of that bundle.
+    fun centerForSavedState(center: LatLong): LatLong =
+        if (center == fixCenter) previousCenter ?: center else center
+
+    private fun message(text: String) {
+        status.text = text
+        status.visibility = View.VISIBLE
+    }
+
+    private fun cancelPending() {
+        pending.forEach { it.cancel() }
+        pending.clear()
+    }
+
+    fun stop() {
+        cancelPending()
+        button.isEnabled = true
+        dot.setLatLong(null)
+        dot.requestRedraw()
+        status.text = ""
+        status.visibility = View.GONE
+    }
+
+    companion object {
+        const val PERMISSION_REQUEST = 801
+    }
+}
