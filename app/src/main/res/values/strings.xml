@@ -19,6 +19,7 @@
     <string name="location_unavailable">Couldn’t get a location fix. Try My location again with a clear view of the sky.</string>
     <string name="location_fix">Location at %1$s</string>
     <string name="location_approximate_fix">Approximate location at %1$s</string>
+    <string name="location_recent_fix">Recent device fix · %1$s</string>
     <string name="location_accuracy">%1$s · ±%2$d m</string>
     <string name="location_outside">%1$s · %2$s is outside this map.</string>
     <string name="zoom_in">Zoom in</string>

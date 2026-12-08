@@ -9,6 +9,7 @@ import android.location.Location
 import android.location.LocationManager
 import android.location.LocationRequest
 import android.os.CancellationSignal
+import android.os.SystemClock
 import android.text.format.DateFormat
 import android.view.View
 import android.widget.Button
@@ -20,6 +21,12 @@ import org.mapsforge.map.android.view.MapView
 import org.mapsforge.map.layer.overlay.FixedPixelCircle
 import java.util.Date
 import kotlin.math.roundToInt
+
+internal fun isRecentMapFix(fixElapsedNanos: Long, nowElapsedNanos: Long): Boolean =
+    fixElapsedNanos > 0 && fixElapsedNanos <= nowElapsedNanos &&
+        nowElapsedNanos - fixElapsedNanos <= 30_000_000_000L
+
+private fun Location.hasValidCoordinates() = latitude in -90.0..90.0 && longitude in -180.0..180.0
 
 internal class MapLocation(private val activity: MapActivity, private val map: MapView) {
     private val button = activity.findViewById<Button>(R.id.my_location)
@@ -55,23 +62,29 @@ internal class MapLocation(private val activity: MapActivity, private val map: M
     private fun hasPermission(permission: String) =
         activity.checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED
 
-    @SuppressLint("MissingPermission") // Both the button and the permission callback check the actual grant here.
-    fun locate() {
-        dot.setLatLong(null)
-        dot.requestRedraw()
+    private fun availableManager(): LocationManager? {
         if (!hasPermission(ACCESS_COARSE_LOCATION)) {
             message(activity.getString(R.string.location_denied))
-            return
+            return null
         }
         val manager = activity.getSystemService(LocationManager::class.java)
         if (manager == null || !manager.isLocationEnabled) {
             message(activity.getString(R.string.location_off))
-            return
+            return null
         }
+        return manager
+    }
+
+    @SuppressLint("MissingPermission") // availableManager checks the runtime grant.
+    fun locate() {
+        dot.setLatLong(null)
+        dot.requestRedraw()
+        val manager = availableManager() ?: return
+        val precise = hasPermission(ACCESS_FINE_LOCATION)
         val fused = LocationManager.FUSED_PROVIDER
         val candidates = buildList {
             add(if (manager.isProviderEnabled(fused)) fused else LocationManager.NETWORK_PROVIDER)
-            if (hasPermission(ACCESS_FINE_LOCATION)) add(LocationManager.GPS_PROVIDER)
+            if (precise) add(LocationManager.GPS_PROVIDER)
         }
         // Some fused providers give no fix offline. A precise grant can also use GNSS directly.
         val requests = candidates.filter(manager::isProviderEnabled).associateWith { CancellationSignal() }
@@ -89,34 +102,63 @@ internal class MapLocation(private val activity: MapActivity, private val map: M
         for ((provider, signal) in requests) {
             try {
                 manager.getCurrentLocation(provider, parameters, signal, activity.mainExecutor) { fix ->
-                    received(signal, fix)
+                    received(signal, fix, precise)
                 }
             } catch (_: SecurityException) {
-                received(signal, null)
+                received(signal, null, precise)
             } catch (_: IllegalArgumentException) {
                 // A provider can disappear between enumeration and the request.
-                received(signal, null)
+                received(signal, null, precise)
             }
         }
     }
 
-    private fun received(signal: CancellationSignal, fix: Location?) {
+    private fun received(signal: CancellationSignal, fix: Location?, requestedPrecise: Boolean) {
         if (!pending.remove(signal)) return
-        if (fix != null && fix.latitude in -90.0..90.0 && fix.longitude in -180.0..180.0) {
+        if (fix != null && fix.hasValidCoordinates() && (!requestedPrecise || hasPermission(ACCESS_FINE_LOCATION))) {
             cancelPending()
             button.isEnabled = true
-            showFix(fix)
+            if (availableManager() != null) showFix(fix, cached = false)
         } else if (pending.isEmpty()) {
             button.isEnabled = true
-            val failure = if (hasPermission(ACCESS_COARSE_LOCATION)) R.string.location_unavailable else R.string.location_denied
-            message(activity.getString(failure))
+            showRecentFixOrFailure()
         }
     }
 
-    private fun showFix(fix: Location) {
+    @SuppressLint("MissingPermission") // Read the platform's permission-filtered cache with the current grant.
+    private fun showRecentFixOrFailure() {
+        val manager = availableManager() ?: return
+        val precise = hasPermission(ACCESS_FINE_LOCATION)
+        val providers = buildList {
+            add(LocationManager.FUSED_PROVIDER)
+            add(LocationManager.NETWORK_PROVIDER)
+            if (precise) add(LocationManager.GPS_PROVIDER)
+        }
+        val fixes = providers.mapNotNull { provider ->
+            try {
+                if (manager.isProviderEnabled(provider)) manager.getLastKnownLocation(provider) else null
+            } catch (_: IllegalArgumentException) {
+                null // The provider disappeared.
+            } catch (_: SecurityException) {
+                null // The grant changed while reading this provider.
+            }
+        }
+        val now = SystemClock.elapsedRealtimeNanos()
+        val newest = fixes.filter { it.hasValidCoordinates() && isRecentMapFix(it.elapsedRealtimeNanos, now) }
+            .maxByOrNull { it.elapsedRealtimeNanos }
+        if (availableManager() == null) return
+        if (newest != null && (!precise || hasPermission(ACCESS_FINE_LOCATION))) {
+            showFix(newest, cached = true)
+        } else {
+            message(activity.getString(R.string.location_unavailable))
+        }
+    }
+
+    private fun showFix(fix: Location, cached: Boolean) {
         val clock = DateFormat.getTimeFormat(activity).format(Date(fix.time))
         val label = if (hasPermission(ACCESS_FINE_LOCATION)) R.string.location_fix else R.string.location_approximate_fix
         var description = activity.getString(label, clock)
+        if (cached) description = activity.getString(R.string.location_recent_fix, description)
         if (fix.hasAccuracy() && fix.accuracy.isFinite() && fix.accuracy >= 0f) {
             description = activity.getString(R.string.location_accuracy, description, fix.accuracy.roundToInt())
         }
