@@ -43,3 +43,9 @@ On the Android 12 clean installation, we opened the statewide map offline and su
 When only approximate access was granted, Android provided a recent position with ±2,000 m accuracy. POSA labeled it **Recent device fix**. With no new provider update, a second tap 32 seconds later cleared the dot and reported that a fix was unavailable. [Approximate test fix](map-approximate.png)
 
 We also installed the Downtown Pittsburgh map pack, turned connectivity off, and used **My location** on the downloaded map. The in-range test point appeared with a blue marker. [Downloaded map check](map-downtown.png)
+
+## Follow-up on the 90-second GPS request
+
+On the physical Pixel 7, version `0.1.0-preview.8.1-debug` (15) let GPS continue after 30 seconds. We requested a GNSS aiding-data reset with the receiver stopped before each tap, with airplane mode on, Wi-Fi off, and old cached fixes. Android reported the reset and supplied time. The chipset did not expose its full assistance state. A passive observer measured 45.782 s and 52.798 s to the first GPS fix. In each trial, one tap centered the blue marker. Map showed estimated accuracies of ±26 m and ±30 m, respectively. POSA released its GPS request within 15 ms of the first GPS report in both trials.
+
+Leaving Map during acquisition released POSA’s GPS request in 0.600 s. Reopening Map left it idle through the original deadline. An Android 12 emulator with silent providers reached the 90-second timeout and made the button available again. Tested source `d82bda2b0d09a10f73059a2c62abe18af22a6a75`, APK SHA-256 `05a77efb9eb16262d52de413b7722d4765f58215972b854fce1fc88f7b5d6103`.

@@ -6,9 +6,12 @@ import android.annotation.SuppressLint
 import android.content.pm.PackageManager
 import android.graphics.Color
 import android.location.Location
+import android.location.LocationListener
 import android.location.LocationManager
 import android.location.LocationRequest
 import android.os.CancellationSignal
+import android.os.Handler
+import android.os.Looper
 import android.os.SystemClock
 import android.text.format.DateFormat
 import android.view.View
@@ -26,6 +29,9 @@ internal fun isRecentMapFix(fixElapsedNanos: Long, nowElapsedNanos: Long): Boole
     fixElapsedNanos > 0 && fixElapsedNanos <= nowElapsedNanos &&
         nowElapsedNanos - fixElapsedNanos <= 30_000_000_000L
 
+internal fun isGpsFixFromRequest(fixElapsedNanos: Long, startElapsedNanos: Long, nowElapsedNanos: Long): Boolean =
+    fixElapsedNanos >= startElapsedNanos && isRecentMapFix(fixElapsedNanos, nowElapsedNanos)
+
 private fun Location.hasValidCoordinates() = latitude in -90.0..90.0 && longitude in -180.0..180.0
 
 internal class MapLocation(private val activity: MapActivity, private val map: MapView) {
@@ -41,6 +47,9 @@ internal class MapLocation(private val activity: MapActivity, private val map: M
     }
     private val dot = FixedPixelCircle(null, 7f, fill, outline)
     private val pending = mutableSetOf<CancellationSignal>()
+    private val handler = Handler(Looper.getMainLooper())
+    private var timeout: Runnable? = null
+    private var deadlineElapsedMillis = 0L
     var wasRequested = false
         private set
     private var fixCenter: LatLong? = null
@@ -77,6 +86,8 @@ internal class MapLocation(private val activity: MapActivity, private val map: M
 
     @SuppressLint("MissingPermission") // availableManager checks the runtime grant.
     fun locate() {
+        cancelPending()
+        button.isEnabled = true
         dot.setLatLong(null)
         dot.requestRedraw()
         val manager = availableManager() ?: return
@@ -95,14 +106,30 @@ internal class MapLocation(private val activity: MapActivity, private val map: M
         pending.addAll(requests.values)
         button.isEnabled = false
         message(activity.getString(R.string.location_searching))
-        val parameters = LocationRequest.Builder(0L)
-            .setQuality(LocationRequest.QUALITY_HIGH_ACCURACY)
-            .setDurationMillis(30_000L)
-            .build()
+        val started = SystemClock.elapsedRealtimeNanos()
+        val duration = if (LocationManager.GPS_PROVIDER in requests) GPS_TIMEOUT_MILLIS else CURRENT_TIMEOUT_MILLIS
+        deadlineElapsedMillis = SystemClock.elapsedRealtime() + duration
+        val onTimeout = Runnable {
+            if (requests.values.any { it in pending }) finishWithoutLiveFix()
+        }
+        timeout = onTimeout
+        handler.postDelayed(onTimeout, duration)
         for ((provider, signal) in requests) {
+            if (signal !in pending) continue
             try {
-                manager.getCurrentLocation(provider, parameters, signal, activity.mainExecutor) { fix ->
-                    received(signal, fix, precise)
+                if (provider == LocationManager.GPS_PROVIDER) {
+                    requestGps(manager, signal, started)
+                } else {
+                    val parameters = LocationRequest.Builder(0L)
+                        .setQuality(LocationRequest.QUALITY_HIGH_ACCURACY)
+                        .setDurationMillis(CURRENT_TIMEOUT_MILLIS)
+                        .build()
+                    manager.getCurrentLocation(provider, parameters, signal, activity.mainExecutor) { fix ->
+                        val fresh = fix?.takeIf {
+                            it.hasValidCoordinates() && isRecentMapFix(it.elapsedRealtimeNanos, SystemClock.elapsedRealtimeNanos())
+                        }
+                        received(signal, fresh, precise)
+                    }
                 }
             } catch (_: SecurityException) {
                 received(signal, null, precise)
@@ -113,16 +140,47 @@ internal class MapLocation(private val activity: MapActivity, private val map: M
         }
     }
 
+    @SuppressLint("MissingPermission") // Called only with an enabled GPS provider and a precise grant.
+    private fun requestGps(manager: LocationManager, signal: CancellationSignal, started: Long) {
+        val listener = object : LocationListener {
+            override fun onLocationChanged(location: Location) {
+                // A subscription may deliver a historical sample before the first new satellite fix.
+                val fresh = isGpsFixFromRequest(location.elapsedRealtimeNanos, started, SystemClock.elapsedRealtimeNanos())
+                if (location.hasValidCoordinates() && fresh) {
+                    received(signal, location, requestedPrecise = true)
+                }
+            }
+
+            override fun onProviderDisabled(provider: String) {
+                received(signal, null, requestedPrecise = true)
+            }
+        }
+        signal.setOnCancelListener { manager.removeUpdates(listener) }
+        val parameters = LocationRequest.Builder(1_000L)
+            .setQuality(LocationRequest.QUALITY_HIGH_ACCURACY)
+            .setDurationMillis(GPS_TIMEOUT_MILLIS)
+            .build()
+        manager.requestLocationUpdates(LocationManager.GPS_PROVIDER, parameters, activity.mainExecutor, listener)
+    }
+
     private fun received(signal: CancellationSignal, fix: Location?, requestedPrecise: Boolean) {
         if (!pending.remove(signal)) return
-        if (fix != null && fix.hasValidCoordinates() && (!requestedPrecise || hasPermission(ACCESS_FINE_LOCATION))) {
+        signal.cancel()
+        if (SystemClock.elapsedRealtime() >= deadlineElapsedMillis) {
+            finishWithoutLiveFix()
+        } else if (fix != null && (!requestedPrecise || hasPermission(ACCESS_FINE_LOCATION))) {
             cancelPending()
             button.isEnabled = true
             if (availableManager() != null) showFix(fix, cached = false)
         } else if (pending.isEmpty()) {
-            button.isEnabled = true
-            showRecentFixOrFailure()
+            finishWithoutLiveFix()
         }
+    }
+
+    private fun finishWithoutLiveFix() {
+        cancelPending()
+        button.isEnabled = true
+        showRecentFixOrFailure()
     }
 
     @SuppressLint("MissingPermission") // Read the platform's permission-filtered cache with the current grant.
@@ -186,8 +244,11 @@ internal class MapLocation(private val activity: MapActivity, private val map: M
     }
 
     private fun cancelPending() {
-        pending.forEach { it.cancel() }
+        timeout?.let(handler::removeCallbacks)
+        timeout = null
+        val active = pending.toList()
         pending.clear()
+        active.forEach { it.cancel() }
     }
 
     fun stop() {
@@ -201,5 +262,7 @@ internal class MapLocation(private val activity: MapActivity, private val map: M
 
     companion object {
         const val PERMISSION_REQUEST = 801
+        private const val CURRENT_TIMEOUT_MILLIS = 30_000L
+        private const val GPS_TIMEOUT_MILLIS = 90_000L
     }
 }
