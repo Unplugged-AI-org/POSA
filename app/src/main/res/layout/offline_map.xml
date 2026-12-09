@@ -82,6 +82,16 @@
         android:saveEnabled="false"
         android:visibility="gone" />
     <TextView
+        android:id="@+id/tracking_notice"
+        style="@style/BodyText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="16dp"
+        android:paddingBottom="4dp"
+        android:textSize="13sp"
+        android:saveEnabled="false"
+        android:visibility="gone" />
+    <TextView
         android:id="@+id/waypoint_hint"
         style="@style/BodyText"
         android:layout_width="match_parent"
