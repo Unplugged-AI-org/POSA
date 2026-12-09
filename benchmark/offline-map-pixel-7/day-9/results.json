@@ -1,0 +1,56 @@
+{
+  "tested_source": "9968e78f2e53c6570aa1affeb5c92537d401ef88",
+  "version": "0.1.0-preview.9.1-debug",
+  "version_code": 17,
+  "apk_sha256": "5f05a225e483efb9f2a0a5b82043c24eaab7c91f7fce985ac228f28654ab4578",
+  "physical": {
+    "phone": "Pixel 7",
+    "android": "17",
+    "system_build": "CP3A.261005.002.A1",
+    "airplane_mode": true,
+    "wifi_disabled": true,
+    "permission_denied_map_usable": true,
+    "position_and_direction_on_open": true,
+    "map_closed": {
+      "seconds": 8,
+      "acceptedFixes": 8,
+      "acceptedHeadings": 31
+    },
+    "app_backgrounded": {
+      "seconds": 8,
+      "acceptedFixes": 8,
+      "acceptedHeadings": 30
+    },
+    "screen_off_while_usb_connected": {
+      "seconds": 18,
+      "acceptedFixes": 17,
+      "acceptedHeadings": 68
+    },
+    "display_power_state_during_screen_off": "Dozing",
+    "notification_stop_released_both_location_requests": true,
+    "recenter_restarted_after_explicit_stop": true
+  },
+  "emulator": {
+    "sdk": "31",
+    "synthetic_positions": true,
+    "stationary_heading": [
+      {
+        "reported_heading": "Facing 351° true",
+        "rendered_pointer_degrees": 349.5,
+        "accepted_fixes": 1
+      },
+      {
+        "reported_heading": "Facing 261° true",
+        "rendered_pointer_degrees": 262.9,
+        "accepted_fixes": 1
+      }
+    ],
+    "pan_and_recenter": {
+      "marker_centered_after_pan": false,
+      "marker_centered_on_next_fix_while_browsing": false,
+      "marker_centered_after_recenter": true,
+      "recenter_used_existing_fix": true,
+      "marker_centered_on_next_fix_after_recenter": true
+    }
+  }
+}

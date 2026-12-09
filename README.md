@@ -8,7 +8,7 @@ Portable Offline Survival Assistant (POSA) is a free, open-source Android app fr
 
 Build the Day 9 branch with `./gradlew :app:assembleDebug`. Open Map and allow location access to start tracking. The blue marker follows fresh positions and shows which way the phone is facing when a compass reading is available. Swipe to explore. Tap **My location** to center on the latest fix and follow again.
 
-Tracking continues when you leave Map or switch apps. Use **Stop tracking** in the Android notification to end the session. POSA keeps the latest position and heading in memory. [Earlier Pixel 7 Wi-Fi and GPS timing comparison](benchmark/offline-map-pixel-7/wifi-timing/README.md)
+Tracking continues when you leave Map or switch apps. Use **Stop tracking** in the Android notification to end the session. POSA keeps the latest position and heading in memory. [Phone checks and test steps](benchmark/offline-map-pixel-7/day-9/README.md) · [Earlier Pixel 7 Wi-Fi and GPS timing comparison](benchmark/offline-map-pixel-7/wifi-timing/README.md)
 
 ## Field Kit
 
@@ -48,6 +48,8 @@ Install your build on a test device or emulator. Android allows an in-place upda
 ```
 
 ## Retrieval benchmark
+
+The Day 9 Ask check opens the passages behind the results. On the offline Pixel 7 the reviewed emergency-kit source and campsite passage matched the pack. A question about a fictional campground returned three related cards without explaining that the requested information was missing. [Three reproducible cases, results and community task](benchmark/ask/day-09/README.md)
 
 The benchmark compares five embedding models and keyword search on the same 808 cards. On the Pixel 7, Snowflake ranked an accepted card in the top three for **100 of 100 answerable questions**. It also returned three cards for **all five questions the guide could not answer**. The app’s warm median from tapping Search to seeing the first result was 126 ms across 104 searches in the recorded UI test. [Model comparison](benchmark/retrieval/device-results/README.md#physical-google-pixel-7) · [Pixel 7 UI timing](benchmark/offline-semantic-pixel-7.json) · [Run the benchmark](benchmark/README.md) · [Contribute a result](benchmark/CONTRIBUTING.md) · [Public dataset](https://huggingface.co/datasets/UnpluggedAI/posa-retrieval-bench)
 
