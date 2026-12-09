@@ -29,8 +29,8 @@ import java.util.concurrent.TimeUnit
 
 internal data class MapTrackingState(
     val active: Boolean = false,
-    val locationEnabled: Boolean = false,
     val stoppedByUser: Boolean = false,
+    val unavailable: Boolean = false,
     val location: Location? = null,
     val heading: MapHeading? = null,
 )
@@ -79,10 +79,10 @@ class MapTrackingService : Service() {
                 startForeground(NOTIFICATION_ID, notification(), ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION)
             } catch (_: SecurityException) {
                 // A while-in-use grant can change between the visible Map and foreground promotion.
-                finishTracking()
+                finishTracking(unavailable = true)
                 return START_NOT_STICKY
             } catch (_: android.app.ForegroundServiceStartNotAllowedException) {
-                finishTracking()
+                finishTracking(unavailable = true)
                 return START_NOT_STICKY
             }
             running = true
@@ -93,6 +93,9 @@ class MapTrackingService : Service() {
             registerReceiver(providerChanges, changes)
             updateProviders()
             if (running) compass.start()
+        } else {
+            // My location can retry an unavailable provider without replacing the compass session.
+            updateProviders()
         }
         return START_NOT_STICKY
     }
@@ -160,7 +163,7 @@ class MapTrackingService : Service() {
                 fixes++
                 val altitude = if (fix.hasAltitude() && fix.altitude.isFinite()) fix.altitude.toFloat() else 0f
                 declination = GeomagneticField(fix.latitude.toFloat(), fix.longitude.toFloat(), altitude, System.currentTimeMillis()).declination
-                scheduleExpiry(expireFix, timestamp, 30_000_000_000L, now)
+                scheduleExpiry(expireFix, timestamp, MAX_FIX_AGE_NANOS, now)
                 publishState()
             }
         }
@@ -204,7 +207,12 @@ class MapTrackingService : Service() {
         val heading = magneticHeading?.takeIf { freshHeading(it.elapsedRealtimeNanos, now) }?.let {
             if (fix == null) it else it.copy(degrees = normalizedDegrees(it.degrees + declination), trueNorth = true)
         }
-        publish(MapTrackingState(active = true, locationEnabled = locationEnabled, location = fix, heading = heading))
+        publish(MapTrackingState(
+            active = true,
+            unavailable = locationEnabled && listeners.isEmpty(),
+            location = fix,
+            heading = heading,
+        ))
     }
 
     private fun removeLocationUpdates() {
@@ -224,9 +232,9 @@ class MapTrackingService : Service() {
         magneticHeading = null
     }
 
-    private fun finishTracking(byUser: Boolean = false) {
+    private fun finishTracking(byUser: Boolean = false, unavailable: Boolean = false) {
         releaseTracking()
-        publish(MapTrackingState(stoppedByUser = byUser))
+        publish(MapTrackingState(stoppedByUser = byUser, unavailable = unavailable))
         stopForeground(STOP_FOREGROUND_REMOVE)
         stopSelf()
     }
@@ -246,7 +254,7 @@ class MapTrackingService : Service() {
     }
 
     companion object {
-        private const val CHANNEL = "map_tracking"
+        internal const val CHANNEL = "map_tracking"
         private const val STOP = "ai.unplugged.posa.STOP_MAP_TRACKING"
         private const val NOTIFICATION_ID = 921
         private var starting = false
@@ -258,7 +266,7 @@ class MapTrackingService : Service() {
 
         /** Call only from the visible Map. All service state and observers run on the main looper. */
         internal fun start(context: Context): Boolean {
-            if (state.active || starting) return true
+            if (starting || (state.active && !state.unavailable)) return true
             if (!hasLocationPermission(context) || context.getSystemService(LocationManager::class.java)?.isLocationEnabled != true) return false
             starting = true
             return try {

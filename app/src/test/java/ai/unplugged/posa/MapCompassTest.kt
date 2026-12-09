@@ -28,6 +28,17 @@ class MapCompassTest {
     }
 
     @Test
+    fun unreliableOrStaleCompassInputCannotBeKeptAliveByTheOtherSensor() {
+        val now = 10_000_000_000L
+        val previous = now - 4_000_000_000L
+        assertEquals(previous, compassPairTime(previous, now, now))
+        assertEquals(previous, compassPairTime(now, previous, now))
+        assertNull(compassPairTime(0L, now, now))
+        assertNull(compassPairTime(now, 0L, now))
+        assertNull(compassPairTime(now, previous, now + 2_000_000_000L))
+    }
+
+    @Test
     fun declinationWrapsNorthAndOldSensorEventsExpire() {
         assertEquals(2f, normalizedDegrees(357f + 5f), 0.001f)
         assertEquals(358f, normalizedDegrees(3f - 5f), 0.001f)

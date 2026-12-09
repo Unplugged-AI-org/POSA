@@ -25,7 +25,7 @@ import org.mapsforge.map.view.InputListener
 import java.util.Date
 import kotlin.math.roundToInt
 
-private const val MAX_FIX_AGE_NANOS = 30_000_000_000L
+internal const val MAX_FIX_AGE_NANOS = 30_000_000_000L
 
 internal fun isRecentMapFix(fixElapsedNanos: Long, nowElapsedNanos: Long): Boolean =
     fixElapsedNanos > 0 && fixElapsedNanos <= nowElapsedNanos &&
@@ -43,10 +43,12 @@ internal class MapLocation(
 ) {
     private val status = activity.findViewById<TextView>(R.id.location_status)
     private val notice = activity.findViewById<TextView>(R.id.tracking_notice)
+    private val stopTracking = activity.findViewById<Button>(R.id.stop_tracking)
     private val manager = activity.getSystemService(LocationManager::class.java)
     private val preferences = activity.getSharedPreferences("map_location", Context.MODE_PRIVATE)
     private val marker = MapUserMarker(activity.resources.displayMetrics.density)
     private var visible = false
+    private var timeFormat = DateFormat.getTimeFormat(activity)
     private var permitted = false
     private var precise = false
     private var locationEnabled = false
@@ -55,6 +57,7 @@ internal class MapLocation(
     private var state: MapTrackingState? = null
     private var unsubscribe: (() -> Unit)? = null
     private var shownFixNanos = 0L
+    private var pendingRecenter = false
     private var fixCenter: LatLong? = null
     private var previousCenter: LatLong? = null
     var followCamera = followInitially
@@ -71,16 +74,19 @@ internal class MapLocation(
             override fun onMoveEvent() = browseMap()
             override fun onZoomEvent() = Unit
         })
+        stopTracking.setOnClickListener { MapTrackingService.stop(activity) }
         activity.findViewById<Button>(R.id.my_location).apply {
             visibility = View.VISIBLE
             setOnClickListener {
                 followCamera = true
+                pendingRecenter = true
                 refresh(userRequested = true)
             }
         }
     }
 
     fun browseMap() {
+        pendingRecenter = false
         followCamera = false
     }
 
@@ -92,7 +98,8 @@ internal class MapLocation(
         })
         unsubscribe = MapTrackingService.observe {
             state = it
-            render()
+            // The initial snapshot is synchronous. Refresh grants before rendering it.
+            if (unsubscribe != null) render()
         }
         refresh()
     }
@@ -117,7 +124,10 @@ internal class MapLocation(
         permitted = hasPermission(ACCESS_COARSE_LOCATION)
         precise = hasPermission(ACCESS_FINE_LOCATION)
         locationEnabled = manager?.isLocationEnabled == true
-        notificationVisible = activity.getSystemService(NotificationManager::class.java)?.areNotificationsEnabled() == true
+        timeFormat = DateFormat.getTimeFormat(activity)
+        val notifications = activity.getSystemService(NotificationManager::class.java)
+        notificationVisible = notifications?.areNotificationsEnabled() == true &&
+            notifications.getNotificationChannel(MapTrackingService.CHANNEL)?.importance != NotificationManager.IMPORTANCE_NONE
         if (!permitted) {
             render()
             val prompted = preferences.getBoolean("prompted", false)
@@ -131,19 +141,17 @@ internal class MapLocation(
             }
             return
         }
-        if (locationEnabled) {
-            if (state?.active != true && (newMapEntry || userRequested || state?.stoppedByUser != true)) {
-                startFailed = !MapTrackingService.start(activity)
-                if (!startFailed) {
-                    newMapEntry = false
-                    requestNotificationsOnce()
-                }
-            } else if (state?.active == true) {
+        val tracking = state
+        val automaticStartAllowed = tracking?.stoppedByUser != true && tracking?.unavailable != true
+        if (locationEnabled && (tracking?.active == true || newMapEntry || userRequested || automaticStartAllowed)) {
+            val needsStart = tracking?.active != true || (userRequested && tracking.unavailable)
+            startFailed = needsStart && !MapTrackingService.start(activity)
+            if (!startFailed) {
                 newMapEntry = false
                 requestNotificationsOnce()
             }
         }
-        render(recenter = userRequested)
+        render()
     }
 
     private fun requestNotificationsOnce() {
@@ -153,62 +161,59 @@ internal class MapLocation(
         activity.requestPermissions(arrayOf(POST_NOTIFICATIONS), NOTIFICATION_REQUEST)
     }
 
-    private fun render(recenter: Boolean = false) {
+    private fun render() {
         if (!visible) return
         val tracking = state
+        val fix = tracking?.location?.takeIf { isRecentMapFix(it.elapsedRealtimeNanos, SystemClock.elapsedRealtimeNanos()) }
         val message = when {
             !permitted -> R.string.location_denied
             !locationEnabled -> R.string.location_off
-            tracking?.stoppedByUser == true && !tracking.active -> R.string.map_tracking_stopped
-            startFailed && tracking?.active != true -> R.string.location_unavailable
-            tracking?.active != true || tracking.location == null -> R.string.follow_waiting
-            else -> null
+            tracking?.stoppedByUser == true -> R.string.map_tracking_stopped
+            startFailed || tracking?.unavailable == true -> R.string.location_unavailable
+            tracking?.active != true || fix == null -> R.string.follow_waiting
+            else -> {
+                showFix(fix, tracking.heading)
+                null
+            }
         }
         if (message != null) {
             shownFixNanos = 0L
             marker.show(null, null)
             status.accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
             setText(status, activity.getString(message))
-        } else {
-            val fix = tracking?.location ?: return
-            if (isRecentMapFix(fix.elapsedRealtimeNanos, SystemClock.elapsedRealtimeNanos())) {
-                showFix(fix, tracking.heading, recenter)
-            } else {
-                shownFixNanos = 0L
-                marker.show(null, null)
-                setText(status, activity.getString(R.string.follow_waiting))
-            }
         }
         val note = when {
             !permitted -> R.string.map_tracking_permission_note
             tracking?.active != true -> null
-            Build.VERSION.SDK_INT >= 33 && !notificationVisible ->
-                R.string.map_tracking_active_apps
+            !notificationVisible -> R.string.map_tracking_no_notification
             else -> R.string.map_tracking_notification
         }
         if (note == null) notice.visibility = View.GONE else setText(notice, activity.getString(note))
+        stopTracking.visibility = if (tracking?.active == true && !notificationVisible) View.VISIBLE else View.GONE
     }
 
-    private fun showFix(fix: Location, heading: MapHeading?, recenter: Boolean) {
-        val clock = DateFormat.getTimeFormat(activity).format(Date(fix.time))
+    private fun showFix(fix: Location, heading: MapHeading?) {
+        val clock = timeFormat.format(Date(fix.time))
         val label = if (precise) R.string.location_fix else R.string.location_approximate_fix
         var description = activity.getString(label, clock)
         if (fix.hasAccuracy() && fix.accuracy.isFinite() && fix.accuracy >= 0f) {
             description = activity.getString(R.string.location_accuracy, description, fix.accuracy.roundToInt())
         }
         val direction = heading?.degrees?.takeIf(Float::isFinite)?.roundToInt()?.mod(360)
-        if (direction != null && heading != null) {
+        if (direction != null) {
             val format = if (heading.trueNorth) R.string.map_facing_true else R.string.map_facing_magnetic
             description = activity.getString(format, description, direction)
         }
         if (map.model.mapViewPosition.mapLimit.contains(fix.latitude, fix.longitude)) {
             val point = LatLong(fix.latitude, fix.longitude)
             marker.show(point, direction)
-            if ((recenter || shownFixNanos != fix.elapsedRealtimeNanos) && followCamera && canMoveCamera() &&
-                map.model.mapViewPosition.center != point) {
-                previousCenter = centerForSavedState(map.model.mapViewPosition.center)
+            val newFixCanMoveCamera = shownFixNanos != fix.elapsedRealtimeNanos && canMoveCamera()
+            if (followCamera && (pendingRecenter || newFixCanMoveCamera)) {
+                pendingRecenter = false
+                val center = map.model.mapViewPosition.center
+                previousCenter = centerForSavedState(center)
                 fixCenter = point
-                map.setCenter(point)
+                if (center != point) map.setCenter(point)
             }
         } else {
             marker.show(null, null)

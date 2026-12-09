@@ -1,7 +1,7 @@
 <resources>
     <string name="map_tracking_permission_note">If you allow location, tracking continues after you leave Map.</string>
     <string name="map_tracking_notification">Tracking continues when you leave Map. Stop it from the tracking notification.</string>
-    <string name="map_tracking_active_apps">Tracking continues when you leave Map. To stop POSA, open Active apps in Android Quick Settings.</string>
+    <string name="map_tracking_no_notification">Tracking continues when you leave Map.</string>
     <string name="map_tracking_stopped">Tracking stopped. Tap My location to start again.</string>
     <string name="map_facing_true">%1$s · Facing %2$d° true</string>
     <string name="map_facing_magnetic">%1$s · Facing %2$d° magnetic</string>

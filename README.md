@@ -6,9 +6,9 @@ Portable Offline Survival Assistant (POSA) is a free, open-source Android app fr
 
 ## Live location in the Day 9 development build
 
-Build the Day 9 branch with `./gradlew :app:assembleDebug`. Open Map and allow location access to start tracking. The blue marker follows fresh positions and shows which way the phone is facing when a compass reading is available. Swipe to explore. Tap **My location** to center on the latest fix and follow again.
+Open Map in the Day 9 build and allow location access. The blue marker follows your position. When a compass reading is available, an arrow shows which way the phone is facing. Swipe to explore while the marker keeps updating. Tap **My location** to center on your position and follow again. [Build the Day 9 branch](#build-and-install)
 
-Tracking continues when you leave Map or switch apps. Use **Stop tracking** in the Android notification to end the session. POSA keeps the latest position and heading in memory. [Phone checks and test steps](benchmark/offline-map-pixel-7/day-9/README.md) · [Earlier Pixel 7 Wi-Fi and GPS timing comparison](benchmark/offline-map-pixel-7/wifi-timing/README.md)
+Tracking continues when you leave Map, switch apps or turn off the screen. Tap **Stop tracking** in the Android notification to end the session. If notifications are blocked, **Stop tracking** appears in Map. POSA keeps the latest position and heading in memory. [Phone checks and test steps](benchmark/offline-map-pixel-7/day-9/README.md)
 
 ## Field Kit
 
@@ -29,17 +29,27 @@ On a Pixel 7, we switched off Wi-Fi after the Pittsburgh map arrived and before 
 
 ## Build and install
 
-Use JDK 17 or 21, Python 3.9+, and the Android SDK with platform 36, Build Tools 35.0.0, and Platform Tools. Set `JAVA_HOME` and `ANDROID_HOME`. To build the published preview from source, check out its tag.
+Use JDK 17 or 21, Python 3.9+, and the Android SDK with platform 36, Build Tools 35.0.0, and Platform Tools. Set `JAVA_HOME` and `ANDROID_HOME`, then clone the repository.
 
 ```sh
-git clone --branch v0.1.0-preview.8.1 --depth 1 https://github.com/Unplugged-AI-org/POSA.git POSA-preview.8.1
-cd POSA-preview.8.1
+git clone https://github.com/Unplugged-AI-org/POSA.git
+cd POSA
+```
+
+| Build | Checkout command |
+| --- | --- |
+| Day 9 development build with live Map tracking | `git switch 05-ask` |
+| Published Day 8 preview with one-tap location | `git switch --detach v0.1.0-preview.8.1` |
+
+Build and check the selected version.
+
+```sh
 ./gradlew :app:assembleDebug :app:testDebugUnitTest :app:lintDebug
 python3 -B -m unittest discover -s scripts
 python3 scripts/verify_sample.py app/build/outputs/apk/debug/app-debug.apk
 ```
 
-The first build fetches the Pennsylvania map and about 119 MB of Snowflake search assets. Gradle verifies their checksums before packaging them. The debug build is `ai.unplugged.posa.debug`, version `0.1.0-preview.8.1-debug` (version code 15). [Bundled asset versions, sizes, and checksums](release/public-sample.json)
+The first build fetches the Pennsylvania map and about 119 MB of Snowflake search assets. Gradle verifies their checksums before packaging them. Both debug builds use the application ID `ai.unplugged.posa.debug`. [Bundled asset versions, sizes, and checksums](release/public-sample.json)
 
 Install your build on a test device or emulator. Android allows an in-place update when the installed APK and the replacement share a signing certificate. A local debug key normally differs from the one used for the published APK.
 

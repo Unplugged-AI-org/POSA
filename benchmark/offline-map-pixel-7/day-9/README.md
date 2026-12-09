@@ -1,6 +1,6 @@
 # Day 9 · Live position and facing direction
 
-Open Map and allow location access. Move the phone to update its position, or rotate it in place to change the arrow without changing position. Swipe to explore another part of the map. **My location** recenters immediately when a fresh fix is available and makes the camera follow subsequent fixes.
+Open Map and allow location access. Walk to move the marker, or turn the phone in place to rotate the arrow. Swipe to explore another part of the map. **My location** recenters immediately when a fresh fix is available and makes the camera follow subsequent fixes.
 
 The map stays north-up. The arrow shows the top-edge direction when the phone is held flat and uses the rear-camera direction when held upright. The displayed heading uses true north when a fresh position is available for the magnetic correction. An unreliable or stale heading leaves a plain blue marker.
 
@@ -25,9 +25,9 @@ On an offline Android 12 emulator we kept the GPS point fixed and changed the si
 
 A normal swipe moved the marker off center. A subsequent GPS fix updated the marker while the camera stayed on the area being explored. One tap of **My location** centered the existing fix, and the next GPS update stayed centered. A separate waypoint test preserved the tapped point while location updates continued. [Recorded phone and emulator observations](results.json)
 
-## Repeat the checks
+## Repeat the build 17 checks
 
-1. On Android 12 or later, build and install the Day 9 branch. Turn on Android Location and open Map. Allow location access and, on Android 13 or later, allow notifications so that the notification action is visible.
+1. To reproduce this run, build [the recorded revision](https://github.com/Unplugged-AI-org/POSA/commit/9968e78f2e53c6570aa1affeb5c92537d401ef88) and install it on Android 12 or later. Turn on Android Location and open Map. Allow location access and, on Android 13 or later, allow notifications so the tracking action is visible.
 2. Once a position arrives, hold the phone flat and turn it in place. Check the arrow and heading. Pan away, wait for another position, then tap **My location** once. The camera should return to your position and follow future updates.
 3. Close Map with Back, then switch away from POSA with Home. On a USB-connected test device, take two readings several seconds apart in each state with the command below. The accepted position and heading counters should advance as fresh readings arrive.
 4. Expand the POSA notification and tap **Stop tracking**. Confirm that the service ends. In the existing Map, **My location** can start a new session. Force-stopping POSA also ends tracking until the user opens it again.
@@ -35,3 +35,13 @@ A normal swipe moved the marker off center. A subsequent GPS fix updated the mar
 ```sh
 adb shell dumpsys activity service ai.unplugged.posa.debug/ai.unplugged.posa.MapTrackingService
 ```
+
+## Tracking controls in build 18
+
+On the same Pixel 7, `0.1.0-preview.9.2-debug` (code 18) showed a fresh position and compass heading on opening Map. After Back and Home, the service recorded another position and nine heading updates. The installed APK had SHA-256 `846273ca8448ca740fb32dedf99b4ec5c8aa873c3bb9adc6e60f75aedcd97611`.
+
+With notifications enabled, **Stop tracking** in the notification ended the service and released the GPS and fused location requests. We then blocked POSA notifications in Android and repeated the test using **Stop tracking** in Map. Both times **My location** restarted tracking. A final in-Map stop released both providers before we restored the original permission settings.
+
+On Android 12 we started placing a waypoint and let the current fix expire. We tapped **My location** before sending another GPS fix to the emulator. Map centered on that next fix. A third fix left the chosen waypoint center in place.
+
+The emulator also exposed the in-Map stop action when we disabled only the **Map tracking** notification channel. Tapping it released both location requests. With Android Location on and all test providers disabled, Map displayed **Location is unavailable**. **My location** retried the request. After we enabled GPS, the next fix centered the map.

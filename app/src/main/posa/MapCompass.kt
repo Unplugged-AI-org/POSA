@@ -34,8 +34,8 @@ internal class MapCompass(context: Context, private val onMagneticHeading: (MapH
     private val sensors = context.getSystemService(SensorManager::class.java)
     private val screen = context.getSystemService(DisplayManager::class.java)?.getDisplay(Display.DEFAULT_DISPLAY)
     private val matrix = FloatArray(9)
-    private var gravity: FloatArray? = null
-    private var field: FloatArray? = null
+    private val gravity = FloatArray(3)
+    private val field = FloatArray(3)
     private var gravityTime = 0L
     private var fieldTime = 0L
     private var lastDelivered = 0L
@@ -58,8 +58,6 @@ internal class MapCompass(context: Context, private val onMagneticHeading: (MapH
     fun stop() {
         running = false
         sensors?.unregisterListener(this)
-        gravity = null
-        field = null
         gravityTime = 0L
         fieldTime = 0L
         lastDelivered = 0L
@@ -67,8 +65,8 @@ internal class MapCompass(context: Context, private val onMagneticHeading: (MapH
 
     override fun onAccuracyChanged(sensor: Sensor, accuracy: Int) {
         if (running && accuracy <= SensorManager.SENSOR_STATUS_UNRELIABLE) {
-            if (sensor.type == Sensor.TYPE_MAGNETIC_FIELD) field = null
-            if (sensor.type == Sensor.TYPE_ACCELEROMETER) gravity = null
+            if (sensor.type == Sensor.TYPE_MAGNETIC_FIELD) fieldTime = 0L
+            if (sensor.type == Sensor.TYPE_ACCELEROMETER) gravityTime = 0L
             onMagneticHeading(null)
         }
     }
@@ -81,32 +79,39 @@ internal class MapCompass(context: Context, private val onMagneticHeading: (MapH
         }
         val now = SystemClock.elapsedRealtimeNanos()
         if (!freshHeading(event.timestamp, now)) return
-        when (event.sensor.type) {
-            Sensor.TYPE_ROTATION_VECTOR, Sensor.TYPE_GEOMAGNETIC_ROTATION_VECTOR ->
+        val sampleTime = when (event.sensor.type) {
+            Sensor.TYPE_ROTATION_VECTOR, Sensor.TYPE_GEOMAGNETIC_ROTATION_VECTOR -> {
                 SensorManager.getRotationMatrixFromVector(matrix, event.values)
+                event.timestamp
+            }
             Sensor.TYPE_ACCELEROMETER, Sensor.TYPE_MAGNETIC_FIELD -> {
                 if (event.sensor.type == Sensor.TYPE_ACCELEROMETER) {
-                    gravity = event.values.copyOf(3)
+                    event.values.copyInto(gravity, endIndex = 3)
                     gravityTime = event.timestamp
                 } else {
-                    field = event.values.copyOf(3)
+                    event.values.copyInto(field, endIndex = 3)
                     fieldTime = event.timestamp
                 }
-                if (!freshHeading(gravityTime, now) || !freshHeading(fieldTime, now)) return
+                val pairedTime = compassPairTime(gravityTime, fieldTime, now) ?: return
                 if (!SensorManager.getRotationMatrix(matrix, null, gravity, field)) {
                     onMagneticHeading(null)
                     return
                 }
+                pairedTime
             }
             else -> return
         }
-        if (event.timestamp - lastDelivered < 200_000_000L) return
-        lastDelivered = event.timestamp
+        if (sampleTime - lastDelivered < 200_000_000L) return
+        lastDelivered = sampleTime
         val azimuth = displayHeading(matrix, screen?.rotation ?: Surface.ROTATION_0)
-        onMagneticHeading(azimuth?.let { MapHeading(it, false, event.timestamp) })
+        onMagneticHeading(azimuth?.let { MapHeading(it, false, sampleTime) })
     }
 }
 
 internal const val HEADING_MAX_AGE_NANOS = 5_000_000_000L
 internal fun freshHeading(timestamp: Long, now: Long) =
     timestamp > 0 && timestamp <= now && now - timestamp <= HEADING_MAX_AGE_NANOS
+
+// A pair is only as fresh as its older input. A zero timestamp marks an unreliable sensor.
+internal fun compassPairTime(gravityTime: Long, fieldTime: Long, now: Long): Long? =
+    if (freshHeading(gravityTime, now) && freshHeading(fieldTime, now)) minOf(gravityTime, fieldTime) else null

@@ -2,7 +2,7 @@
 """Replay the preview.8.1 one-tap GPS comparison with Wi-Fi disconnected versus disabled."""
 
 import argparse
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import json
 from pathlib import Path
 import re
@@ -10,6 +10,7 @@ import shlex
 import statistics
 import subprocess
 import sys
+import tempfile
 import time
 import xml.etree.ElementTree as ET
 
@@ -127,29 +128,34 @@ def receiver(raw, user, uptime):
             "uptime_s": uptime}
 
 
-def provider_events(dump, start):
+def provider_events(dump, start, uid, observation_s):
+    # Android event history omits the year. Only dates overlapping this tap
+    # can contribute events, even when the history spans New Year's Eve.
+    end = start + timedelta(seconds=observation_s)
+    dates = {day.strftime("%m-%d"): day.date() for day in (start, end)}
+    event_line = re.compile(
+        r"(\d\d-\d\d) (\d\d:\d\d:\d\d\.\d+)\s*:\s*(gps|fused|network) provider (.*)"
+    )
+    # The actual owner follows the action. A fused-service WorkSource can
+    # mention POSA later in the line even though another UID owns the request.
+    owned_action = re.compile(
+        r"(\+registration|-registration|delivered location\[[1-9]\d*\] to) "
+        + f"{uid}/" + re.escape(PACKAGE) + r"(?=[/\[\s]|$)"
+    )
     events = []
     for line in dump.splitlines():
-        match = re.search(r"(\d\d-\d\d \d\d:\d\d:\d\d\.\d+)\s*:\s*(gps|fused|network) provider (.*)", line)
-        if not match:
+        match = event_line.search(line)
+        if not match or match[1] not in dates:
             continue
-        timestamp, provider, detail = match.groups()
-        stamp = datetime.strptime(f"{start.year}-{timestamp}", "%Y-%m-%d %H:%M:%S.%f")
-        offset = (stamp - start).total_seconds()
-        # A fused-service registration can name POSA in its WorkSource.
-        # Match the actual delivery recipient or registration owner.
-        identity = detail.split(" -> ", 1)[0]
-        if offset < 0 or not re.search(r"\b\d+/" + re.escape(PACKAGE) + r"(?:/|\[|\s|$)", identity):
+        action = owned_action.match(match[4])
+        if not action:
             continue
-        if detail.startswith("+registration"):
-            event = "register"
-        elif detail.startswith("-registration"):
-            event = "unregister"
-        elif re.match(r"delivered location\[[1-9]\d*\]", detail):
-            event = "fix"
-        else:
-            continue
-        events.append({"s": round(offset, 3), "provider": provider, "event": event})
+        clock = datetime.strptime(match[2], "%H:%M:%S.%f").time()
+        stamp = datetime.combine(dates[match[1]], clock)
+        if start <= stamp <= end:
+            event = {"+registration": "register", "-registration": "unregister"}.get(action[1], "fix")
+            events.append({"s": round((stamp - start).total_seconds(), 3),
+                           "provider": match[3], "event": event})
     return sorted(events, key=lambda item: item["s"])
 
 
@@ -165,7 +171,32 @@ def map_result(label):
     return "unexpected"
 
 
-def run_trial(phone, user, trial, scan):
+def classify_trial(events, result, after, ttff_before, tap_uptime):
+    """Score an acquisition only when the recorded GPS request is unambiguous."""
+    lifecycle = [e for e in events if e["provider"] == "gps" and e["event"] != "fix"]
+    if [e["event"] for e in lifecycle] != ["register", "unregister"]:
+        return {"outcome": "unverified", "reason": "Missing or overlapping POSA GPS requests"}
+    start, end = (e["s"] for e in lifecycle)
+    deliveries = [e for e in events if e["event"] == "fix"]
+    if not deliveries:
+        # Provider unregistration can precede the 90 s UI timer by a fraction of a second.
+        if result == "no_fix" and end - start >= FIX_WINDOW_S - 1:
+            return {"outcome": "timeout", "censor_s": FIX_WINDOW_S}
+        return {"outcome": "unverified", "reason": "No verified GPS fix or full-duration timeout"}
+
+    first = deliveries[0]["s"]
+    first_providers = {e["provider"] for e in deliveries if e["s"] == first}
+    age = after["last_fix_age_s"].get("gps")
+    if (result != "live" or first_providers != {"gps"} or age is None
+            or not start <= first <= end or first - start > FIX_WINDOW_S
+            or not 0 <= age <= after["uptime_s"] - tap_uptime
+            or after["ttff_count"] <= ttff_before):
+        return {"outcome": "unverified", "reason": "Result cannot be attributed to a fresh hardware GPS fix"}
+    return {"outcome": "gps_fix", "tap_to_delivery_s": first,
+            "gps_request_to_delivery_s": round(first - start, 3)}
+
+
+def run_trial(phone, user, uid, trial, scan):
     enabled = trial["wifi_enabled"]
     phone.switch(enabled)
     # Use the same idle period for every trial, including the first.
@@ -198,7 +229,7 @@ def run_trial(phone, user, trial, scan):
     require(not at_reset["active"] and at_reset["ttff_count"] == before["ttff_count"]
             and all(age is None or age > 35 for age in at_reset["last_fix_age_s"].values()),
             "GNSS became active or cache changed before tap")
-    state = phone.offline(enabled, scan)
+    phone.offline(enabled, scan)
     # Record the device-local wall clock in the same shell that injects the tap.
     mark = phone.script(f"cat /proc/uptime && date '+%Y-%m-%d %H:%M:%S.%3N' && input tap {(x1+x2)//2} {(y1+y2)//2}")
     uptime_line, clock_line = mark.splitlines()
@@ -208,7 +239,7 @@ def run_trial(phone, user, trial, scan):
     polling = time.monotonic()
     polls = 0
     while True:
-        state = phone.offline(enabled, scan)
+        phone.offline(enabled, scan)
         polls += 1
         _, label = phone.map_screen()
         result = map_result(label)
@@ -216,44 +247,26 @@ def run_trial(phone, user, trial, scan):
             break
         time.sleep(0.5)
     dump, after = phone.location(user)
-    events = provider_events(dump, start)
+    events = provider_events(dump, start, uid, after["uptime_s"] - tap_uptime)
     accuracy = re.search(r"±\s*(\d+)\s*m", label)
     trial.update(radio_after=phone.offline(enabled, scan), radio_checks_from_reset=polls + 2,
                  map_result=result, accuracy_m=int(accuracy[1]) if accuracy else None,
                  after=after, provider_events=events)
-    gps_start = next((e["s"] for e in events if e["provider"] == "gps" and e["event"] == "register"), None)
-    gps_end = next((e["s"] for e in events if e["provider"] == "gps" and e["event"] == "unregister"), None)
-    if gps_start is None or gps_end is None:
-        trial.update(outcome="unverified", reason="Missing POSA GPS request lifecycle")
-        return
-    deliveries = [e for e in events if e["event"] == "fix"]
-    if deliveries:
-        first = deliveries[0]
-        gps_age = after["last_fix_age_s"].get("gps")
-        verified = (result == "live" and first["provider"] == "gps" and gps_age is not None
-                    and gps_start <= first["s"] <= gps_end and first["s"] - gps_start <= FIX_WINDOW_S
-                    and after["uptime_s"] - gps_age >= tap_uptime
-                    and after["ttff_count"] > before["ttff_count"])
-        if not verified:
-            trial.update(outcome="unverified", reason="Result cannot be attributed to a fresh hardware GPS fix")
-            return
-        trial.update(outcome="gps_fix", tap_to_delivery_s=first["s"],
-                     gps_request_to_delivery_s=round(first["s"] - gps_start, 3))
-    else:
-        if result == "no_fix" and gps_end - gps_start >= FIX_WINDOW_S - 1:
-            trial.update(outcome="timeout", censor_s=FIX_WINDOW_S)
-        else:
-            trial.update(outcome="unverified", reason="No verified GPS fix or full-duration timeout")
+    trial.update(classify_trial(events, result, after, before["ttff_count"], tap_uptime))
 
 
 def summary(trials):
     result = {}
     for enabled, key in [(True, "wifi_on_disconnected"), (False, "wifi_disabled")]:
         rows = [r for r in trials if r["wifi_enabled"] == enabled]
-        fixes = [r["gps_request_to_delivery_s"] for r in rows if r.get("outcome") == "gps_fix"]
+        successes = [r for r in rows if r.get("outcome") == "gps_fix"]
+        fixes = [r["gps_request_to_delivery_s"] for r in successes]
         timeouts = sum(r.get("outcome") == "timeout" for r in rows)
-        observed = [min(s, FIX_WINDOW_S) for s in fixes] + [FIX_WINDOW_S] * timeouts
+        observed = fixes + [FIX_WINDOW_S] * timeouts
         result[key] = {"fixes": len(fixes), "timeouts": timeouts, "invalid_or_interrupted": len(rows) - len(observed),
+                       "mean_tap_to_delivery_success_only_s": (
+                           round(statistics.mean(r["tap_to_delivery_s"] for r in successes), 3) if fixes else None
+                       ),
                        "median_success_only_s": statistics.median(fixes) if fixes else None,
                        "mean_wait_capped_at_90_s": round(statistics.mean(observed), 3) if observed else None}
     return result
@@ -279,6 +292,11 @@ def main():
     require(version[1] == "0.1.0-preview.8.1-debug" and code[1] == "15",
             f"Installed POSA is {version[1]} (code {code[1]}). The one-tap timing benchmark "
             "requires 0.1.0-preview.8.1-debug (code 15). Day 9 starts tracking when Map opens.")
+    # The package filter is a substring match; keep only the exact package.
+    listing = phone.shell("pm", "list", "packages", "-U", "--user", user, PACKAGE)
+    uids = re.findall(r"(?m)^package:" + re.escape(PACKAGE) + r"[ \t]+uid:(\d+)$", listing)
+    require(len(uids) == 1, "Could not identify POSA's UID for the current Android user")
+    uid = int(uids[0])
     paths = phone.shell("pm", "path", "--user", user, PACKAGE).splitlines()
     require(len(paths) == 1 and paths[0].startswith("package:"), "Single public preview APK required")
     apk_hash = phone.shell("sha256sum", paths[0].split(":", 1)[1]).split()[0]
@@ -299,16 +317,18 @@ def main():
         order.extend([a, not a, not a, a])
     session = {"started_utc": datetime.now(timezone.utc).isoformat(), "device": "Pixel 7",
                "android_build": phone.shell("getprop", "ro.build.id"), "version_name": version[1],
-               "version_code": int(code[1]), "apk_sha256": apk_hash, "original_wifi": original,
+               "version_code": int(code[1]), "apk_sha256": apk_hash, "android_user": int(user),
+               "package_uid": uid, "original_wifi": original,
                "order_wifi_enabled": order,
                "trials": []}
     with args.output.open("x") as out:
         json.dump(session, out, indent=2)
 
     def save():
-        temp = args.output.with_suffix(args.output.suffix + ".tmp")
-        temp.write_text(json.dumps(session, indent=2) + "\n")
-        temp.replace(args.output)
+        with tempfile.TemporaryDirectory(dir=args.output.parent) as staging:
+            temp = Path(staging) / "report.json"
+            temp.write_text(json.dumps(session, indent=2) + "\n")
+            temp.replace(args.output)
 
     try:
         for index, enabled in enumerate(order, 1):
@@ -316,7 +336,7 @@ def main():
             trial = {"n": index, "wifi_enabled": enabled}
             session["trials"].append(trial)
             save()
-            run_trial(phone, user, trial, original["scan_always_setting"])
+            run_trial(phone, user, uid, trial, original["scan_always_setting"])
             print(trial["outcome"], trial.get("tap_to_delivery_s", ""), flush=True)
             save()
     except (RuntimeError, KeyboardInterrupt, subprocess.TimeoutExpired) as exc:
@@ -326,6 +346,9 @@ def main():
         try:
             phone.switch(original["enabled"])
             session["restored_wifi"] = phone.wifi()
+        except (RuntimeError, subprocess.TimeoutExpired) as exc:
+            session["restore_error"] = str(exc)
+            raise
         finally:
             session["summary"] = summary(session["trials"])
             save()
