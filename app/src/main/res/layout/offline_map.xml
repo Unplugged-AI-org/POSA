@@ -60,16 +60,29 @@
             android:importantForAccessibility="no"
             android:background="@drawable/waypoint_target"
             android:visibility="gone" />
-        <Button
-            android:id="@+id/my_location"
+        <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="top|start"
             android:layout_margin="8dp"
-            android:minHeight="48dp"
-            android:textAllCaps="false"
-            android:text="@string/my_location"
-            android:visibility="gone" />
+            android:orientation="horizontal">
+            <Button
+                android:id="@+id/my_location"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:textAllCaps="false"
+                android:text="@string/my_location"
+                android:visibility="gone" />
+            <Button
+                android:id="@+id/follow_location"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:textAllCaps="false"
+                android:text="@string/follow_location"
+                android:visibility="gone" />
+        </LinearLayout>
     </FrameLayout>
     <TextView
         android:id="@+id/location_status"

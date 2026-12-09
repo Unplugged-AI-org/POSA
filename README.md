@@ -4,6 +4,10 @@ Portable Offline Survival Assistant (POSA) is a free, open-source Android app fr
 
 **Android 12 or later · Day 8 preview** · [Download the APK](https://github.com/Unplugged-AI-org/POSA/releases/download/v0.1.0-preview.8.1/posa-0.1.0-preview.8.1-debug.apk) · [Release notes and SHA-256 checksum](https://github.com/Unplugged-AI-org/POSA/releases/tag/v0.1.0-preview.8.1)
 
+## Live location in the Day 9 development build
+
+Build this branch to try **Open Map → Follow me**. Map updates its blue marker and centers on each fresh position inside the open map. Tap **Stop following** to end the session. Leaving Map also ends it. **My location** still requests a single fix. [Pixel 7 comparison with Wi-Fi on and off](benchmark/offline-map-pixel-7/wifi-timing/README.md)
+
 ## Field Kit
 
 Tap **Open Field Kit** from the welcome screen or Ask. Create a trip, add gear, and choose which tasks use it. The checklist, gear links, and field note are saved on the phone. Each missing item counts once across unfinished tasks, even when two tasks use the same headlamp.

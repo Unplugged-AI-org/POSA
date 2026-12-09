@@ -17,6 +17,7 @@ import android.text.format.DateFormat
 import android.view.View
 import android.widget.Button
 import android.widget.TextView
+import java.util.concurrent.TimeUnit
 import org.mapsforge.core.graphics.Style
 import org.mapsforge.core.model.LatLong
 import org.mapsforge.map.android.graphics.AndroidGraphicFactory
@@ -25,17 +26,23 @@ import org.mapsforge.map.layer.overlay.FixedPixelCircle
 import java.util.Date
 import kotlin.math.roundToInt
 
+private const val MAX_FIX_AGE_NANOS = 30_000_000_000L
+
 internal fun isRecentMapFix(fixElapsedNanos: Long, nowElapsedNanos: Long): Boolean =
     fixElapsedNanos > 0 && fixElapsedNanos <= nowElapsedNanos &&
-        nowElapsedNanos - fixElapsedNanos <= 30_000_000_000L
+        nowElapsedNanos - fixElapsedNanos <= MAX_FIX_AGE_NANOS
 
 internal fun isGpsFixFromRequest(fixElapsedNanos: Long, startElapsedNanos: Long, nowElapsedNanos: Long): Boolean =
     fixElapsedNanos >= startElapsedNanos && isRecentMapFix(fixElapsedNanos, nowElapsedNanos)
+
+internal fun isNextFollowFix(fixNanos: Long, startNanos: Long, previousNanos: Long, nowNanos: Long): Boolean =
+    fixNanos > previousNanos && isGpsFixFromRequest(fixNanos, startNanos, nowNanos)
 
 private fun Location.hasValidCoordinates() = latitude in -90.0..90.0 && longitude in -180.0..180.0
 
 internal class MapLocation(private val activity: MapActivity, private val map: MapView) {
     private val button = activity.findViewById<Button>(R.id.my_location)
+    private val followButton = activity.findViewById<Button>(R.id.follow_location)
     private val status = activity.findViewById<TextView>(R.id.location_status)
     private val fill = AndroidGraphicFactory.INSTANCE.createPaint().apply {
         color = Color.rgb(21, 101, 192)
@@ -50,6 +57,8 @@ internal class MapLocation(private val activity: MapActivity, private val map: M
     private val handler = Handler(Looper.getMainLooper())
     private var timeout: Runnable? = null
     private var deadlineElapsedMillis = 0L
+    private var following = false
+    private var lastFollowFixNanos = 0L
     var wasRequested = false
         private set
     private var fixCenter: LatLong? = null
@@ -58,13 +67,20 @@ internal class MapLocation(private val activity: MapActivity, private val map: M
     init {
         map.addLayer(dot)
         button.visibility = View.VISIBLE
-        button.setOnClickListener {
-            wasRequested = true
-            if (hasPermission(ACCESS_COARSE_LOCATION)) {
-                locate()
-            } else {
-                activity.requestPermissions(arrayOf(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION), PERMISSION_REQUEST)
-            }
+        followButton.visibility = View.VISIBLE
+        button.setOnClickListener { requestLocation(follow = false) }
+        followButton.setOnClickListener {
+            if (following) stop() else requestLocation(follow = true)
+        }
+    }
+
+    private fun requestLocation(follow: Boolean) {
+        wasRequested = true
+        if (hasPermission(ACCESS_COARSE_LOCATION)) {
+            locate(follow)
+        } else {
+            val code = if (follow) FOLLOW_PERMISSION_REQUEST else PERMISSION_REQUEST
+            activity.requestPermissions(arrayOf(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION), code)
         }
     }
 
@@ -85,11 +101,9 @@ internal class MapLocation(private val activity: MapActivity, private val map: M
     }
 
     @SuppressLint("MissingPermission") // availableManager checks the runtime grant.
-    fun locate() {
-        cancelPending()
-        button.isEnabled = true
-        dot.setLatLong(null)
-        dot.requestRedraw()
+    fun locate(follow: Boolean) {
+        stop()
+        wasRequested = true
         val manager = availableManager() ?: return
         val precise = hasPermission(ACCESS_FINE_LOCATION)
         val fused = LocationManager.FUSED_PROVIDER
@@ -105,8 +119,18 @@ internal class MapLocation(private val activity: MapActivity, private val map: M
         }
         pending.addAll(requests.values)
         button.isEnabled = false
-        message(activity.getString(R.string.location_searching))
         val started = SystemClock.elapsedRealtimeNanos()
+        if (follow) {
+            following = true
+            followButton.setText(R.string.stop_following)
+            status.accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_NONE
+            message(activity.getString(R.string.follow_waiting))
+            for ((provider, signal) in requests) {
+                subscribeToFollow(manager, provider, signal, started, precise)
+            }
+            return
+        }
+        message(activity.getString(R.string.location_searching))
         val duration = if (LocationManager.GPS_PROVIDER in requests) GPS_TIMEOUT_MILLIS else CURRENT_TIMEOUT_MILLIS
         deadlineElapsedMillis = SystemClock.elapsedRealtime() + duration
         val onTimeout = Runnable {
@@ -137,6 +161,56 @@ internal class MapLocation(private val activity: MapActivity, private val map: M
                 // A provider can disappear between enumeration and the request.
                 received(signal, null, precise)
             }
+        }
+    }
+
+    @SuppressLint("MissingPermission") // availableManager checks the grant, including changes during a session.
+    private fun subscribeToFollow(
+        manager: LocationManager, provider: String, signal: CancellationSignal, started: Long, precise: Boolean,
+    ) {
+        val listener = object : LocationListener {
+            override fun onLocationChanged(location: Location) {
+                if (signal !in pending) return
+                if (!hasPermission(ACCESS_COARSE_LOCATION) || (precise && !hasPermission(ACCESS_FINE_LOCATION))) {
+                    stop()
+                    message(activity.getString(R.string.location_permission_changed))
+                    return
+                }
+                val now = SystemClock.elapsedRealtimeNanos()
+                val timestamp = location.elapsedRealtimeNanos
+                if (!location.hasValidCoordinates() || !isNextFollowFix(timestamp, started, lastFollowFixNanos, now)) return
+                lastFollowFixNanos = timestamp
+                showFix(location, cached = false)
+                timeout?.let(handler::removeCallbacks)
+                val expire = Runnable {
+                    clearDot()
+                    message(activity.getString(R.string.follow_waiting))
+                }
+                timeout = expire
+                handler.postDelayed(expire, TimeUnit.NANOSECONDS.toMillis(MAX_FIX_AGE_NANOS - (now - timestamp)) + 1)
+            }
+
+            override fun onProviderDisabled(provider: String) = removeFollowProvider(signal)
+        }
+        val request = LocationRequest.Builder(2_000L)
+            .setQuality(LocationRequest.QUALITY_HIGH_ACCURACY)
+            .build()
+        try {
+            manager.requestLocationUpdates(provider, request, activity.mainExecutor, listener)
+            signal.setOnCancelListener { manager.removeUpdates(listener) }
+        } catch (_: SecurityException) {
+            removeFollowProvider(signal)
+        } catch (_: IllegalArgumentException) {
+            removeFollowProvider(signal)
+        }
+    }
+
+    private fun removeFollowProvider(signal: CancellationSignal) {
+        if (!pending.remove(signal)) return
+        signal.cancel()
+        if (pending.isEmpty()) {
+            stop()
+            if (availableManager() != null) message(activity.getString(R.string.location_unavailable))
         }
     }
 
@@ -228,13 +302,14 @@ internal class MapLocation(private val activity: MapActivity, private val map: M
             dot.requestRedraw()
             map.setCenter(point)
         } else {
+            clearDot()
             val coordinates = activity.getString(R.string.waypoint_coordinates, fix.latitude, fix.longitude)
             description = activity.getString(R.string.location_outside, description, coordinates)
         }
-        message(description)
+        message(if (following) activity.getString(R.string.follow_fix, description) else description)
     }
 
-    // The activity saves its viewport across rotations. Keep the one-shot fix out of that bundle.
+    // Save the user's viewport across rotations without including location fixes in that bundle.
     fun centerForSavedState(center: LatLong): LatLong =
         if (center == fixCenter) previousCenter ?: center else center
 
@@ -253,15 +328,24 @@ internal class MapLocation(private val activity: MapActivity, private val map: M
 
     fun stop() {
         cancelPending()
+        following = false
+        lastFollowFixNanos = 0L
         button.isEnabled = true
-        dot.setLatLong(null)
-        dot.requestRedraw()
+        followButton.setText(R.string.follow_location)
+        clearDot()
+        status.accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
         status.text = ""
         status.visibility = View.GONE
     }
 
+    private fun clearDot() {
+        dot.setLatLong(null)
+        dot.requestRedraw()
+    }
+
     companion object {
         const val PERMISSION_REQUEST = 801
+        const val FOLLOW_PERMISSION_REQUEST = 802
         private const val CURRENT_TIMEOUT_MILLIS = 30_000L
         private const val GPS_TIMEOUT_MILLIS = 90_000L
     }

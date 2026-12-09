@@ -28,7 +28,7 @@ class MapActivity : PosaActivity() {
     private var mapView: MapView? = null
     private var waypoints: MapWaypoints? = null
     private var location: MapLocation? = null
-    private var locationPermissionResultPending = false
+    private var locationPermissionResult: Int? = null
     private var started = false
     private var stopWatchingPack: (() -> Unit)? = null
     private val downloaded by lazy { intent.getBooleanExtra(EXTRA_DOWNLOADED, false) }
@@ -137,17 +137,18 @@ class MapActivity : PosaActivity() {
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-        if (requestCode == MapLocation.PERMISSION_REQUEST && grantResults.isNotEmpty()) {
-            locationPermissionResultPending = true
+        if (requestCode in setOf(MapLocation.PERMISSION_REQUEST, MapLocation.FOLLOW_PERMISSION_REQUEST) && grantResults.isNotEmpty()) {
+            locationPermissionResult = requestCode
             handleLocationPermissionResult()
         }
     }
 
     private fun handleLocationPermissionResult() {
         val ready = location ?: return
-        if (started && locationPermissionResultPending) {
-            locationPermissionResultPending = false
-            ready.locate()
+        val request = locationPermissionResult ?: return
+        if (started) {
+            locationPermissionResult = null
+            ready.locate(follow = request == MapLocation.FOLLOW_PERMISSION_REQUEST)
         }
     }
 

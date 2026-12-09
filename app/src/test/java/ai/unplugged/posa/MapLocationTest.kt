@@ -30,4 +30,18 @@ class MapLocationTest {
         assertFalse(isGpsFixFromRequest(later + 1, start, later))
         assertTrue(isGpsFixFromRequest(later, start, later))
     }
+
+    @Test
+    fun liveFollowAcceptsOnlyNewerSamplesFromThisSession() {
+        val start = 100_000_000_000L
+        val second = 1_000_000_000L
+        val now = start + 2 * second
+        assertFalse(isNextFollowFix(start - 1, start, 0, now))
+        assertTrue(isNextFollowFix(start, start, 0, now))
+        assertFalse(isNextFollowFix(start, start, start, now))
+        assertFalse(isNextFollowFix(start, start, start + second, now))
+        assertTrue(isNextFollowFix(now, start, start + second, now))
+        assertFalse(isNextFollowFix(now + 1, start, start, now))
+        assertFalse(isNextFollowFix(start + second, start, start, now + 30 * second))
+    }
 }

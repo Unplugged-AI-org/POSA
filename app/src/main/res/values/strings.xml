@@ -13,9 +13,14 @@
     <string name="map_attribution">© OpenStreetMap contributors · ODbL</string>
     <string name="map_notice">Map attribution</string>
     <string name="my_location">My location</string>
+    <string name="follow_location">Follow me</string>
+    <string name="stop_following">Stop following</string>
+    <string name="follow_waiting">Following · Waiting for a fresh location…</string>
+    <string name="follow_fix">Following · %1$s</string>
     <string name="location_searching">Finding your location…</string>
-    <string name="location_denied">Allow location for POSA in Android settings to use My location.</string>
-    <string name="location_off">Turn on Location in Android settings, then tap My location again.</string>
+    <string name="location_denied">Allow location for POSA in Android settings to find your position.</string>
+    <string name="location_permission_changed">Location permission changed. Tap Follow me to start again.</string>
+    <string name="location_off">Turn on Location in Android settings, then try again.</string>
     <string name="location_unavailable">Couldn’t get a location fix. Try My location again with a clear view of the sky.</string>
     <string name="location_fix">Location at %1$s</string>
     <string name="location_approximate_fix">Approximate location at %1$s</string>
