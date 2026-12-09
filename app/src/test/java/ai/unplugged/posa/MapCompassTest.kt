@@ -1,0 +1,40 @@
+package ai.unplugged.posa
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class MapCompassTest {
+    private val levelFacingNorth = floatArrayOf(1f, 0f, 0f, 0f, 1f, 0f, 0f, 0f, 1f)
+
+    @Test
+    fun topOfDisplayChangesWithRotation() {
+        for (rotation in 0..3) {
+            assertEquals(90f * rotation, displayHeading(levelFacingNorth, rotation)!!, 0.01f)
+        }
+    }
+
+    @Test
+    fun tiltedAndVerticalPhonesUseTheHorizontalProjection() {
+        val tilted = floatArrayOf(1f, 0.4f, 0f, 0f, -0.4f, 0f, 0f, 0.8f, 1f)
+        assertEquals(135f, displayHeading(tilted, 0)!!, 0.01f)
+        val uprightFacingNorth = floatArrayOf(1f, 0f, 0f, 0f, 0f, -1f, 0f, 1f, 0f)
+        assertEquals(0f, displayHeading(uprightFacingNorth, 0)!!, 0.01f)
+        val uprightFacingEast = floatArrayOf(0f, 0f, -1f, -1f, 0f, 0f, 0f, 1f, 0f)
+        assertEquals(90f, displayHeading(uprightFacingEast, 0)!!, 0.01f)
+        assertNull(displayHeading(FloatArray(9), 0))
+    }
+
+    @Test
+    fun declinationWrapsNorthAndOldSensorEventsExpire() {
+        assertEquals(2f, normalizedDegrees(357f + 5f), 0.001f)
+        assertEquals(358f, normalizedDegrees(3f - 5f), 0.001f)
+        val now = 9_000_000_000L
+        assertTrue(freshHeading(now, now))
+        assertFalse(freshHeading(0L, now))
+        assertFalse(freshHeading(now + 1L, now))
+        assertFalse(freshHeading(now - HEADING_MAX_AGE_NANOS - 1L, now))
+    }
+}

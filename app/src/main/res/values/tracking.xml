@@ -1,0 +1,6 @@
+<resources>
+    <string name="tracking_channel">Map tracking</string>
+    <string name="tracking_title">POSA is tracking your position and heading</string>
+    <string name="tracking_notification">Open Map to see your position or stop tracking below.</string>
+    <string name="tracking_stop">Stop tracking</string>
+</resources>

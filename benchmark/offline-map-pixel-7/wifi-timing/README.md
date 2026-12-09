@@ -1,6 +1,6 @@
-# Pixel 7 Wi-Fi and GPS timing comparison
+# Pixel 7 one-tap GPS timing on preview.8.1
 
-## December 9 Pixel 7 result
+## December 9 results for the Day 8 release
 
 The Pixel 7 showed no consistent speed advantage with Wi-Fi on and disconnected. One pair favored Wi-Fi on by 4.0 seconds. The other favored Wi-Fi off by 3.0 seconds. All four taps produced a fresh GPS fix and displayed a live position.
 
@@ -17,11 +17,13 @@ The physical Pixel ran Android 17 build `CP3A.261005.002.A1` and POSA `0.1.0-pre
 
 The measurements above use Android’s GPS delivery history after the device-clock tap marker, corroborated by a passive observer’s first-fix callback, a non-mock GPS report, and the displayed Map result. The command below can repeat the comparison using the provider history and hardware counters. [Android location providers](https://developer.android.com/reference/android/location/LocationManager#GPS_PROVIDER)
 
-Measure how long a single tap of **My location** takes to deliver a fresh GPS fix to POSA, with Wi-Fi switched on but disconnected and with Wi-Fi switched off. A four-trial block runs on, off, off, on. The next block reverses the order. The radio is the only setting varied by the runner.
+## Replay the one-tap benchmark
 
-## Prepare the phone
+This historical benchmark uses the Day 8 preview, which starts GPS acquisition when you tap **My location**. Day 9 starts acquisition when Map opens or resumes. The runner checks for preview.8.1 (version code 15) before starting. A four-trial block runs with Wi-Fi on, off, off, on. The next block reverses the order.
 
-1. Connect the physical Pixel 7 by USB. Use the same installed POSA preview for the whole run. Keep the phone still, with the same orientation and view of the sky. Keep the screen unlocked and awake throughout the experiment.
+### Prepare the phone
+
+1. Connect the physical Pixel 7 by USB. Use a test device with the Day 8 preview.8.1 APK installed. Keep the phone still, with the same orientation and view of the sky. Keep the screen unlocked and awake throughout the experiment. [Tagged preview and checksum](https://github.com/Unplugged-AI-org/POSA/releases/tag/v0.1.0-preview.8.1)
 2. Enable airplane mode, device Location, and precise location permission for POSA in the test profile. Open the bundled Pennsylvania **Map**. Use the English app labels.
 3. With Wi-Fi on, ensure the device stays disconnected. Out of range of saved networks works. If you temporarily turn off auto-connect for a saved network, record the prior setting and restore it afterward. Keep the Android Wi-Fi scanning setting fixed. Android can allow background scans with the Wi-Fi switch off. The report records the stored setting and the availability Android reports for each radio state. [Android Wi-Fi status implementation](https://android.googlesource.com/platform/packages/modules/Wifi/+/refs/heads/main/service/java/com/android/server/wifi/WifiShellCommand.java)
 4. Run from the POSA repository with Android Platform Tools on PATH and Python 3.9+. Use a new output filename for each session. Two blocks give four trials per condition, with each condition starting a block.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compare POSA one-tap GPS acquisition with Wi-Fi disconnected versus disabled."""
+"""Replay the preview.8.1 one-tap GPS comparison with Wi-Fi disconnected versus disabled."""
 
 import argparse
 from datetime import datetime, timezone
@@ -276,6 +276,9 @@ def main():
     version = re.search(r"versionName=(\S+)", package)
     code = re.search(r"versionCode=(\d+)", package)
     require(version and code, "POSA preview package missing")
+    require(version[1] == "0.1.0-preview.8.1-debug" and code[1] == "15",
+            f"Installed POSA is {version[1]} (code {code[1]}). The one-tap timing benchmark "
+            "requires 0.1.0-preview.8.1-debug (code 15). Day 9 starts tracking when Map opens.")
     paths = phone.shell("pm", "path", "--user", user, PACKAGE).splitlines()
     require(len(paths) == 1 and paths[0].startswith("package:"), "Single public preview APK required")
     apk_hash = phone.shell("sha256sum", paths[0].split(":", 1)[1]).split()[0]

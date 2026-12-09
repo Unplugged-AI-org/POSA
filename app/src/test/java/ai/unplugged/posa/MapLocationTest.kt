@@ -22,13 +22,13 @@ class MapLocationTest {
     }
 
     @Test
-    fun gpsWaitsForANewSampleAndCanAcceptOneAfterThirtySeconds() {
+    fun liveTrackingCanAcquireItsFirstFreshFixAfterThirtySeconds() {
         val start = 100_000_000_000L
         val later = start + 85_000_000_000L
-        assertFalse(isGpsFixFromRequest(start - 1, start, start))
-        assertFalse(isGpsFixFromRequest(start, start, later))
-        assertFalse(isGpsFixFromRequest(later + 1, start, later))
-        assertTrue(isGpsFixFromRequest(later, start, later))
+        assertFalse(isNextFollowFix(start - 1, start, 0, start))
+        assertFalse(isNextFollowFix(start, start, 0, later))
+        assertFalse(isNextFollowFix(later + 1, start, 0, later))
+        assertTrue(isNextFollowFix(later, start, 0, later))
     }
 
     @Test

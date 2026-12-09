@@ -28,7 +28,6 @@ class MapActivity : PosaActivity() {
     private var mapView: MapView? = null
     private var waypoints: MapWaypoints? = null
     private var location: MapLocation? = null
-    private var locationPermissionResult: Int? = null
     private var started = false
     private var stopWatchingPack: (() -> Unit)? = null
     private val downloaded by lazy { intent.getBooleanExtra(EXTRA_DOWNLOADED, false) }
@@ -110,6 +109,7 @@ class MapActivity : PosaActivity() {
         map.setCenter(center)
         position.setZoomLevel(zoom, false)
         map.isClickable = true
+        map.touchGestureHandler.isRotationEnabled = false
         map.setBuiltInZoomControls(true)
         map.mapZoomControls.isAutoHide = false
         map.mapZoomControls.buttonZoomIn.contentDescription = getString(R.string.zoom_in)
@@ -120,8 +120,8 @@ class MapActivity : PosaActivity() {
         map.addLayer(AndroidUtil.createTileRendererLayer(InMemoryTileCache(cacheSize), position, data, MapsforgeThemes.DEFAULT))
         findViewById<TextView>(R.id.map_status).visibility = View.GONE
         findViewById<FrameLayout>(R.id.map_container).addView(map, 0)
-        waypoints = MapWaypoints(this, map, mapWorker).also {
-            it.open(savedInstanceState) { !downloaded && location?.wasRequested != true }
+        waypoints = MapWaypoints(this, map, mapWorker) { location?.browseMap() }.also {
+            it.open(savedInstanceState) { !downloaded && location?.canShowInitialWaypoint != false }
         }
         selectedPlace?.let { place ->
             map.addLayer(WaypointLayer(resources.displayMetrics) { false }.also { it.waypoints = listOf(place) })
@@ -131,31 +131,27 @@ class MapActivity : PosaActivity() {
                 visibility = View.VISIBLE
             }
         }
-        location = MapLocation(this, map)
-        handleLocationPermissionResult()
+        val followCamera = savedInstanceState?.getBoolean("follow_camera", selectedPlace == null) ?: (selectedPlace == null)
+        location = MapLocation(this, map, followCamera, newMapEntry = savedInstanceState == null) { waypoints?.selecting != true }
+        if (started) location?.start()
     }
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-        if (requestCode in setOf(MapLocation.PERMISSION_REQUEST, MapLocation.FOLLOW_PERMISSION_REQUEST) && grantResults.isNotEmpty()) {
-            locationPermissionResult = requestCode
-            handleLocationPermissionResult()
-        }
-    }
-
-    private fun handleLocationPermissionResult() {
-        val ready = location ?: return
-        val request = locationPermissionResult ?: return
-        if (started) {
-            locationPermissionResult = null
-            ready.locate(follow = request == MapLocation.FOLLOW_PERMISSION_REQUEST)
+        if (requestCode == MapLocation.PERMISSION_REQUEST || requestCode == MapLocation.NOTIFICATION_REQUEST) {
+            location?.refresh()
         }
     }
 
     override fun onStart() {
         super.onStart()
         started = true
-        handleLocationPermissionResult()
+        location?.start()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        location?.refresh()
     }
 
     override fun onStop() {
@@ -167,6 +163,7 @@ class MapActivity : PosaActivity() {
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         waypoints?.saveState(outState)
+        location?.let { outState.putBoolean("follow_camera", it.followCamera) }
         val position = mapView?.model?.mapViewPosition?.mapPosition
         val mapCenter = position?.latLong ?: center
         val savedCenter = location?.centerForSavedState(mapCenter) ?: mapCenter

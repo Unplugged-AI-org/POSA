@@ -20,12 +20,14 @@ internal class MapWaypoints(
     private val activity: MapActivity,
     private val map: MapView,
     private val worker: Executor,
+    private val browseMap: () -> Unit,
 ) {
     private val add = activity.findViewById<Button>(R.id.add_waypoint)
     private val saved = activity.findViewById<Button>(R.id.saved_waypoints)
     private val hint = activity.findViewById<TextView>(R.id.waypoint_hint)
     private val target = activity.findViewById<View>(R.id.waypoint_target)
-    private var selecting = false
+    var selecting = false
+        private set
     private var selected: LatLong? = null
     private var nameInput: EditText? = null
     private var saving = false
@@ -84,6 +86,7 @@ internal class MapWaypoints(
 
     private fun select(enabled: Boolean) {
         selecting = enabled
+        if (enabled) browseMap()
         add.isEnabled = true
         add.setText(if (enabled) R.string.use_map_center else R.string.add_waypoint)
         saved.isEnabled = enabled || layer.waypoints.isNotEmpty()
@@ -98,7 +101,10 @@ internal class MapWaypoints(
         val points = layer.waypoints
         val items = points.map { "${it.name}\n${coordinates(it.point)}" }.toTypedArray()
         AlertDialog.Builder(activity).setTitle(R.string.waypoint_list_title)
-            .setItems(items) { _, which -> map.setCenter(points[which].point) }
+            .setItems(items) { _, which ->
+                browseMap()
+                map.setCenter(points[which].point)
+            }
             .setNegativeButton(android.R.string.cancel, null).show()
     }
 
@@ -166,6 +172,7 @@ internal class MapWaypoints(
                         dialog.dismiss()
                         layer.waypoints = listOf(waypoint) + layer.waypoints
                         layer.requestRedraw()
+                        browseMap()
                         map.setCenter(point)
                         select(false)
                         Toast.makeText(activity, activity.getString(R.string.waypoint_saved, name), Toast.LENGTH_SHORT).show()
