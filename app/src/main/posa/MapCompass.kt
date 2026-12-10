@@ -9,6 +9,7 @@ import android.hardware.display.DisplayManager
 import android.os.SystemClock
 import android.view.Display
 import android.view.Surface
+import kotlin.math.abs
 import kotlin.math.atan2
 import kotlin.math.hypot
 
@@ -25,7 +26,9 @@ internal fun displayHeading(matrix: FloatArray, rotation: Int): Float? {
         else -> matrix[1] to matrix[4]
     }
     if (!topEast.isFinite() || !topNorth.isFinite()) return null
-    val (east, north) = if (hypot(topEast, topNorth) < 0.25f) -matrix[2] to -matrix[5] else topEast to topNorth
+    // The screen normal's vertical component depends on tilt, independent of roll or UI rotation.
+    // Within 30° of upright the rear camera gives the direction the user is pointing the phone.
+    val (east, north) = if (abs(matrix[8]) <= 0.5f) -matrix[2] to -matrix[5] else topEast to topNorth
     if (!east.isFinite() || !north.isFinite() || hypot(east, north) < 0.1f) return null
     return normalizedDegrees(Math.toDegrees(atan2(east, north).toDouble()).toFloat())
 }

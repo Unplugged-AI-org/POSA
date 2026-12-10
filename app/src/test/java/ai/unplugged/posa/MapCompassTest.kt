@@ -28,6 +28,22 @@ class MapCompassTest {
     }
 
     @Test
+    fun rollingAnUprightPhoneKeepsTheRearCameraBearing() {
+        // A 20° roll around the north-facing camera leaves its bearing unchanged.
+        val angle = Math.toRadians(20.0)
+        val sine = kotlin.math.sin(angle).toFloat()
+        val cosine = kotlin.math.cos(angle).toFloat()
+        val uprightFacingNorth = floatArrayOf(
+            cosine, sine, 0f,
+            0f, 0f, -1f,
+            -sine, cosine, 0f,
+        )
+        for (rotation in 0..3) {
+            assertEquals(0f, displayHeading(uprightFacingNorth, rotation)!!, 0.01f)
+        }
+    }
+
+    @Test
     fun unreliableOrStaleCompassInputCannotBeKeptAliveByTheOtherSensor() {
         val now = 10_000_000_000L
         val previous = now - 4_000_000_000L

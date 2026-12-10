@@ -43,6 +43,7 @@ internal class MapLocation(
 ) {
     private val status = activity.findViewById<TextView>(R.id.location_status)
     private val notice = activity.findViewById<TextView>(R.id.tracking_notice)
+    private val locationButton = activity.findViewById<Button>(R.id.my_location)
     private val stopTracking = activity.findViewById<Button>(R.id.stop_tracking)
     private val manager = activity.getSystemService(LocationManager::class.java)
     private val preferences = activity.getSharedPreferences("map_location", Context.MODE_PRIVATE)
@@ -75,13 +76,10 @@ internal class MapLocation(
             override fun onZoomEvent() = Unit
         })
         stopTracking.setOnClickListener { MapTrackingService.stop(activity) }
-        activity.findViewById<Button>(R.id.my_location).apply {
-            visibility = View.VISIBLE
-            setOnClickListener {
-                followCamera = true
-                pendingRecenter = true
-                refresh(userRequested = true)
-            }
+        locationButton.setOnClickListener {
+            followCamera = true
+            pendingRecenter = true
+            refresh(userRequested = true)
         }
     }
 
@@ -182,6 +180,9 @@ internal class MapLocation(
             status.accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
             setText(status, activity.getString(message))
         }
+        // During a healthy session the tap moves the camera using the observed fix.
+        val trackingAvailable = permitted && locationEnabled && tracking?.active == true && !tracking.unavailable
+        setText(locationButton, activity.getString(if (trackingAvailable) R.string.map_recenter else R.string.my_location))
         val note = when {
             !permitted -> R.string.map_tracking_permission_note
             tracking?.active != true -> null

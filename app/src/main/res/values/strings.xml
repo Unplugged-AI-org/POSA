@@ -28,6 +28,7 @@
     <string name="use_example">Use emergency kit question</string>
     <string name="search">Search</string>
     <string name="searching">Searching cards…</string>
+    <string name="evidence_notice">The offline guide couldn’t find a passage that answers this question.</string>
     <string name="back_to_results">Back to results</string>
     <plurals name="related_cards">
         <item quantity="one">%d related card</item>

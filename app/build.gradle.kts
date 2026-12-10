@@ -52,8 +52,8 @@ android {
         applicationId = "ai.unplugged.posa"
         minSdk = 31
         targetSdk = 36
-        versionCode = 18
-        versionName = "0.1.0-preview.9.2"
+        versionCode = 19
+        versionName = "0.1.0-preview.10"
     }
 
     signingConfigs {

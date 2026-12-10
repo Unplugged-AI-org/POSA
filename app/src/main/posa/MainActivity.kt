@@ -84,6 +84,7 @@ class MainActivity : PosaActivity() {
         val question = header.findViewById<EditText>(R.id.question)
         val answer = header.findViewById<Button>(R.id.answer)
         val status = header.findViewById<TextView>(R.id.status)
+        val evidenceNotice = header.findViewById<TextView>(R.id.evidence_notice)
         val reviewedCard = header.findViewById<View>(R.id.reviewed_card)
         val source = header.findViewById<View>(R.id.source)
         val toggle = header.findViewById<Button>(R.id.toggle_sources)
@@ -112,6 +113,7 @@ class MainActivity : PosaActivity() {
             searchTask?.cancel(false)
             results.show(emptyList())
             status.visibility = View.GONE
+            evidenceNotice.visibility = View.GONE
             reviewedCard.visibility = View.GONE
             showSource(false)
         }
@@ -133,20 +135,23 @@ class MainActivity : PosaActivity() {
             status.setText(R.string.searching)
             val revision = searchRevision
             searchTask = searchWorker.submit {
-                val found = try {
+                val result = try {
                     val engine = snowflake ?: SnowflakeSearch.open(assets).also { snowflake = it }
-                    guide.cardsInRankOrder(engine.search(query))
+                    val ranked = engine.searchWithEvidence(query)
+                    guide.cardsInRankOrder(ranked.cardIds) to ranked.showEvidenceNotice
                 } catch (failure: Exception) {
                     Log.e("POSA", "Offline card retrieval failed", failure)
                     null
                 }
                 runOnUiThread {
                     if (revision != searchRevision || isDestroyed || isFinishing) return@runOnUiThread
-                    if (found == null) {
+                    if (result == null) {
                         status.setText(R.string.search_failed)
                         scrollToHeading(status)
                         return@runOnUiThread
                     }
+                    val (found, showEvidenceNotice) = result
+                    evidenceNotice.visibility = if (showEvidenceNotice) View.VISIBLE else View.GONE
                     results.show(found)
                     status.text = resources.getQuantityString(R.plurals.related_cards, found.size, found.size)
                     if (restore == null) {

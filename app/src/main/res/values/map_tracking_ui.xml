@@ -1,4 +1,5 @@
 <resources>
+    <string name="map_recenter">Recenter</string>
     <string name="map_tracking_permission_note">If you allow location, tracking continues after you leave Map.</string>
     <string name="map_tracking_notification">Tracking continues when you leave Map. Stop it from the tracking notification.</string>
     <string name="map_tracking_no_notification">Tracking continues when you leave Map.</string>
