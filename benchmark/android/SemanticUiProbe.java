@@ -84,6 +84,7 @@ public class SemanticUiProbe extends UiAutomatorTestCase {
             if (SystemClock.uptimeMillis() > until) throw new AssertionError("Previous result still visible");
             SystemClock.sleep(5);
         }
+        assertEquals(query.getString("query"), await(root, "question").getText().toString());
         Rect button = bounds(await(root, "answer"));
         long start = SystemClock.elapsedRealtimeNanos();
         assertTrue("Could not tap Search", getUiDevice().swipe(
@@ -91,6 +92,9 @@ public class SemanticUiProbe extends UiAutomatorTestCase {
         await(root, "result_title");
         double durationMs = (SystemClock.elapsedRealtimeNanos() - start) / 1_000_000.0;
         assertEquals("Top 3 related cards", await(root, "status").getText().toString());
+        // Scrolling to the remaining cards can move the notice off screen.
+        ArrayList<AccessibilityNodeInfo> notices = visible(root, "evidence_notice");
+        Object notice = notices.isEmpty() ? JSONObject.NULL : notices.get(0).getText().toString();
         LinkedHashSet<String> titles = new LinkedHashSet<>();
         for (int screen = 0; screen < 5; screen++) {
             for (AccessibilityNodeInfo n : visible(root, "result_title")) titles.add(n.getText().toString());
@@ -99,6 +103,7 @@ public class SemanticUiProbe extends UiAutomatorTestCase {
         }
         assertEquals("Expected three distinct results for " + query.getString("id"), 3, titles.size());
         return new JSONObject().put("id", query.getString("id")).put("titles", new JSONArray(titles))
+                .put("evidence_notice", notice)
                 .put("tap_to_first_visible_title_ms", durationMs);
     }
 

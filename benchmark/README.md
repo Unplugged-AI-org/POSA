@@ -2,7 +2,7 @@
 
 Which search method finds the card a reader needs on an offline phone? The v0.4.0 toolkit runs five embedding models and the Day 2 keyword search on the frozen 0.1.0 test set. Every method searches the same 808 cards from the Android preview. The suite contains 50 questions about choosing a card by topic, 50 about a specific detail and five separately scored questions that the pack cannot answer. [Public dataset and results](https://huggingface.co/datasets/UnpluggedAI/posa-retrieval-bench)
 
-The Day 9 Ask benchmark checks the evidence a reader actually sees on screen. Its three offline Pixel 7 cases cover an expanded reviewed citation, an opened campsite passage and a question the pack cannot answer. [Run the Ask cases or report a retrieval failure](ask/day-09/README.md)
+The Android UI benchmark records the cards and missing-evidence messages shown on the phone, plus the time from tapping Search to the first visible result. The Day 10 report compares all 105 rankings with Day 4. A separate five-question replay checks the actual passages and citations. [Day 10 Pixel 7 results](ask/day-10/README.md) · [Day 9 citation baseline](ask/day-09/README.md)
 
 ## Run a baseline
 
