@@ -59,9 +59,11 @@ Install your build on a test device or emulator. Android allows an in-place upda
 
 ## Retrieval benchmark
 
-When a search returns only weak matches, Ask explains that it couldn’t find an answering passage and still offers the related cards. To try it offline, ask “What is the reservation code for the fictional Juniper Shelf campground tonight?” [Day 10 replay and community task](benchmark/ask/day-10/README.md)
+To see how Ask handles a weak match, try “What is the reservation code for the fictional Juniper Shelf campground tonight?” Ask explains that it couldn’t find a passage answering the question and shows three related cards. [Five example questions and their results](benchmark/ask/day-10/README.md)
 
-The benchmark compares five embedding models and keyword search on the same 808 cards. On the Pixel 7, Snowflake ranked an accepted card in the top three for **100 of 100 answerable questions**. It also returned three cards for **all five questions the guide could not answer**. The app’s warm median from tapping Search to seeing the first result was 126 ms across 104 searches in the recorded UI test. [Model comparison](benchmark/retrieval/device-results/README.md#physical-google-pixel-7) · [Pixel 7 UI timing](benchmark/offline-semantic-pixel-7.json) · [Run the benchmark](benchmark/README.md) · [Contribute a result](benchmark/CONTRIBUTING.md) · [Public dataset](https://huggingface.co/datasets/UnpluggedAI/posa-retrieval-bench)
+On the offline Pixel 7, Day 10 ranked an accepted card first for **97 of 100** answerable questions and in the top three for **all 100**. Ask showed the missing-evidence message on four of five unsupported questions and on none of the answerable ones. Across 104 warm searches, the first result appeared in **118 ms** at the median and **133 ms** at the 95th percentile. [Pixel 7 results and timings](benchmark/ask/day-10/README.md#full-pixel-7-benchmark)
+
+The benchmark compares five embedding models and keyword search across the same 808 cards. [Compare models](benchmark/retrieval/device-results/README.md#physical-google-pixel-7) · [Run the benchmark](benchmark/README.md) · [Contribute a result](benchmark/CONTRIBUTING.md) · [Public dataset](https://huggingface.co/datasets/UnpluggedAI/posa-retrieval-bench)
 
 ## Release signing
 
