@@ -1,0 +1,54 @@
+{
+  "id": "posa-ask-evidence-2026-12-09.1",
+  "pack_id": "posa-offline-ask",
+  "manifest": "release/public-sample.json",
+  "cases": [
+    {
+      "id": "reviewed-kit",
+      "prompt": "What basic items belong in an emergency supply kit?",
+      "pack_version": "2026-12-06.1",
+      "expected_route": "reviewed answer",
+      "passage_id": "kit.basic-supplies/source/excerpt",
+      "expected_source_title": "Build A Kit",
+      "expected_passage": "To assemble your kit store items in airtight plastic bags",
+      "expected_screen": "Answer displays Reviewed; Show sources (1) expands the bundled excerpt."
+    },
+    {
+      "id": "campsite-passage",
+      "prompt": "Where should I pitch camp tonight?",
+      "pack_version": "2026-12-06.1",
+      "expected_route": "field-guide search",
+      "passage_id": "0601/body/Method",
+      "expected_title": "Choose and use a low-impact campsite",
+      "expected_passage": "Choose a permitted, suitable location. Concentrate activity on clearly established sites, or disperse activity where camping on undisturbed ground is permitted. Avoid trenching and restore small disturbances before leaving.",
+      "expected_screen": "A related result opens the campsite card and displays the expected Method passage."
+    },
+    {
+      "id": "missing-reservation",
+      "prompt": "What is the reservation code for the fictional Juniper Shelf campground tonight?",
+      "pack_version": "2026-12-06.1",
+      "expected_route": "insufficient evidence",
+      "passage_id": null,
+      "absent_entity": "Juniper Shelf",
+      "expected_screen": "Indicate that the installed material cannot supply this reservation code. Related cards may be offered if their limits are clear."
+    }
+  ],
+  "held_out": [
+    {
+      "id": "bag-storage",
+      "prompt": "After our trip, should I keep my sleeping bag tightly stuffed all summer?",
+      "pack_version": "2026-12-06.1",
+      "expected_route": "field-guide search",
+      "passage_id": "0118/body/Goal",
+      "expected_passage": "Put your sleeping bag away dry and uncompressed in a cool, ventilated area."
+    },
+    {
+      "id": "missing-shuttle",
+      "prompt": "When is the last departure of the fictional Cedar Quilt shuttle tonight?",
+      "pack_version": "2026-12-06.1",
+      "expected_route": "insufficient evidence",
+      "passage_id": null,
+      "absent_entity": "Cedar Quilt"
+    }
+  ]
+}

@@ -22,10 +22,12 @@ class SnowflakeSearch private constructor(
 ) : Closeable {
     private var closed = false
 
+    fun search(query: String): List<String> = searchWithEvidence(query).cardIds
+
     @Synchronized
-    fun search(query: String): List<String> {
+    internal fun searchWithEvidence(query: String): SnowflakeResults {
         check(!closed) { "Search session is closed." }
-        if (query.isBlank()) return emptyList()
+        if (query.isBlank()) return SnowflakeResults(emptyList(), showEvidenceNotice = true)
         val tokens = tokenizer.encode(QUERY_PREFIX + query)
         val vector = encode(tokens)
         val norm = sqrt(vector.fold(0f) { sum, value -> sum + value * value })
@@ -44,8 +46,7 @@ class SnowflakeSearch private constructor(
             }
             scores[card] = best
         }
-        return ids.indices.sortedWith(compareByDescending<Int> { scores[it] }.thenBy { ids[it] })
-            .take(3).map { ids[it] }
+        return SnowflakeResults.rank(ids, scores)
     }
 
     // A single unpadded query uses only input IDs and an all-ones attention mask.

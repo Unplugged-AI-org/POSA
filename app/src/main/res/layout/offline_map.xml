@@ -81,6 +81,30 @@
         android:accessibilityLiveRegion="polite"
         android:saveEnabled="false"
         android:visibility="gone" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="16dp">
+        <TextView
+            android:id="@+id/tracking_notice"
+            style="@style/BodyText"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:paddingBottom="4dp"
+            android:textSize="13sp"
+            android:saveEnabled="false"
+            android:visibility="gone" />
+        <Button
+            android:id="@+id/stop_tracking"
+            style="@style/TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/tracking_stop"
+            android:visibility="gone" />
+    </LinearLayout>
     <TextView
         android:id="@+id/waypoint_hint"
         style="@style/BodyText"

@@ -13,13 +13,12 @@
     <string name="map_attribution">© OpenStreetMap contributors · ODbL</string>
     <string name="map_notice">Map attribution</string>
     <string name="my_location">My location</string>
-    <string name="location_searching">Finding your location…</string>
-    <string name="location_denied">Allow location for POSA in Android settings to use My location.</string>
-    <string name="location_off">Turn on Location in Android settings, then tap My location again.</string>
-    <string name="location_unavailable">Couldn’t get a location fix. Try My location again with a clear view of the sky.</string>
+    <string name="follow_waiting">Waiting for a fresh location…</string>
+    <string name="location_denied">Allow location to see your position. Tap My location to manage access.</string>
+    <string name="location_off">Turn on Location in Android settings to see your position.</string>
+    <string name="location_unavailable">Location is unavailable. Tap My location to retry.</string>
     <string name="location_fix">Location at %1$s</string>
     <string name="location_approximate_fix">Approximate location at %1$s</string>
-    <string name="location_recent_fix">Recent device fix · %1$s</string>
     <string name="location_accuracy">%1$s · ±%2$d m</string>
     <string name="location_outside">%1$s · %2$s is outside this map.</string>
     <string name="zoom_in">Zoom in</string>
@@ -29,6 +28,7 @@
     <string name="use_example">Use emergency kit question</string>
     <string name="search">Search</string>
     <string name="searching">Searching cards…</string>
+    <string name="evidence_notice">The offline guide couldn’t find a passage that answers this question.</string>
     <string name="back_to_results">Back to results</string>
     <plurals name="related_cards">
         <item quantity="one">%d related card</item>

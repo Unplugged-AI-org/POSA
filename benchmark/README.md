@@ -2,6 +2,8 @@
 
 Which search method finds the card a reader needs on an offline phone? The v0.4.0 toolkit runs five embedding models and the Day 2 keyword search on the frozen 0.1.0 test set. Every method searches the same 808 cards from the Android preview. The suite contains 50 questions about choosing a card by topic, 50 about a specific detail and five separately scored questions that the pack cannot answer. [Public dataset and results](https://huggingface.co/datasets/UnpluggedAI/posa-retrieval-bench)
 
+The Day 9 Ask benchmark checks the evidence a reader actually sees on screen. Its three offline Pixel 7 cases cover an expanded reviewed citation, an opened campsite passage and a question the pack cannot answer. [Run the Ask cases or report a retrieval failure](ask/day-09/README.md)
+
 ## Run a baseline
 
 Sign in to Colab or open the notebook in local Jupyter. Choose **Run all** to compare Snowflake, GTE, BGE, E5 and Granite on the same 105 queries. Each model downloads its weights on first use. The notebook scores the returned cards and checks their order against each model’s published run. To run one method, change `METHOD = "all"` in the first code cell to a model name, `"custom"` for a recipe, or `"keyword"`. [Open in Colab](https://colab.research.google.com/#fileId=https://huggingface.co/datasets/UnpluggedAI/posa-retrieval-bench/blob/main/benchmark/retrieval/run.ipynb) · [Notebook in this checkout](retrieval/run.ipynb)

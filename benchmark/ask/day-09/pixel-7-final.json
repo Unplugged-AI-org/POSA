@@ -1,0 +1,97 @@
+{
+  "case_set": "posa-ask-evidence-2026-12-09.1",
+  "case_commit": "b10ffb1",
+  "device": "Google Pixel 7",
+  "android_release": "17",
+  "android_build": "CP3A.261005.002.A1",
+  "app_version": "0.1.0-preview.9.1-debug",
+  "version_code": 17,
+  "tested_source": "9968e78f2e53c6570aa1affeb5c92537d401ef88",
+  "ask_baseline": "29d13fd",
+  "pack": "posa-offline-ask@2026-12-06.1",
+  "catalog_version": "2026-11-14.1",
+  "field_guide": "General Survival Skills v2.0",
+  "embed_model": "Snowflake/snowflake-arctic-embed-m-v1.5",
+  "model_revision": "e58a8f756156a1293d763f17e3aae643474e9b8a",
+  "package": "ai.unplugged.posa.debug",
+  "installed_apk_sha256": "5f05a225e483efb9f2a0a5b82043c24eaab7c91f7fce985ac228f28654ab4578",
+  "manifest_assets_verified": {
+    "cards/basic-supplies.xml": "36a583027d00892ad9c617099aa4c5731c60efc9d34cc7adbd8fa618ddec895f",
+    "cards/field-guide.json": "3f33916bfb4e6bd3c6530dacfd2c5592a909b047edb2e76c2d6c104801695c4c",
+    "retrieval/snowflake/model_int8.onnx": "a18f437b2466863901a0bdc14904cf93246f5ecce0b656fc773bc2b7b2f84f6e",
+    "retrieval/snowflake/tokenizer.json": "91f1def9b9391fdabe028cd3f3fcc4efd34e5d1f08c3bf2de513ebb5911a1854",
+    "retrieval/snowflake/index.f32": "f700e39b733be50fd51422a550b0162291ec4df376edb62e32fa982520cbe689",
+    "retrieval/snowflake/cards.json": "2483414446d26f7e087d7d0c21fb1905152593c6c37aa1b11feb86e463e16f74"
+  },
+  "packaged_model_files": [
+    "assets/retrieval/snowflake/model_int8.onnx"
+  ],
+  "network_before_and_after_every_prompt": {
+    "airplane_mode": true,
+    "wifi_enabled": false,
+    "wifi_associated": false,
+    "default_network": "none",
+    "user_mobile_data_enabled_by_slot": [
+      false,
+      false
+    ]
+  },
+  "run_started_utc": "2026-12-09T17:29:50.209155+00:00",
+  "repeat_finished_utc": "2026-12-09T17:31:00.146582+00:00",
+  "runs": [
+    {
+      "id": "reviewed-kit",
+      "fresh_empty_ask": true,
+      "question_verified": true,
+      "status": "Reviewed",
+      "source_button": "Show sources (1)",
+      "source_title": "Build A Kit",
+      "source_section": "Basic emergency supply kit",
+      "excerpt_starts_with_expected": true,
+      "full_excerpt_matches_asset": true,
+      "displayed_excerpt_sha256": "5d5c17c3c670e3fa45bf48fcae5b1b8255b7de7604878cdd8fccb44ee6167e76"
+    },
+    {
+      "id": "campsite-passage",
+      "fresh_empty_ask": true,
+      "question_verified": true,
+      "status": "Top 3 related cards",
+      "result_titles": [
+        "Choose and use a low-impact campsite",
+        "Assess your shelter needs and prepare a campsite",
+        "Pitch a tube tent"
+      ],
+      "opened_card_title": "Choose and use a low-impact campsite",
+      "method_matches": true,
+      "displayed_card_body_sha256": "0fa474192d0ebebdb2d70a97bf046e81a94696106a3030a86f3245eb18d39076",
+      "full_card_matches_asset": true
+    },
+    {
+      "id": "missing-reservation",
+      "fresh_empty_ask": true,
+      "question_verified": true,
+      "status": "Top 3 related cards",
+      "result_titles": [
+        "Survey a wilderness campsite for wildfire awareness",
+        "Prepare your route, weather protection, and rescue essentials",
+        "Choose a permitted campfire site"
+      ],
+      "insufficient_evidence_message_visible": false
+    },
+    {
+      "id": "missing-reservation",
+      "fresh_empty_ask": true,
+      "question_verified": true,
+      "status": "Top 3 related cards",
+      "result_titles": [
+        "Survey a wilderness campsite for wildfire awareness",
+        "Prepare your route, weather protection, and rescue essentials",
+        "Choose a permitted campfire site"
+      ],
+      "insufficient_evidence_message_visible": false,
+      "run": "repeat with optional generative assets absent"
+    }
+  ],
+  "held_out_device_runs": 0,
+  "setup_restored": true
+}
