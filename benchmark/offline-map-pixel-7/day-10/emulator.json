@@ -1,0 +1,105 @@
+{
+  "date": "2026-12-10",
+  "tested_source": "7b07ae3f54efea96d28c98f8b95610fb9bceed32",
+  "device": "POSA_QA_Small12 Android 12 emulator (API 31)",
+  "build_fingerprint": "google/sdk_gphone64_arm64/emulator64_arm64:12/SE1A.220630.001.A1/9056438:userdebug/dev-keys",
+  "version": "0.1.0-preview.10-debug",
+  "version_code": 19,
+  "apk_sha256": "8311f6bd60203b507c9be1afc06c4d8a67296e0c4099a2c5e576e38f2c7faab7",
+  "network": {
+    "airplane_mode": "enabled",
+    "wifi": "Wifi is disabled",
+    "default_network": "Active default network: none"
+  },
+  "fixture": "GPS, fused and network replaced by test providers. Only GPS received synthetic Pennsylvania coordinates. Fixed portrait display orientation.",
+  "compass": {
+    "method": "Inject gravity and magnetic-field vectors from the stated pose. Expected angles are magnetic. Expected true headings add -9.265235 degrees, computed separately with Android SDK 36.1 GeomagneticField for 2026-12-10 UTC, altitude zero. Read the displayed heading and measure the drawn blue arrow by screenshot pixel centroid.",
+    "coordinates": "40.44068,-80.00966",
+    "samples": [
+      {
+        "pose": "Flat, screen top points to magnetic north",
+        "acceleration_m_s2": [
+          0,
+          0,
+          9.81
+        ],
+        "magnetic_field_uT": [
+          0,
+          25,
+          -40
+        ],
+        "expected_magnetic_heading_deg": 0,
+        "screen_heading": "Facing 351° true",
+        "drawn_arrow_deg": 349.5,
+        "expected_true_heading_deg": 350.73,
+        "displayed_heading_error_deg": 0.27
+      },
+      {
+        "pose": "Upright rolled 20 degrees, rear camera points to magnetic north",
+        "acceleration_m_s2": [
+          -3.355218,
+          9.218385,
+          0
+        ],
+        "magnetic_field_uT": [
+          13.680806,
+          -37.587705,
+          -25
+        ],
+        "expected_magnetic_heading_deg": 0,
+        "screen_heading": "Facing 350° true",
+        "drawn_arrow_deg": 349.5,
+        "expected_true_heading_deg": 350.73,
+        "displayed_heading_error_deg": 0.73
+      },
+      {
+        "pose": "Upright rolled 20 degrees, rear camera points to magnetic east",
+        "acceleration_m_s2": [
+          -3.355218,
+          9.218385,
+          0
+        ],
+        "magnetic_field_uT": [
+          -9.81151,
+          -46.138208,
+          0
+        ],
+        "expected_magnetic_heading_deg": 90,
+        "screen_heading": "Facing 80° true",
+        "drawn_arrow_deg": 79.6,
+        "expected_true_heading_deg": 80.73,
+        "displayed_heading_error_deg": 0.73
+      }
+    ]
+  },
+  "recenter": {
+    "label": "Recenter",
+    "marker_centered_on_first_fix": true,
+    "marker_off_center_after_pan": true,
+    "one_tap_centered_before_another_fix": true,
+    "accepted_fix_counts_before_after": [
+      4,
+      4
+    ],
+    "last_fix_elapsed_ns_before_after": [
+      532307330878,
+      532307330878
+    ],
+    "service_start_ids_before_after": [
+      1,
+      1
+    ],
+    "active_providers_before_after": [
+      [
+        "fused",
+        "gps"
+      ],
+      [
+        "fused",
+        "gps"
+      ]
+    ],
+    "next_injected_point": "40.43930,-79.94700",
+    "marker_followed_next_fix": true
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "date": "2026-12-10",
+  "reference": "Tester pointed the top of the stationary handset approximately north. Exact bearing, north convention and tilt were not independently measured.",
+  "method": "Opened the statewide map from the welcome screen. Read three heading labels per run and sampled the blue arrow direction using screenshot pixels. After a pan, sampled the blue marker at the center of the map and compared service fix counts and timestamps around the Recenter tap.",
+  "before": {
+    "device": "Pixel 7",
+    "android_build": "CP3A.261005.002.A1",
+    "version_code": 18,
+    "apk_sha256": "846273ca8448ca740fb32dedf99b4ec5c8aa873c3bb9adc6e60f75aedcd97611",
+    "heading_samples": [
+      {
+        "degrees": 0,
+        "north_reference": "true",
+        "blue_at_center": true,
+        "pointer_degrees": 357.7
+      },
+      {
+        "degrees": 0,
+        "north_reference": "true",
+        "blue_at_center": true,
+        "pointer_degrees": 358.7
+      },
+      {
+        "degrees": 0,
+        "north_reference": "true",
+        "blue_at_center": true,
+        "pointer_degrees": 359.0
+      }
+    ],
+    "control": "My location",
+    "source_commit": "7304771b75993ffc60ba78e9b61b46ff1d42f589"
+  },
+  "after": {
+    "device": "Pixel 7",
+    "android_build": "CP3A.261005.002.A1",
+    "version_code": 19,
+    "apk_sha256": "8311f6bd60203b507c9be1afc06c4d8a67296e0c4099a2c5e576e38f2c7faab7",
+    "heading_samples": [
+      {
+        "degrees": 0,
+        "north_reference": "true",
+        "blue_at_center": true,
+        "pointer_degrees": 358.6
+      },
+      {
+        "degrees": 0,
+        "north_reference": "true",
+        "blue_at_center": true,
+        "pointer_degrees": 357.7
+      },
+      {
+        "degrees": 0,
+        "north_reference": "true",
+        "blue_at_center": true,
+        "pointer_degrees": 357.9
+      }
+    ],
+    "control": "Recenter",
+    "recenter": {
+      "marker_off_center_after_pan": true,
+      "marker_at_center_after_one_tap": true,
+      "tap_through_screenshot_s": 1.241,
+      "fix_count_before": 9,
+      "fix_count_after": 11,
+      "same_last_fix": false,
+      "later_fix_kept_centered": true
+    },
+    "source_commit": "7b07ae3f54efea96d28c98f8b95610fb9bceed32"
+  },
+  "after_repeat": {
+    "device": "Pixel 7",
+    "android_build": "CP3A.261005.002.A1",
+    "version_code": 19,
+    "apk_sha256": "8311f6bd60203b507c9be1afc06c4d8a67296e0c4099a2c5e576e38f2c7faab7",
+    "heading_samples": [
+      {
+        "degrees": 1,
+        "north_reference": "true",
+        "blue_at_center": true,
+        "pointer_degrees": 358.9
+      },
+      {
+        "degrees": 1,
+        "north_reference": "true",
+        "blue_at_center": true,
+        "pointer_degrees": 0.1
+      },
+      {
+        "degrees": 1,
+        "north_reference": "true",
+        "blue_at_center": true,
+        "pointer_degrees": 0.1
+      }
+    ],
+    "control": "Recenter",
+    "recenter": {
+      "marker_off_center_after_pan": true,
+      "marker_at_center_after_one_tap": true,
+      "tap_through_capture_and_service_sample_s": 0.358,
+      "fix_count_before": 11,
+      "fix_count_after": 11,
+      "same_last_fix": true,
+      "later_fix_kept_centered": true
+    },
+    "source_commit": "7b07ae3f54efea96d28c98f8b95610fb9bceed32"
+  }
+}

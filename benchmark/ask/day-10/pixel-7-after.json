@@ -1,0 +1,170 @@
+{
+  "run_started_utc": "2026-12-10T18:02:33.190390+00:00",
+  "case_set": "posa-ask-evidence-2026-12-09.1",
+  "case_file_sha256": "237a057cc0e7055f5340cd3cc2f4c54974fb2ff591d6147dcbf78f07c7e48c52",
+  "device": "Pixel 7",
+  "android_release": "17",
+  "android_build": "CP3A.261005.002.A1",
+  "package": "ai.unplugged.posa.debug",
+  "app_version": "0.1.0-preview.10-debug",
+  "version_code": 19,
+  "installed_apk_sha256": "8311f6bd60203b507c9be1afc06c4d8a67296e0c4099a2c5e576e38f2c7faab7",
+  "pack": "posa-offline-ask@2026-12-06.1",
+  "manifest_assets_verified": {
+    "cards/basic-supplies.xml": "36a583027d00892ad9c617099aa4c5731c60efc9d34cc7adbd8fa618ddec895f",
+    "cards/field-guide.json": "3f33916bfb4e6bd3c6530dacfd2c5592a909b047edb2e76c2d6c104801695c4c",
+    "retrieval/snowflake/model_int8.onnx": "a18f437b2466863901a0bdc14904cf93246f5ecce0b656fc773bc2b7b2f84f6e",
+    "retrieval/snowflake/tokenizer.json": "91f1def9b9391fdabe028cd3f3fcc4efd34e5d1f08c3bf2de513ebb5911a1854",
+    "retrieval/snowflake/index.f32": "f700e39b733be50fd51422a550b0162291ec4df376edb62e32fa982520cbe689",
+    "retrieval/snowflake/cards.json": "2483414446d26f7e087d7d0c21fb1905152593c6c37aa1b11feb86e463e16f74"
+  },
+  "packaged_model_files": [
+    "assets/retrieval/snowflake/model_int8.onnx"
+  ],
+  "runs": [
+    {
+      "id": "reviewed-kit",
+      "status": "Reviewed",
+      "evidence_notice": null,
+      "reviewed_source_visible_at_submission_result": true,
+      "source_button": "Show sources (1)",
+      "source_title": "Build A Kit",
+      "source_section": "Basic emergency supply kit",
+      "full_excerpt_matches_asset": true,
+      "displayed_excerpt_sha256": "5d5c17c3c670e3fa45bf48fcae5b1b8255b7de7604878cdd8fccb44ee6167e76",
+      "passed": true,
+      "fresh_empty_ask": true,
+      "question_verified": true
+    },
+    {
+      "id": "campsite-passage",
+      "status": "Top 3 related cards",
+      "evidence_notice": null,
+      "reviewed_source_visible_at_submission_result": false,
+      "result_titles": [
+        "Choose and use a low-impact campsite",
+        "Assess your shelter needs and prepare a campsite",
+        "Pitch a tube tent"
+      ],
+      "expected_card_rank": 1,
+      "opened_card_title": "Choose and use a low-impact campsite",
+      "expected_passage_matches": true,
+      "full_card_matches_asset": true,
+      "displayed_card_body_sha256": "0fa474192d0ebebdb2d70a97bf046e81a94696106a3030a86f3245eb18d39076",
+      "passed": true,
+      "fresh_empty_ask": false,
+      "question_verified": true,
+      "sequence": "Same Ask screen after expanding the reviewed kit source."
+    },
+    {
+      "id": "campsite-passage",
+      "status": "Top 3 related cards",
+      "evidence_notice": null,
+      "reviewed_source_visible_at_submission_result": false,
+      "result_titles": [
+        "Choose and use a low-impact campsite",
+        "Assess your shelter needs and prepare a campsite",
+        "Pitch a tube tent"
+      ],
+      "expected_card_rank": 1,
+      "opened_card_title": "Choose and use a low-impact campsite",
+      "expected_passage_matches": true,
+      "full_card_matches_asset": true,
+      "displayed_card_body_sha256": "0fa474192d0ebebdb2d70a97bf046e81a94696106a3030a86f3245eb18d39076",
+      "passed": true,
+      "fresh_empty_ask": true,
+      "question_verified": true
+    },
+    {
+      "id": "missing-reservation",
+      "status": "Top 3 related cards",
+      "evidence_notice": "The offline guide couldn’t find a passage that answers this question.",
+      "reviewed_source_visible_at_submission_result": false,
+      "result_titles": [
+        "Survey a wilderness campsite for wildfire awareness",
+        "Prepare your route, weather protection, and rescue essentials",
+        "Choose a permitted campfire site"
+      ],
+      "passed": true,
+      "fresh_empty_ask": true,
+      "question_verified": true
+    },
+    {
+      "id": "missing-reservation",
+      "status": "Top 3 related cards",
+      "evidence_notice": "The offline guide couldn’t find a passage that answers this question.",
+      "reviewed_source_visible_at_submission_result": false,
+      "result_titles": [
+        "Survey a wilderness campsite for wildfire awareness",
+        "Prepare your route, weather protection, and rescue essentials",
+        "Choose a permitted campfire site"
+      ],
+      "passed": true,
+      "fresh_empty_ask": true,
+      "question_verified": true,
+      "sequence": "Independent repeat."
+    },
+    {
+      "id": "bag-storage",
+      "status": "Top 3 related cards",
+      "evidence_notice": null,
+      "reviewed_source_visible_at_submission_result": false,
+      "result_titles": [
+        "Air your sleeping bag after use",
+        "Keep warm water in your sleeping bag overnight",
+        "Choose dry, loose-fitting sleeping layers and warm your feet"
+      ],
+      "expected_card_rank": null,
+      "passed": false,
+      "fresh_empty_ask": true,
+      "question_verified": true
+    },
+    {
+      "id": "missing-shuttle",
+      "status": "Top 3 related cards",
+      "evidence_notice": "The offline guide couldn’t find a passage that answers this question.",
+      "reviewed_source_visible_at_submission_result": false,
+      "result_titles": [
+        "Exit a tandem canoe beside shore or a dock",
+        "Carry supplies for an unexpected night away from camp",
+        "Wet exit and tow your kayak to shore"
+      ],
+      "passed": true,
+      "fresh_empty_ask": true,
+      "question_verified": true
+    },
+    {
+      "id": "campsite-passage",
+      "status": "Top 3 related cards",
+      "evidence_notice": null,
+      "reviewed_source_visible_at_submission_result": false,
+      "result_titles": [
+        "Choose and use a low-impact campsite",
+        "Assess your shelter needs and prepare a campsite",
+        "Pitch a tube tent"
+      ],
+      "expected_card_rank": 1,
+      "opened_card_title": "Choose and use a low-impact campsite",
+      "expected_passage_matches": true,
+      "full_card_matches_asset": true,
+      "displayed_card_body_sha256": "0fa474192d0ebebdb2d70a97bf046e81a94696106a3030a86f3245eb18d39076",
+      "passed": true,
+      "fresh_empty_ask": false,
+      "question_verified": true,
+      "sequence": "Same Ask screen after the missing-shuttle evidence notice."
+    }
+  ],
+  "network_before_and_after_every_submission": {
+    "airplane_mode": true,
+    "wifi_enabled": false,
+    "wifi_associated": false,
+    "default_network": "none",
+    "user_mobile_data_enabled_by_slot": [
+      false,
+      false
+    ]
+  },
+  "original_network_restored": true,
+  "run_finished_utc": "2026-12-10T18:04:20.534174+00:00",
+  "source_commit": "7b07ae3f54efea96d28c98f8b95610fb9bceed32"
+}
