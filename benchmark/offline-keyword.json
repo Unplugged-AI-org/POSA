@@ -20,5 +20,81 @@
     "query": "xylophonicquasar",
     "expected": "No matching cards. Try another keyword."
   },
-  "reviewed_regression": "offline-source"
+  "reviewed_regression": "offline-source",
+  "public_run": {
+    "date": "2026-12-11",
+    "status": "pass",
+    "tester": "Automated USB walkthrough in a fresh Android test profile",
+    "release_tag": "v0.1.0-preview.2",
+    "apk_download": "https://github.com/Unplugged-AI-org/POSA/releases/download/v0.1.0-preview.2/posa-0.1.0-preview.2-debug.apk",
+    "source_commit": "ddf1378abf346fc5404f0661b2de69fae46619a3",
+    "device": {
+      "device": "Pixel 7",
+      "android_release": "17",
+      "api": 37,
+      "android_build": "CP3A.261005.002.A1",
+      "package": "ai.unplugged.posa.debug",
+      "version": "0.1.0-preview.2-debug",
+      "version_code": 8,
+      "installed_apk_sha256": "7c3191479d9b5f6b01a6e0564b59c67b59db367f0e8f77ad0f781e61fe010052",
+      "bytes": 3147979
+    },
+    "connectivity_before": {
+      "airplane_mode": "1",
+      "wifi": "Wifi is disabled",
+      "mobile_data": "0",
+      "default_network": "none"
+    },
+    "checks": {
+      "fresh_onboarding": "Open Ask",
+      "search": {
+        "query": "shelter",
+        "status": "129 matching cards",
+        "first_preview": "Choose a visible, suitable place to rest and decide how urgently you need shelter.",
+        "first_title": "Assess your shelter needs and prepare a campsite"
+      },
+      "first_card": {
+        "id": "0821",
+        "title": "Assess your shelter needs and prepare a campsite",
+        "displayed_chars": 4520,
+        "displayed_body_sha256": "931047633a11de12c733e70cddd6b08dc842cd62078ffbc61435072f9dd1b140",
+        "matched_entire_packaged_card": true
+      },
+      "first_card_back": {
+        "first_title_after_back": "Assess your shelter needs and prepare a campsite"
+      },
+      "deep_card_and_back": {
+        "id": "0594",
+        "title": "Build a filled second wall for shelter insulation",
+        "displayed_chars": 1843,
+        "displayed_body_sha256": "6705ef4dcbdfd20b85881e79fcce47e278952c43b732939436f2d4064ed36766",
+        "matched_entire_packaged_card": true,
+        "rank": 10,
+        "visible_rows_at_identical_bounds_after_back": 7
+      },
+      "end_of_list": {
+        "rank": 129,
+        "id": "0007",
+        "last_visible_title_after_another_swipe": "Choose dry, loose-fitting sleeping layers and warm your feet"
+      },
+      "unmatched": {
+        "query": "xylophonicquasar",
+        "status": "No matching cards. Try another keyword.",
+        "previous_results_cleared": true
+      },
+      "reviewed_source": {
+        "title": "Build A Kit",
+        "section": "Basic emergency supply kit",
+        "excerpt_chars": 879,
+        "excerpt_sha256": "5d5c17c3c670e3fa45bf48fcae5b1b8255b7de7604878cdd8fccb44ee6167e76",
+        "matched_entire_bundled_excerpt": true
+      }
+    },
+    "connectivity_after": {
+      "airplane_mode": "1",
+      "wifi": "Wifi is disabled",
+      "mobile_data": "0",
+      "default_network": "none"
+    }
+  }
 }
