@@ -16,6 +16,12 @@ Tap **Open Field Kit** from the welcome screen or Ask. Create a trip, add gear, 
 
 On an offline Pixel 7, we installed Day 8 over Day 7. The edited task, both headlamp links, field note, and saved waypoint survived. The checklist still showed **2 unfinished tasks · 1 missing item**. We marked the headlamp **Available**, force-stopped POSA, and reopened it. The checklist then showed **2 unfinished tasks · 0 missing items**. [Day 7 sample trip](benchmark/field-kit-pixel-7/README.md) · [Repeat the Day 8 upgrade](benchmark/field-kit-pixel-7/day-8/README.md)
 
+## Try the Day 12 changes in a local build
+
+Build the current source and open **Ask**. Leave a question unsent, tap **Find on map**, and search the downloaded **Downtown Pittsburgh** area for **Fort Pitt Museum**. Select the result and tap **Ask about this place**. Ask shows the place name and coordinates beside your draft. **Return to place** reopens that location.
+
+For a checklist, tap **Open Field Kit**, select a saved trip and tap **Attach checklist to Ask**. **Return to checklist** reopens that trip, even after you visit a different one. **Remove attachment** keeps your draft. Submit it with **Search** or **Answer** when you are ready.
+
 ## Try the Day 10 preview on Android
 
 Install the linked Day 10 APK. If Android prompts you, allow the browser or file manager you opened it with to install apps. You can turn that permission off afterward.

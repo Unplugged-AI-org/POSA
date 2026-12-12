@@ -1,4 +1,4 @@
-"""Check the installed offline Ask screen against Snowflake's 105 published rankings."""
+"""Check the installed offline Ask screen against the selected frozen host reference."""
 
 import argparse
 import hashlib
@@ -95,8 +95,7 @@ def collect(apk, serial, user, data, work):
     }
 
 
-def verify(report, data):
-    reference = BENCH / "retrieval/results/snowflake.json"
+def verify(report, data, reference=BENCH / "retrieval/results/snowflake.json"):
     _, expected = load_run(reference, data)
     titles = {card["title"]: card["id"] for card in data.cards}
     if len(titles) != len(data.cards):
@@ -115,6 +114,9 @@ def verify(report, data):
     for sample in samples:
         sample["ranked_card_ids"] = [titles[title] for title in sample.pop("titles")]
     mismatches = [s["id"] for s in samples if s["ranked_card_ids"] != expected[s["id"]]]
+    notices = {p["id"]: p["show_evidence_notice"] for p in published["predictions"] if "show_evidence_notice" in p}
+    notice_mismatches = [s["id"] for s in samples if s["id"] in notices
+                         and (s["evidence_notice"] is not None) != notices[s["id"]]]
     warm = [s["tap_to_first_visible_title_ms"] for s in samples[1:]]
     report.update(
         inputs=data.hashes, reference_sha256=sha256(reference),
@@ -126,6 +128,7 @@ def verify(report, data):
         warm_sample_count=len(warm), warm_median_ms=statistics.median(warm),
         warm_p95_ms=sorted(warm)[math.ceil(0.95 * len(warm)) - 1],
         matched_rankings=len(samples) - len(mismatches), mismatches=mismatches,
+        evidence_notices_checked=len(notices), evidence_notice_mismatches=notice_mismatches,
     )
 
 
@@ -135,6 +138,8 @@ def main():
     parser.add_argument("--serial", help="ADB device serial (defaults to the connected USB device)")
     parser.add_argument("--user", type=int, help="Android user or visible profile ID (defaults to the current user)")
     parser.add_argument("--output", type=Path, required=True, help="new JSON report path")
+    parser.add_argument("--reference-run", type=Path, default=BENCH / "retrieval/results/snowflake.json",
+                        help="host result for the installed build (default: original Snowflake benchmark)")
     args = parser.parse_args()
     if args.output.exists():
         parser.error("Choose a new output path.")
@@ -143,7 +148,7 @@ def main():
         with tempfile.TemporaryDirectory() as tmp:
             user = "current" if args.user is None else str(args.user)
             report = collect(args.apk, args.serial, user, data, Path(tmp))
-        verify(report, data)
+        verify(report, data, args.reference_run)
         args.output.parent.mkdir(parents=True, exist_ok=True)
         with args.output.open("x") as output:
             output.write(json.dumps(report, indent=2, allow_nan=False) + "\n")
@@ -152,6 +157,8 @@ def main():
               f"and p95 {report['warm_p95_ms']:.1f} ms. Report: {args.output}")
         if report["mismatches"]:
             parser.exit(1, "Ranking mismatch: " + ", ".join(report["mismatches"]) + "\n")
+        if report["evidence_notice_mismatches"]:
+            parser.exit(1, "Evidence notice mismatch: " + ", ".join(report["evidence_notice_mismatches"]) + "\n")
     except (OSError, ValueError, KeyError, subprocess.SubprocessError) as exc:
         parser.exit(1, f"Ask UI verification failed: {exc}\n")
 

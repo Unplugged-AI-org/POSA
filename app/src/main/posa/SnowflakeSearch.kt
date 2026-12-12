@@ -37,14 +37,16 @@ class SnowflakeSearch private constructor(
         val scores = FloatArray(ids.size)
         for (card in ids.indices) {
             var best = Float.NEGATIVE_INFINITY
+            var opening = 0f
             var window = offsets[card]
             while (window < offsets[card + 1]) {
                 var cosine = 0f
                 for (i in vector.indices) cosine += vectors[window + i] * vector[i]
+                if (window == offsets[card]) opening = cosine
                 best = maxOf(best, cosine)
                 window += DIMENSIONS
             }
-            scores[card] = best
+            scores[card] = SnowflakeResults.cardScore(opening, best)
         }
         return SnowflakeResults.rank(ids, scores)
     }

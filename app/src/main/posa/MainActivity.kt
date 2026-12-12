@@ -34,11 +34,14 @@ class MainActivity : PosaActivity() {
     private var searchTask: Future<*>? = null
     private var searchRevision = 0
     private var askHeader: ViewGroup? = null
+    private var attachment: AskHandoff? = null
+    private var clearSubmittedAnswer: (() -> Unit)? = null
     private var detailDialog: Dialog? = null
     private var detailCardId: String? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        attachment = AskHandoff.from(savedInstanceState?.getBundle("attachment"))
         if (preferences.getBoolean("opened_ask", false)) {
             showAsk(savedInstanceState)
         } else {
@@ -50,6 +53,12 @@ class MainActivity : PosaActivity() {
                 showAsk(null)
             }
         }
+        if (savedInstanceState == null && intent.action == ACTION_OPEN_MAP) openMap()
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        if (intent.action == ACTION_OPEN_MAP) openMap()
     }
 
     private fun showPage(layout: Int) {
@@ -57,9 +66,50 @@ class MainActivity : PosaActivity() {
         applyInsets(findViewById(R.id.page))
     }
 
-    private fun openMap() = startActivity(Intent(this, MapActivity::class.java))
+    private fun openMap() = openForAsk(Intent(this, MapActivity::class.java))
 
-    private fun openFieldKit() = startActivity(Intent(this, FieldKitActivity::class.java))
+    private fun openFieldKit() = openForAsk(Intent(this, FieldKitActivity::class.java))
+
+    private fun openForAsk(destination: Intent) = startActivityForResult(destination, ASK_CONTEXT)
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode != ASK_CONTEXT || resultCode != RESULT_OK) return
+        val selected = AskHandoff.from(data?.extras) ?: return
+        if (askHeader == null) {
+            preferences.edit().putBoolean("opened_ask", true).apply()
+            showAsk(null)
+        }
+        setAttachment(selected)
+    }
+
+    private fun setAttachment(selected: AskHandoff?) {
+        attachment = selected
+        clearSubmittedAnswer?.invoke()
+        displayAttachment()
+        findViewById<ListView>(android.R.id.list).setSelection(0)
+    }
+
+    private fun displayAttachment() {
+        val header = askHeader ?: return
+        val attached = attachment
+        header.findViewById<View>(R.id.attachment).visibility = if (attached == null) View.GONE else View.VISIBLE
+        if (attached == null) return
+        val label = header.findViewById<TextView>(R.id.context_label)
+        val reopen = header.findViewById<Button>(R.id.return_to_context)
+        when (attached) {
+            is AskHandoff.Place -> {
+                val coordinates = getString(R.string.waypoint_coordinates, attached.latitude, attached.longitude)
+                label.text = getString(R.string.attached_place, attached.name, coordinates)
+                reopen.setText(R.string.return_to_place)
+            }
+            is AskHandoff.Checklist -> {
+                label.text = getString(R.string.attached_checklist, attached.name)
+                reopen.setText(R.string.return_to_checklist)
+            }
+        }
+        reopen.setOnClickListener { openForAsk(attached.destination(this)) }
+    }
 
     private fun showAsk(state: Bundle?) {
         val page = ListView(this).apply {
@@ -72,7 +122,12 @@ class MainActivity : PosaActivity() {
         val header = layoutInflater.inflate(R.layout.ask, page, false) as ViewGroup
         header.findViewById<Button>(R.id.open_map).setOnClickListener { openMap() }
         header.findViewById<Button>(R.id.open_field_kit).setOnClickListener { openFieldKit() }
+        header.findViewById<Button>(R.id.find_on_map).setOnClickListener {
+            openForAsk(Intent(this, MapAreasActivity::class.java))
+        }
+        header.findViewById<Button>(R.id.remove_context).setOnClickListener { setAttachment(null) }
         askHeader = header
+        displayAttachment()
         page.addHeaderView(header, null, false)
         val results = ResultAdapter()
         page.adapter = results
@@ -117,6 +172,8 @@ class MainActivity : PosaActivity() {
             reviewedCard.visibility = View.GONE
             showSource(false)
         }
+
+        clearSubmittedAnswer = ::clearAnswer
 
         fun showAnswer(restore: Bundle? = null) {
             clearAnswer()
@@ -261,6 +318,7 @@ class MainActivity : PosaActivity() {
         val header = askHeader ?: return
         val page = findViewById<ListView>(android.R.id.list)
         val question = header.findViewById<EditText>(R.id.question)
+        outState.putBundle("attachment", attachment?.extras())
         outState.putString("question", question.text.toString())
         outState.putBoolean("submitted", header.findViewById<View>(R.id.status).visibility == View.VISIBLE)
         outState.putBoolean("expanded", header.findViewById<View>(R.id.source).visibility == View.VISIBLE)
@@ -268,6 +326,11 @@ class MainActivity : PosaActivity() {
         outState.putInt("first_result_offset", (page.getChildAt(0)?.top ?: page.paddingTop) - page.paddingTop)
         outState.putString("detail", detailCardId)
         outState.putInt("detail_scroll", detailDialog?.findViewById<ScrollView>(R.id.page)?.scrollY ?: 0)
+    }
+
+    companion object {
+        internal const val ACTION_OPEN_MAP = "ai.unplugged.posa.OPEN_MAP"
+        private const val ASK_CONTEXT = 12
     }
 
     override fun onDestroy() {

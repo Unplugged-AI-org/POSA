@@ -29,6 +29,12 @@
             android:layout_height="wrap_content"
             android:text="@string/open_field_kit" />
     </LinearLayout>
+    <Button
+        android:id="@+id/find_on_map"
+        style="@style/TextButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/find_on_map" />
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -48,6 +54,33 @@
         android:minHeight="48dp"
         android:singleLine="true"
         android:saveEnabled="false" />
+    <LinearLayout
+        android:id="@+id/attachment"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:background="#EAE8DF"
+        android:orientation="vertical"
+        android:padding="8dp"
+        android:visibility="gone">
+        <TextView
+            android:id="@+id/context_label"
+            style="@style/BodyText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:accessibilityLiveRegion="polite" />
+        <Button
+            android:id="@+id/return_to_context"
+            style="@style/TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+        <Button
+            android:id="@+id/remove_context"
+            style="@style/TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/remove_attachment" />
+    </LinearLayout>
     <Button
         android:id="@+id/example"
         style="@style/TextButton"

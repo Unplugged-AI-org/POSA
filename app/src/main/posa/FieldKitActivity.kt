@@ -1,6 +1,7 @@
 package ai.unplugged.posa
 
 import android.app.AlertDialog
+import android.content.Intent
 import android.database.SQLException
 import android.os.Bundle
 import android.text.InputFilter
@@ -33,6 +34,7 @@ class FieldKitActivity : PosaActivity() {
 
     private val preferences by lazy { getSharedPreferences("field-kit", MODE_PRIVATE) }
     private lateinit var checklist: Checklist
+    private var initialTripId = 0L
     private var updatingForm = false
     private var pendingTaskToggles = 0
     private val busy get() = updatingForm || pendingTaskToggles > 0
@@ -48,10 +50,13 @@ class FieldKitActivity : PosaActivity() {
         findViewById<Button>(R.id.kit_trips).setOnClickListener { chooseTrip() }
         findViewById<Button>(R.id.kit_new_trip).setOnClickListener { edit(Editor.NEW_TRIP) }
         findViewById<Button>(R.id.kit_rename).setOnClickListener { edit(Editor.RENAME_TRIP) }
+        findViewById<Button>(R.id.kit_attach).setOnClickListener { attachChecklist() }
         findViewById<Button>(R.id.kit_add_task).setOnClickListener { edit(Editor.TASK) }
         findViewById<Button>(R.id.kit_add_gear).setOnClickListener { edit(Editor.GEAR) }
         findViewById<Button>(R.id.kit_edit_note).setOnClickListener { edit(Editor.NOTE) }
-        update(after = {
+        initialTripId = savedInstanceState?.getLong("selected_trip")
+            ?: intent.getLongExtra(AskHandoff.EXTRA_TRIP_ID, 0L)
+        update(exactTripId = initialTripId.takeIf { it > 0L }, after = {
             savedInstanceState?.getBundle("editor")?.let { draft ->
                 if (draft.getLong("trip") == (checklist.trip?.id ?: 0L)) {
                     val kind = Editor.valueOf(requireNotNull(draft.getString("kind")))
@@ -62,9 +67,20 @@ class FieldKitActivity : PosaActivity() {
         })
     }
 
+    private fun attachChecklist() {
+        if (busy) return
+        val trip = checklist.trip ?: return
+        val attachment = Intent()
+            .putExtra(AskHandoff.EXTRA_TRIP_ID, trip.id)
+            .putExtra(AskHandoff.EXTRA_TRIP_NAME, trip.name)
+        setResult(RESULT_OK, attachment)
+        finish()
+    }
+
     // Serialize database work across activity recreation so the next read sees any pending save.
     private fun update(
         taskToggle: Boolean = false,
+        exactTripId: Long? = null,
         after: () -> Unit = {},
         operation: FieldKitStore.() -> Long? = { null },
     ) {
@@ -73,9 +89,14 @@ class FieldKitActivity : PosaActivity() {
         databaseWorker.execute {
             val result = try {
                 FieldKitStore(applicationContext).use { store ->
-                    val requested = store.operation() ?: preferences.getLong("last_trip", 0L)
+                    val selected = store.operation()
                     val trips = store.trips()
-                    val trip = trips.find { it.id == requested } ?: trips.firstOrNull()
+                    val trip = if (exactTripId != null) {
+                        trips.find { it.id == exactTripId }
+                    } else {
+                        val recent = selected ?: preferences.getLong("last_trip", 0L)
+                        trips.find { it.id == recent } ?: trips.firstOrNull()
+                    }
                     val id = trip?.id
                     if (id != null) preferences.edit().putLong("last_trip", id).apply()
                     Checklist(
@@ -95,6 +116,11 @@ class FieldKitActivity : PosaActivity() {
                     val message = if (::checklist.isInitialized) R.string.kit_save_failed else R.string.kit_read_failed
                     Toast.makeText(this, message, Toast.LENGTH_LONG).show()
                 } else {
+                    if (exactTripId != null && result.trip == null) {
+                        Toast.makeText(this, R.string.kit_trip_unavailable, Toast.LENGTH_LONG).show()
+                        finish()
+                        return@runOnUiThread
+                    }
                     checklist = result
                 }
                 if (pendingTaskToggles > 0 || !::checklist.isInitialized) return@runOnUiThread
@@ -327,6 +353,11 @@ class FieldKitActivity : PosaActivity() {
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
+        if (!::checklist.isInitialized) {
+            outState.putLong("selected_trip", initialTripId)
+        } else if (!busy) {
+            checklist.trip?.let { outState.putLong("selected_trip", it.id) }
+        }
         if (!busy) editorState?.invoke()?.let { outState.putBundle("editor", it) }
     }
 

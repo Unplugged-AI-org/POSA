@@ -1,0 +1,1050 @@
+{
+  "schema_version": 1,
+  "method": "snowflake-android-day12",
+  "dataset_edition": "0.1.0",
+  "settings": {
+    "id": "Snowflake/snowflake-arctic-embed-m-v1.5",
+    "revision": "e58a8f756156a1293d763f17e3aae643474e9b8a",
+    "weights": "onnx/model_int8.onnx",
+    "weights_sha256": "a18f437b2466863901a0bdc14904cf93246f5ecce0b656fc773bc2b7b2f84f6e",
+    "tokenizer_sha256": "91f1def9b9391fdabe028cd3f3fcc4efd34e5d1f08c3bf2de513ebb5911a1854",
+    "output": "token_embeddings",
+    "precision": "INT8",
+    "runtime": "ONNX Runtime CPU",
+    "pooling": "CLS",
+    "max_tokens": 512,
+    "query_prefix": "Represent this sentence for searching relevant passages: ",
+    "threads": 2,
+    "versions": {
+      "numpy": "1.26.4",
+      "onnxruntime": "1.22.0",
+      "tokenizers": "0.19.1"
+    },
+    "index_sha256": "5e73531c123ee5df72bb2bf9beaee67926f9b9d82a0eeed6a3274fcbbc850328",
+    "scoring": "0.25 * opening window cosine + 0.75 * maximum window cosine",
+    "no_match_rule": "Always return three cards. Show notice when best < 0.45 and mean of top three < 0.36."
+  },
+  "environment": {
+    "platform": "macOS-26.1-arm64-arm-64bit",
+    "architecture": "arm64",
+    "processor": "Apple M1",
+    "python": "3.10.13",
+    "logical_cpu_count": 8
+  },
+  "inputs": {
+    "corpus_sha256": "3f33916bfb4e6bd3c6530dacfd2c5592a909b047edb2e76c2d6c104801695c4c",
+    "queries_sha256": "f94c139cca55e1813636650108ecd7d7bfd5756cbfa33c8e3b115833911e87a3",
+    "negatives_sha256": "40202798a7b842c1c399df3dad5dd79ebc925b0d3b2b99a98a1890e6908709ac"
+  },
+  "predictions": [
+    {
+      "id": "q01",
+      "ranked_card_ids": [
+        "0162",
+        "0093",
+        "0513"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q02",
+      "ranked_card_ids": [
+        "0229",
+        "0514",
+        "0080"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q03",
+      "ranked_card_ids": [
+        "0506",
+        "0037",
+        "0724"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q04",
+      "ranked_card_ids": [
+        "0726",
+        "0178",
+        "0479"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q05",
+      "ranked_card_ids": [
+        "0038",
+        "0119",
+        "0093"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q06",
+      "ranked_card_ids": [
+        "0482",
+        "0521",
+        "0522"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q07",
+      "ranked_card_ids": [
+        "0336",
+        "0660",
+        "0626"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q08",
+      "ranked_card_ids": [
+        "0384",
+        "0762",
+        "0393"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q09",
+      "ranked_card_ids": [
+        "0093",
+        "0393",
+        "0269"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q10",
+      "ranked_card_ids": [
+        "0844",
+        "0093",
+        "0513"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q11",
+      "ranked_card_ids": [
+        "0428",
+        "0596",
+        "0427"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q12",
+      "ranked_card_ids": [
+        "0712",
+        "0597",
+        "0822"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q13",
+      "ranked_card_ids": [
+        "0517",
+        "0601",
+        "0821"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q14",
+      "ranked_card_ids": [
+        "0431",
+        "0428",
+        "0842"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q15",
+      "ranked_card_ids": [
+        "0032",
+        "0764",
+        "0511"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q16",
+      "ranked_card_ids": [
+        "0007",
+        "0207",
+        "0599"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q17",
+      "ranked_card_ids": [
+        "0250",
+        "0414",
+        "0251"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q18",
+      "ranked_card_ids": [
+        "0836",
+        "0045",
+        "0413"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q19",
+      "ranked_card_ids": [
+        "0829",
+        "0206",
+        "0711"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q20",
+      "ranked_card_ids": [
+        "0598",
+        "0596",
+        "0760"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q21",
+      "ranked_card_ids": [
+        "0089",
+        "0824",
+        "0190"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q22",
+      "ranked_card_ids": [
+        "0381",
+        "0157",
+        "0258"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q23",
+      "ranked_card_ids": [
+        "0420",
+        "0706",
+        "0306"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q24",
+      "ranked_card_ids": [
+        "0719",
+        "0358",
+        "0007"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q25",
+      "ranked_card_ids": [
+        "0085",
+        "0757",
+        "0357"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q26",
+      "ranked_card_ids": [
+        "0188",
+        "0282",
+        "0085"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q27",
+      "ranked_card_ids": [
+        "0766",
+        "0341",
+        "0259"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q28",
+      "ranked_card_ids": [
+        "0824",
+        "0516",
+        "0823"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q29",
+      "ranked_card_ids": [
+        "0164",
+        "0603",
+        "0404"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q30",
+      "ranked_card_ids": [
+        "0718",
+        "0281",
+        "0705"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q31",
+      "ranked_card_ids": [
+        "0033",
+        "0022",
+        "0442"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q32",
+      "ranked_card_ids": [
+        "0022",
+        "0066",
+        "0033"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q33",
+      "ranked_card_ids": [
+        "0106",
+        "0022",
+        "0066"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q34",
+      "ranked_card_ids": [
+        "0383",
+        "0763",
+        "0624"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q35",
+      "ranked_card_ids": [
+        "0624",
+        "0601",
+        "0282"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q36",
+      "ranked_card_ids": [
+        "0557",
+        "0305",
+        "0565"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q37",
+      "ranked_card_ids": [
+        "0401",
+        "0084",
+        "0356"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q38",
+      "ranked_card_ids": [
+        "0117",
+        "0572",
+        "0785"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q39",
+      "ranked_card_ids": [
+        "0571",
+        "0785",
+        "0598"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q40",
+      "ranked_card_ids": [
+        "0305",
+        "0818",
+        "0566"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q41",
+      "ranked_card_ids": [
+        "0442",
+        "0238",
+        "0033"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q42",
+      "ranked_card_ids": [
+        "0132",
+        "0635",
+        "0059"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q43",
+      "ranked_card_ids": [
+        "0326",
+        "0069",
+        "0443"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q44",
+      "ranked_card_ids": [
+        "0319",
+        "0141",
+        "0632"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q45",
+      "ranked_card_ids": [
+        "0629",
+        "0628",
+        "0634"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q46",
+      "ranked_card_ids": [
+        "0074",
+        "0445",
+        "0446"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q47",
+      "ranked_card_ids": [
+        "0620",
+        "0416",
+        "0018"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q48",
+      "ranked_card_ids": [
+        "0131",
+        "0315",
+        "0316"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q49",
+      "ranked_card_ids": [
+        "0244",
+        "0607",
+        "0801"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q50",
+      "ranked_card_ids": [
+        "0035",
+        "0762",
+        "0843"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q51",
+      "ranked_card_ids": [
+        "0724",
+        "0506",
+        "0656"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q52",
+      "ranked_card_ids": [
+        "0477",
+        "0376",
+        "0659"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q53",
+      "ranked_card_ids": [
+        "0191",
+        "0382",
+        "0108"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q54",
+      "ranked_card_ids": [
+        "0099",
+        "0179",
+        "0507"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q55",
+      "ranked_card_ids": [
+        "0727",
+        "0150",
+        "0508"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q56",
+      "ranked_card_ids": [
+        "0051",
+        "0728",
+        "0479"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q57",
+      "ranked_card_ids": [
+        "0166",
+        "0483",
+        "0384"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q58",
+      "ranked_card_ids": [
+        "0656",
+        "0334",
+        "0513"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q59",
+      "ranked_card_ids": [
+        "0269",
+        "0759",
+        "0521"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q60",
+      "ranked_card_ids": [
+        "0660",
+        "0336",
+        "0067"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q61",
+      "ranked_card_ids": [
+        "0013",
+        "0839",
+        "0115"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q62",
+      "ranked_card_ids": [
+        "0837",
+        "0839",
+        "0332"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q63",
+      "ranked_card_ids": [
+        "0104",
+        "0393",
+        "0093"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q64",
+      "ranked_card_ids": [
+        "0043",
+        "0649",
+        "0045"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q65",
+      "ranked_card_ids": [
+        "0427",
+        "0167",
+        "0822"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q66",
+      "ranked_card_ids": [
+        "0346",
+        "0049",
+        "0842"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q67",
+      "ranked_card_ids": [
+        "0306",
+        "0598",
+        "0415"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q68",
+      "ranked_card_ids": [
+        "0763",
+        "0383",
+        "0821"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q69",
+      "ranked_card_ids": [
+        "0133",
+        "0601",
+        "0517"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q70",
+      "ranked_card_ids": [
+        "0767",
+        "0427",
+        "0388"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q71",
+      "ranked_card_ids": [
+        "0010",
+        "0669",
+        "0422"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q72",
+      "ranked_card_ids": [
+        "0047",
+        "0164",
+        "0085"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q73",
+      "ranked_card_ids": [
+        "0516",
+        "0824",
+        "0805"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q74",
+      "ranked_card_ids": [
+        "0603",
+        "0604",
+        "0280"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q75",
+      "ranked_card_ids": [
+        "0009",
+        "0719",
+        "0757"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q76",
+      "ranked_card_ids": [
+        "0756",
+        "0722",
+        "0346"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q77",
+      "ranked_card_ids": [
+        "0707",
+        "0756",
+        "0207"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q78",
+      "ranked_card_ids": [
+        "0797",
+        "0404",
+        "0843"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q79",
+      "ranked_card_ids": [
+        "0342",
+        "0210",
+        "0090"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q80",
+      "ranked_card_ids": [
+        "0757",
+        "0474",
+        "0719"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q81",
+      "ranked_card_ids": [
+        "0356",
+        "0084",
+        "0422"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q82",
+      "ranked_card_ids": [
+        "0422",
+        "0569",
+        "0305"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q83",
+      "ranked_card_ids": [
+        "0165",
+        "0383",
+        "0818"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q84",
+      "ranked_card_ids": [
+        "0173",
+        "0818",
+        "0058"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q85",
+      "ranked_card_ids": [
+        "0386",
+        "0811",
+        "0401"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q86",
+      "ranked_card_ids": [
+        "0001",
+        "0551",
+        "0197"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q87",
+      "ranked_card_ids": [
+        "0788",
+        "0703",
+        "0831"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q88",
+      "ranked_card_ids": [
+        "0231",
+        "0202",
+        "0352"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q89",
+      "ranked_card_ids": [
+        "0252",
+        "0491",
+        "0202"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q90",
+      "ranked_card_ids": [
+        "0298",
+        "0488",
+        "0252"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q91",
+      "ranked_card_ids": [
+        "0059",
+        "0323",
+        "0325"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q92",
+      "ranked_card_ids": [
+        "0238",
+        "0325",
+        "0059"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q93",
+      "ranked_card_ids": [
+        "0628",
+        "0629",
+        "0318"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q94",
+      "ranked_card_ids": [
+        "0161",
+        "0074",
+        "0446"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q95",
+      "ranked_card_ids": [
+        "0446",
+        "0416",
+        "0244"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q96",
+      "ranked_card_ids": [
+        "0243",
+        "0182",
+        "0753"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q97",
+      "ranked_card_ids": [
+        "0315",
+        "0446",
+        "0445"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q98",
+      "ranked_card_ids": [
+        "0005",
+        "0180",
+        "0716"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q99",
+      "ranked_card_ids": [
+        "0124",
+        "0507",
+        "0093"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "q100",
+      "ranked_card_ids": [
+        "0160",
+        "0053",
+        "0841"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "n01",
+      "ranked_card_ids": [
+        "0072",
+        "0324",
+        "0621"
+      ],
+      "show_evidence_notice": true
+    },
+    {
+      "id": "n02",
+      "ranked_card_ids": [
+        "0047",
+        "0754",
+        "0428"
+      ],
+      "show_evidence_notice": true
+    },
+    {
+      "id": "n03",
+      "ranked_card_ids": [
+        "0754",
+        "0514",
+        "0819"
+      ],
+      "show_evidence_notice": true
+    },
+    {
+      "id": "n04",
+      "ranked_card_ids": [
+        "0105",
+        "0139",
+        "0479"
+      ],
+      "show_evidence_notice": true
+    },
+    {
+      "id": "n05",
+      "ranked_card_ids": [
+        "0660",
+        "0178",
+        "0813"
+      ],
+      "show_evidence_notice": true
+    }
+  ],
+  "examples": [
+    {
+      "id": "campsite-passage",
+      "query": "Where should I pitch camp tonight?",
+      "ranked_card_ids": [
+        "0601",
+        "0821",
+        "0822"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "missing-reservation",
+      "query": "What is the reservation code for the fictional Juniper Shelf campground tonight?",
+      "ranked_card_ids": [
+        "0393",
+        "0695",
+        "0123"
+      ],
+      "show_evidence_notice": true
+    },
+    {
+      "id": "bag-storage",
+      "query": "After our trip, should I keep my sleeping bag tightly stuffed all summer?",
+      "ranked_card_ids": [
+        "0415",
+        "0785",
+        "0118"
+      ],
+      "show_evidence_notice": false
+    },
+    {
+      "id": "missing-shuttle",
+      "query": "When is the last departure of the fictional Cedar Quilt shuttle tonight?",
+      "ranked_card_ids": [
+        "0324",
+        "0760",
+        "0321"
+      ],
+      "show_evidence_notice": true
+    }
+  ],
+  "scores": {
+    "overall": {
+      "total": 100,
+      "top1_hits": 97,
+      "top3_hits": 100
+    },
+    "topic": {
+      "total": 50,
+      "top1_hits": 50,
+      "top3_hits": 50
+    },
+    "detail": {
+      "total": 50,
+      "top1_hits": 47,
+      "top3_hits": 50
+    },
+    "no_answer": {
+      "total": 5,
+      "correct_empty": 0,
+      "false_returns": 5
+    }
+  }
+}

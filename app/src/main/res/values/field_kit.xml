@@ -6,6 +6,8 @@
     <string name="kit_rename_trip">Rename trip</string>
     <string name="kit_rename">Rename</string>
     <string name="kit_checklist">Checklist</string>
+    <string name="kit_attach">Attach checklist to Ask</string>
+    <string name="kit_trip_unavailable">This checklist is no longer available.</string>
     <string name="kit_add_task">Add task</string>
     <string name="kit_no_tasks">No tasks yet.</string>
     <string name="kit_task_name">Task name</string>

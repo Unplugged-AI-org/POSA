@@ -1,0 +1,44 @@
+{
+  "device": "Pixel 7",
+  "build": "CP3A.261005.002.A1",
+  "profile": "temporary QA user",
+  "procedure": "With fresh GPS on the statewide map, temporarily mark POSA idle in Android sensorservice and restore it after observing the marker. Offline; no mock locations.",
+  "apk_sha256": "5fe0dc9c3edfdc303eab76eaf57662d418996543f38b41cfbd8cfbc8e0d4f050",
+  "before": {
+    "marker_center_blue": true,
+    "blue_pixels_in_arrow_ring": 242,
+    "acceptedFixes": 2,
+    "lastFixElapsedNanos": 165426872523639,
+    "acceptedHeadings": 17,
+    "lastHeadingElapsedNanos": 165427988315459,
+    "heading_degrees": 69,
+    "north_reference": "true"
+  },
+  "initial_sensor_uid_state": "active",
+  "sensor_pause_response": "",
+  "during": {
+    "marker_center_blue": true,
+    "blue_pixels_in_arrow_ring": 0,
+    "acceptedFixes": 7,
+    "lastFixElapsedNanos": 165436784043000,
+    "acceptedHeadings": 18,
+    "lastHeadingElapsedNanos": 165428256486031,
+    "heading_text_visible": false
+  },
+  "stale_heading_pass": true,
+  "idle_confirm": {
+    "acceptedFixes": 8,
+    "lastFixElapsedNanos": 165438783964000,
+    "acceptedHeadings": 18,
+    "lastHeadingElapsedNanos": 165428256486031
+  },
+  "date": "2026-12-12",
+  "android_release": "17",
+  "version_name": "0.1.0-preview.12-debug",
+  "version_code": 20,
+  "gps_provider": "live device providers",
+  "sensor_override_reset": true,
+  "independent_reference_bearing_degrees": null,
+  "absolute_error_degrees": null,
+  "reference_status": "No independently measured physical bearing or verified pose was supplied for this run."
+}
