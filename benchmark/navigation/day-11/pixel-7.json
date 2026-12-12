@@ -1,0 +1,630 @@
+{
+  "date": "2026-12-11",
+  "device": "Pixel 7",
+  "android_release": "17",
+  "android_api": 37,
+  "android_build": "CP3A.261005.002.A1",
+  "delivery": "Published preview.10 debug APK, already installed on the phone",
+  "package": "ai.unplugged.posa.debug",
+  "app_version": "0.1.0-preview.10-debug",
+  "version_code": 19,
+  "installed_apk_sha256": "8311f6bd60203b507c9be1afc06c4d8a67296e0c4099a2c5e576e38f2c7faab7",
+  "apk_source_commit": "7b07ae3f54efea96d28c98f8b95610fb9bceed32",
+  "baseline_main_commit": "f30bce3de81994a1ba7a1a6345484eeb2c35cfb0",
+  "app_tree": "068c8180c62e9a17cb10aef6031623a0d5a88e02",
+  "ask_asset_profile": "posa-offline-ask@2026-12-06.1",
+  "fixture_file": "cases.json",
+  "fixture_sha256": "f9d4fbaf621f2c997294ca69cb51adcf9c0d840114d80dfadd3927d429987d8f",
+  "map_fixture": {
+    "name": "Downtown Pittsburgh",
+    "version": "2026-12-06.1",
+    "preparation": "Downloaded Downtown Pittsburgh between offline runs. Both installed files matched the pack manifest.",
+    "installed_map_sha256": "55dbd43c119b9642d9db2fbdb1b012e115e37dce5e49380279fc6ae894576ebe",
+    "installed_poi_sha256": "a69eed8ce88fcddf90bdb3b4dd2aacddac1de6bf392d7acebcfd12784d1a2569"
+  },
+  "field_kit_fixture": {
+    "trip": "Pittsburgh overnight",
+    "initial_state": "Day 7 QA trip after the Day 8 headlamp edit, retained in the secondary review profile."
+  },
+  "walkthrough_connectivity": {
+    "airplane_mode": "on",
+    "wifi": "off",
+    "active_default_network": "none",
+    "sampling": "Checked at each of the 24 recorded screens. Wi-Fi was enabled between runs to download the pack."
+  },
+  "results": [
+    {
+      "id": "map-without-pack",
+      "status": "pass",
+      "observation": "Map areas showed the download message, hid place search and disabled Open downloaded map. Two Back presses restored the draft."
+    },
+    {
+      "id": "direct-map-search",
+      "status": "fail",
+      "observation": "Ask had Open Map, which opened Pennsylvania map. Place search required Map areas."
+    },
+    {
+      "id": "prepared-map-search",
+      "status": "pass",
+      "observation": "One offline result. The selected map displayed the same museum name and coordinates."
+    },
+    {
+      "id": "place-to-ask",
+      "status": "fail",
+      "observation": "There was no guidance or Ask action on the selected-place map."
+    },
+    {
+      "id": "map-back-control",
+      "status": "pass",
+      "observation": "Back restored the prior search result, Pennsylvania map, and original Ask draft in order. Ask showed no answer."
+    },
+    {
+      "id": "map-reopen-control",
+      "status": "observed",
+      "observation": "Open Map from the returned draft opened Pennsylvania map without a selection."
+    },
+    {
+      "id": "checklist-to-ask",
+      "status": "fail",
+      "observation": "Pittsburgh overnight and the Trips picker offered no attach-to-Ask action."
+    },
+    {
+      "id": "checklist-back-control",
+      "status": "pass",
+      "observation": "Reselecting the same trip kept the saved checklist. Android Back and the checklist’s Back button each returned to the unsent draft."
+    },
+    {
+      "id": "place-and-checklist-context",
+      "status": "unrun",
+      "observation": "Both routes stopped before attachment. The run could not check submission on attachment, display or removal of context, draft retention after removal, or return to the selected place or checklist."
+    }
+  ],
+  "events": [
+    {
+      "step": "ask-initial",
+      "at_utc": "2026-12-11T16:37:22+00:00",
+      "action": "Open POSA in the review profile",
+      "activity": "MainActivity",
+      "view": "ask-initial",
+      "active_default_network": "none"
+    },
+    {
+      "step": "no-pack-draft",
+      "at_utc": "2026-12-11T16:37:44+00:00",
+      "action": "Type the draft and dismiss the keyboard",
+      "activity": "MainActivity",
+      "view": "no-pack-draft",
+      "active_default_network": "none"
+    },
+    {
+      "step": "no-pack-map",
+      "at_utc": "2026-12-11T16:37:50+00:00",
+      "action": "Tap Open Map",
+      "activity": "MapActivity",
+      "view": "no-pack-map",
+      "active_default_network": "none"
+    },
+    {
+      "step": "no-pack-areas",
+      "at_utc": "2026-12-11T16:38:02+00:00",
+      "action": "Tap Map areas",
+      "activity": "MapAreasActivity",
+      "view": "no-pack-areas",
+      "active_default_network": "none"
+    },
+    {
+      "step": "no-pack-back-map",
+      "at_utc": "2026-12-11T16:38:05+00:00",
+      "action": "Android Back",
+      "activity": "MapActivity",
+      "view": "no-pack-map",
+      "active_default_network": "none"
+    },
+    {
+      "step": "no-pack-return-ask",
+      "at_utc": "2026-12-11T16:38:08+00:00",
+      "action": "Android Back",
+      "activity": "MainActivity",
+      "view": "no-pack-draft",
+      "active_default_network": "none"
+    },
+    {
+      "step": "kit-open",
+      "at_utc": "2026-12-11T16:38:20+00:00",
+      "action": "Tap Open Field Kit",
+      "activity": "FieldKitActivity",
+      "view": "kit-open",
+      "active_default_network": "none"
+    },
+    {
+      "step": "kit-end",
+      "at_utc": "2026-12-11T16:38:24+00:00",
+      "action": "Swipe to inspect the end of the checklist",
+      "activity": "FieldKitActivity",
+      "view": "kit-open",
+      "active_default_network": "none"
+    },
+    {
+      "step": "kit-return-ask",
+      "at_utc": "2026-12-11T16:38:27+00:00",
+      "action": "Android Back",
+      "activity": "MainActivity",
+      "view": "no-pack-draft",
+      "active_default_network": "none"
+    },
+    {
+      "step": "kit-picker",
+      "at_utc": "2026-12-11T16:38:47+00:00",
+      "action": "Open Field Kit and tap Trips",
+      "activity": "FieldKitActivity",
+      "view": "kit-picker",
+      "active_default_network": "none"
+    },
+    {
+      "step": "kit-selected",
+      "at_utc": "2026-12-11T16:38:52+00:00",
+      "action": "Select Pittsburgh overnight",
+      "activity": "FieldKitActivity",
+      "view": "kit-open",
+      "active_default_network": "none"
+    },
+    {
+      "step": "kit-repeat-return-ask",
+      "at_utc": "2026-12-11T16:38:57+00:00",
+      "action": "Tap the in-app Back button",
+      "activity": "MainActivity",
+      "view": "no-pack-draft",
+      "active_default_network": "none"
+    },
+    {
+      "step": "ready-start-ask",
+      "at_utc": "2026-12-11T16:39:28+00:00",
+      "action": "After preparing the pack, turn Wi-Fi off and back out to Ask",
+      "activity": "MainActivity",
+      "view": "no-pack-draft",
+      "active_default_network": "none"
+    },
+    {
+      "step": "ready-open-map",
+      "at_utc": "2026-12-11T16:39:34+00:00",
+      "action": "Tap Open Map",
+      "activity": "MapActivity",
+      "view": "no-pack-map",
+      "active_default_network": "none"
+    },
+    {
+      "step": "ready-areas",
+      "at_utc": "2026-12-11T16:39:39+00:00",
+      "action": "Tap Map areas",
+      "activity": "MapAreasActivity",
+      "view": "ready-areas",
+      "active_default_network": "none"
+    },
+    {
+      "step": "ready-search-results",
+      "at_utc": "2026-12-11T16:39:47+00:00",
+      "action": "Enter Fort Pitt Museum, dismiss the keyboard and tap Search places",
+      "activity": "MapAreasActivity",
+      "view": "ready-search-results",
+      "active_default_network": "none"
+    },
+    {
+      "step": "ready-selected",
+      "at_utc": "2026-12-11T16:40:03+00:00",
+      "action": "Tap the matching place",
+      "activity": "MapActivity",
+      "view": "ready-selected",
+      "active_default_network": "none"
+    },
+    {
+      "step": "ready-back-to-results",
+      "at_utc": "2026-12-11T16:40:06+00:00",
+      "action": "Android Back",
+      "activity": "MapAreasActivity",
+      "view": "ready-search-results",
+      "active_default_network": "none"
+    },
+    {
+      "step": "ready-back-to-map",
+      "at_utc": "2026-12-11T16:40:09+00:00",
+      "action": "Android Back",
+      "activity": "MapActivity",
+      "view": "no-pack-map",
+      "active_default_network": "none"
+    },
+    {
+      "step": "ready-return-ask",
+      "at_utc": "2026-12-11T16:40:12+00:00",
+      "action": "Android Back",
+      "activity": "MainActivity",
+      "view": "no-pack-draft",
+      "active_default_network": "none"
+    },
+    {
+      "step": "ready-reopen-map",
+      "at_utc": "2026-12-11T16:40:17+00:00",
+      "action": "Tap Open Map again",
+      "activity": "MapActivity",
+      "view": "no-pack-map",
+      "active_default_network": "none"
+    },
+    {
+      "step": "ready-reopen-return-ask",
+      "at_utc": "2026-12-11T16:40:20+00:00",
+      "action": "Android Back",
+      "activity": "MainActivity",
+      "view": "no-pack-draft",
+      "active_default_network": "none"
+    },
+    {
+      "step": "kit-final-control",
+      "at_utc": "2026-12-11T16:40:42+00:00",
+      "action": "Tap Open Field Kit",
+      "activity": "FieldKitActivity",
+      "view": "kit-open",
+      "active_default_network": "none"
+    },
+    {
+      "step": "final-ask",
+      "at_utc": "2026-12-11T16:40:46+00:00",
+      "action": "Android Back",
+      "activity": "MainActivity",
+      "view": "no-pack-draft",
+      "active_default_network": "none"
+    }
+  ],
+  "views": {
+    "ask-initial": [
+      {
+        "text": "Ask"
+      },
+      {
+        "id": "open_map",
+        "text": "Open Map"
+      },
+      {
+        "id": "open_field_kit",
+        "text": "Open Field Kit"
+      },
+      {
+        "text": "Ask a field guide question. Try “Where should I pitch camp tonight?”"
+      },
+      {
+        "id": "question"
+      },
+      {
+        "id": "example",
+        "text": "Use emergency kit question"
+      },
+      {
+        "id": "answer",
+        "text": "Search",
+        "enabled": false
+      }
+    ],
+    "no-pack-draft": [
+      {
+        "text": "Ask"
+      },
+      {
+        "id": "open_map",
+        "text": "Open Map"
+      },
+      {
+        "id": "open_field_kit",
+        "text": "Open Field Kit"
+      },
+      {
+        "text": "Ask a field guide question. Try “Where should I pitch camp tonight?”"
+      },
+      {
+        "id": "question",
+        "text": "What should I pack for Juniper Shelf"
+      },
+      {
+        "id": "example",
+        "text": "Use emergency kit question"
+      },
+      {
+        "id": "answer",
+        "text": "Search"
+      }
+    ],
+    "no-pack-map": [
+      {
+        "id": "back",
+        "text": "Back"
+      },
+      {
+        "id": "map_heading",
+        "text": "Pennsylvania map"
+      },
+      {
+        "id": "map_areas",
+        "text": "Map areas"
+      },
+      {
+        "id": "zoomOut",
+        "label": "Zoom out"
+      },
+      {
+        "id": "zoomIn",
+        "label": "Zoom in"
+      },
+      {
+        "id": "my_location",
+        "text": "Recenter"
+      },
+      {
+        "id": "tracking_notice",
+        "text": "Tracking continues when you leave Map. Stop it from the tracking notification."
+      },
+      {
+        "id": "add_waypoint",
+        "text": "Add waypoint"
+      },
+      {
+        "id": "saved_waypoints",
+        "text": "Saved waypoints (1)"
+      },
+      {
+        "id": "map_attribution",
+        "text": "© OpenStreetMap contributors · ODbL"
+      }
+    ],
+    "no-pack-areas": [
+      {
+        "id": "back",
+        "text": "Back"
+      },
+      {
+        "text": "Map areas"
+      },
+      {
+        "id": "pack_title",
+        "text": "Downtown Pittsburgh"
+      },
+      {
+        "id": "pack_version",
+        "text": "Map and place index · 2026-12-06.1 · 538 kB"
+      },
+      {
+        "id": "pack_status",
+        "text": "Download both files to use this area offline."
+      },
+      {
+        "id": "pack_action",
+        "text": "Download area"
+      },
+      {
+        "id": "open_pack_map",
+        "text": "Open downloaded map",
+        "enabled": false
+      }
+    ],
+    "kit-open": [
+      {
+        "id": "back",
+        "text": "Back"
+      },
+      {
+        "text": "Field Kit"
+      },
+      {
+        "id": "kit_trips",
+        "text": "Trips"
+      },
+      {
+        "id": "kit_trip_name",
+        "text": "Pittsburgh overnight"
+      },
+      {
+        "id": "kit_rename",
+        "text": "Rename",
+        "label": "Rename trip"
+      },
+      {
+        "id": "kit_counts",
+        "text": "2 unfinished tasks · 0 missing items"
+      },
+      {
+        "text": "Checklist"
+      },
+      {
+        "id": "kit_add_task",
+        "text": "Add task"
+      },
+      {
+        "text": "Pack first aid kit",
+        "checked": true
+      },
+      {
+        "text": "Edit",
+        "label": "Edit Pack first aid kit"
+      },
+      {
+        "text": "Read trail signs at dusk",
+        "checked": false
+      },
+      {
+        "text": "Edit",
+        "label": "Edit Read trail signs at dusk"
+      },
+      {
+        "text": "Uses Headlamp"
+      },
+      {
+        "text": "Set up camp",
+        "checked": false
+      },
+      {
+        "text": "Edit",
+        "label": "Edit Set up camp"
+      },
+      {
+        "text": "Uses Headlamp"
+      },
+      {
+        "text": "Gear"
+      },
+      {
+        "id": "kit_add_gear",
+        "text": "Add gear"
+      },
+      {
+        "text": "Headlamp · Available"
+      },
+      {
+        "text": "Field note"
+      },
+      {
+        "id": "kit_edit_note",
+        "text": "Edit note"
+      },
+      {
+        "id": "kit_note",
+        "text": "Meet at the river overlook before dusk."
+      }
+    ],
+    "kit-picker": [
+      {
+        "id": "alertTitle",
+        "text": "Trips"
+      },
+      {
+        "id": "text1",
+        "text": "Pittsburgh overnight"
+      },
+      {
+        "id": "button2",
+        "text": "CANCEL"
+      },
+      {
+        "id": "button1",
+        "text": "NEW TRIP"
+      }
+    ],
+    "ready-areas": [
+      {
+        "id": "back",
+        "text": "Back"
+      },
+      {
+        "text": "Map areas"
+      },
+      {
+        "id": "pack_title",
+        "text": "Downtown Pittsburgh"
+      },
+      {
+        "id": "pack_version",
+        "text": "Map and place index · 2026-12-06.1 · 538 kB"
+      },
+      {
+        "id": "pack_status",
+        "text": "Ready offline. Map and place index verified."
+      },
+      {
+        "id": "open_pack_map",
+        "text": "Open downloaded map"
+      },
+      {
+        "text": "Offline place search"
+      },
+      {
+        "id": "place_query",
+        "text": "Try Fort Pitt Museum"
+      },
+      {
+        "id": "place_search",
+        "text": "Search places"
+      }
+    ],
+    "ready-search-results": [
+      {
+        "id": "back",
+        "text": "Back"
+      },
+      {
+        "text": "Map areas"
+      },
+      {
+        "id": "pack_title",
+        "text": "Downtown Pittsburgh"
+      },
+      {
+        "id": "pack_version",
+        "text": "Map and place index · 2026-12-06.1 · 538 kB"
+      },
+      {
+        "id": "pack_status",
+        "text": "Ready offline. Map and place index verified."
+      },
+      {
+        "id": "open_pack_map",
+        "text": "Open downloaded map"
+      },
+      {
+        "text": "Offline place search"
+      },
+      {
+        "id": "place_query",
+        "text": "Fort Pitt Museum"
+      },
+      {
+        "id": "place_search",
+        "text": "Search places"
+      },
+      {
+        "id": "place_status",
+        "text": "1 matching place"
+      },
+      {
+        "text": "Fort Pitt Museum · 40.44068, -80.00966"
+      }
+    ],
+    "ready-selected": [
+      {
+        "id": "back",
+        "text": "Back"
+      },
+      {
+        "id": "map_heading",
+        "text": "Downtown Pittsburgh"
+      },
+      {
+        "id": "map_place",
+        "text": "Fort Pitt Museum · 40.44068, -80.00966"
+      },
+      {
+        "id": "zoomOut",
+        "label": "Zoom out"
+      },
+      {
+        "id": "zoomIn",
+        "label": "Zoom in"
+      },
+      {
+        "id": "my_location",
+        "text": "Recenter"
+      },
+      {
+        "id": "tracking_notice",
+        "text": "Tracking continues when you leave Map. Stop it from the tracking notification."
+      },
+      {
+        "id": "add_waypoint",
+        "text": "Add waypoint"
+      },
+      {
+        "id": "saved_waypoints",
+        "text": "Saved waypoints (1)"
+      },
+      {
+        "id": "map_attribution",
+        "text": "© OpenStreetMap contributors · ODbL"
+      }
+    ]
+  },
+  "view_description": "Visible app or dialog text, accessible labels, disabled controls and checked states collected from UI Automator. Identical screen contents share a reference. Live GPS status is omitted."
+}

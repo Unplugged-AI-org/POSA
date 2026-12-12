@@ -38,6 +38,13 @@
         android:paddingVertical="4dp"
         android:accessibilityLiveRegion="polite"
         android:visibility="gone" />
+    <Button
+        android:id="@+id/ask_about_place"
+        style="@style/TextButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/ask_about_place"
+        android:visibility="gone" />
     <FrameLayout
         android:id="@+id/map_container"
         android:layout_width="match_parent"

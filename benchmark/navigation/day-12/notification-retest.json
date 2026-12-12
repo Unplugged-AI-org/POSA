@@ -1,0 +1,302 @@
+{
+  "date": "2026-12-12",
+  "device": "Google Pixel 7",
+  "android": "17 (API 37)",
+  "build": "CP3A.261005.002.A1",
+  "package": "ai.unplugged.posa.debug",
+  "version": "0.1.0-preview.12-debug",
+  "version_code": 20,
+  "installed_apk_sha256": "5fe0dc9c3edfdc303eab76eaf57662d418996543f38b41cfbd8cfbc8e0d4f050",
+  "delivery": "Locally built debug APK with revised tracking notification intent. In-place replacement of the earlier debug rehearsal build with the same version code.",
+  "connectivity": "Airplane mode on, Wi-Fi disabled, no active default network at every recorded step.",
+  "map_fixture": {
+    "preparation": "After the missing-pack run, copied the cleared map and index from the prior QA profile to this temporary debug profile, checked both hashes, and relaunched the app. Map areas verified both files before enabling search.",
+    "sha256": {
+      "pittsburgh.map": "55dbd43c119b9642d9db2fbdb1b012e115e37dce5e49380279fc6ae894576ebe",
+      "pittsburgh.poi": "a69eed8ce88fcddf90bdb3b4dd2aacddac1de6bf392d7acebcfd12784d1a2569"
+    }
+  },
+  "events": [
+    {
+      "step": "repeat-draft",
+      "utc": "2026-12-12T17:44:33+00:00",
+      "activity": "MainActivity",
+      "visible": {
+        "question": "What should I pack for Juniper Shelf",
+        "find_on_map": "Find on map",
+        "example": "Use emergency kit question"
+      },
+      "absent": [
+        "status",
+        "reviewed_card",
+        "result_title",
+        "context_label",
+        "return_to_context",
+        "remove_context"
+      ]
+    },
+    {
+      "step": "repeat-missing-pack",
+      "utc": "2026-12-12T17:44:38+00:00",
+      "activity": "MapAreasActivity",
+      "visible": {
+        "pack_status": "Download both files to use this area offline.",
+        "open_pack_map": "Open downloaded map"
+      },
+      "absent": [
+        "place_query"
+      ],
+      "open_pack_map_enabled": false
+    },
+    {
+      "step": "repeat-missing-pack-back",
+      "utc": "2026-12-12T17:44:41+00:00",
+      "activity": "MainActivity",
+      "visible": {
+        "question": "What should I pack for Juniper Shelf",
+        "find_on_map": "Find on map",
+        "example": "Use emergency kit question"
+      },
+      "absent": [
+        "status",
+        "reviewed_card",
+        "result_title",
+        "context_label",
+        "return_to_context",
+        "remove_context"
+      ]
+    },
+    {
+      "step": "repeat-trip-attached",
+      "utc": "2026-12-12T17:44:53+00:00",
+      "activity": "MainActivity",
+      "visible": {
+        "question": "What should I pack for Juniper Shelf",
+        "context_label": "Checklist · Museum walk",
+        "return_to_context": "Return to checklist",
+        "remove_context": "Remove attachment",
+        "find_on_map": "Find on map",
+        "example": "Use emergency kit question"
+      },
+      "absent": [
+        "status",
+        "reviewed_card",
+        "result_title"
+      ]
+    },
+    {
+      "step": "repeat-other-trip",
+      "utc": "2026-12-12T17:45:03+00:00",
+      "activity": "FieldKitActivity",
+      "visible": {
+        "kit_trip_name": "River walk",
+        "kit_counts": "1 unfinished task · 0 missing items",
+        "kit_attach": "Attach checklist to Ask"
+      },
+      "sample_tasks": [
+        [
+          "Pack camera",
+          "false"
+        ]
+      ]
+    },
+    {
+      "step": "repeat-trip-cancel",
+      "utc": "2026-12-12T17:45:05+00:00",
+      "activity": "MainActivity",
+      "visible": {
+        "question": "What should I pack for Juniper Shelf",
+        "context_label": "Checklist · Museum walk",
+        "return_to_context": "Return to checklist",
+        "remove_context": "Remove attachment",
+        "find_on_map": "Find on map",
+        "example": "Use emergency kit question"
+      },
+      "absent": [
+        "status",
+        "reviewed_card",
+        "result_title"
+      ]
+    },
+    {
+      "step": "repeat-trip-return",
+      "utc": "2026-12-12T17:45:10+00:00",
+      "activity": "FieldKitActivity",
+      "visible": {
+        "kit_trip_name": "Museum walk",
+        "kit_counts": "1 unfinished task · 0 missing items",
+        "kit_attach": "Attach checklist to Ask"
+      },
+      "sample_tasks": [
+        [
+          "Check map",
+          "false"
+        ]
+      ]
+    },
+    {
+      "step": "repeat-trip-removed",
+      "utc": "2026-12-12T17:45:16+00:00",
+      "activity": "MainActivity",
+      "visible": {
+        "question": "What should I pack for Juniper Shelf",
+        "find_on_map": "Find on map",
+        "example": "Use emergency kit question"
+      },
+      "absent": [
+        "status",
+        "reviewed_card",
+        "result_title",
+        "context_label",
+        "return_to_context",
+        "remove_context"
+      ]
+    },
+    {
+      "step": "repeat-map-notification-started",
+      "utc": "2026-12-12T17:45:25+00:00",
+      "activity": "MapActivity",
+      "visible": {},
+      "verified_tracking_notice": "Tracking continues when you leave Map. Stop it from the tracking notification."
+    },
+    {
+      "step": "repeat-notification-start-draft",
+      "utc": "2026-12-12T17:45:28+00:00",
+      "activity": "MainActivity",
+      "visible": {
+        "question": "What should I pack for Juniper Shelf",
+        "find_on_map": "Find on map",
+        "example": "Use emergency kit question"
+      },
+      "absent": [
+        "status",
+        "reviewed_card",
+        "result_title",
+        "context_label",
+        "return_to_context",
+        "remove_context"
+      ]
+    },
+    {
+      "step": "repeat-tap-notification-content",
+      "utc": "2026-12-12T17:45:32+00:00",
+      "activity": "Android notification shade",
+      "visible": {
+        "tracking_notification_title": "POSA is tracking your position and heading"
+      }
+    },
+    {
+      "step": "repeat-map-from-notification",
+      "utc": "2026-12-12T17:45:36+00:00",
+      "activity": "MapActivity",
+      "visible": {},
+      "absent": [
+        "map_status"
+      ],
+      "verified_visible_controls": [
+        "map_areas",
+        "my_location"
+      ]
+    },
+    {
+      "step": "repeat-pack-ready",
+      "utc": "2026-12-12T17:45:41+00:00",
+      "activity": "MapAreasActivity",
+      "visible": {
+        "pack_status": "Ready offline. Map and place index verified.",
+        "open_pack_map": "Open downloaded map"
+      },
+      "open_pack_map_enabled": true
+    },
+    {
+      "step": "repeat-notification-museum",
+      "utc": "2026-12-12T17:45:52+00:00",
+      "activity": "MapActivity",
+      "visible": {
+        "map_place": "Fort Pitt Museum · 40.44068, -80.00966",
+        "ask_about_place": "Ask about this place"
+      }
+    },
+    {
+      "step": "repeat-notification-ask",
+      "utc": "2026-12-12T17:45:57+00:00",
+      "activity": "MainActivity",
+      "visible": {
+        "question": "What should I pack for Juniper Shelf",
+        "context_label": "Place · Fort Pitt Museum · 40.44068, -80.00966",
+        "return_to_context": "Return to place",
+        "remove_context": "Remove attachment",
+        "find_on_map": "Find on map",
+        "example": "Use emergency kit question"
+      },
+      "absent": [
+        "status",
+        "reviewed_card",
+        "result_title"
+      ]
+    },
+    {
+      "step": "repeat-notification-exact-place",
+      "utc": "2026-12-12T17:46:02+00:00",
+      "activity": "MapActivity",
+      "visible": {
+        "map_place": "Fort Pitt Museum · 40.44068, -80.00966",
+        "ask_about_place": "Ask about this place"
+      }
+    },
+    {
+      "step": "repeat-notification-place-removed",
+      "utc": "2026-12-12T17:46:07+00:00",
+      "activity": "MainActivity",
+      "visible": {
+        "question": "What should I pack for Juniper Shelf",
+        "find_on_map": "Find on map",
+        "example": "Use emergency kit question"
+      },
+      "absent": [
+        "status",
+        "reviewed_card",
+        "result_title",
+        "context_label",
+        "return_to_context",
+        "remove_context"
+      ]
+    },
+    {
+      "step": "repeat-direct-search-attach",
+      "utc": "2026-12-12T17:46:22+00:00",
+      "activity": "MainActivity",
+      "visible": {
+        "question": "What should I pack for Juniper Shelf",
+        "context_label": "Place · Fort Pitt Museum · 40.44068, -80.00966",
+        "return_to_context": "Return to place",
+        "remove_context": "Remove attachment",
+        "find_on_map": "Find on map",
+        "example": "Use emergency kit question"
+      },
+      "absent": [
+        "status",
+        "reviewed_card",
+        "result_title"
+      ]
+    },
+    {
+      "step": "repeat-reviewed-passage",
+      "utc": "2026-12-12T17:46:34+00:00",
+      "activity": "MainActivity",
+      "visible": {
+        "source_title": "Build A Kit"
+      },
+      "displayed_source_excerpt_sha256": "5d5c17c3c670e3fa45bf48fcae5b1b8255b7de7604878cdd8fccb44ee6167e76"
+    },
+    {
+      "step": "repeat-place-after-source",
+      "utc": "2026-12-12T17:46:42+00:00",
+      "activity": "MapActivity",
+      "visible": {
+        "map_place": "Fort Pitt Museum · 40.44068, -80.00966",
+        "ask_about_place": "Ask about this place"
+      }
+    }
+  ]
+}

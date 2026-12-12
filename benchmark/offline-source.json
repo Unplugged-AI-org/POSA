@@ -70,9 +70,51 @@
     }
   },
   "public_run": {
-    "status": "unrun",
-    "reason": "The tested source is staged for review. A run from a published source commit is pending.",
-    "planned_device": "Pixel 7",
-    "planned_date": "2026-12-01"
+    "status": "pass",
+    "date": "2026-12-11",
+    "tester": "Automated USB walkthrough",
+    "source_commit": "b183f6660d63e1d77bbf69a953db62f35fdbd12a",
+    "build": "Clean HTTPS checkout with the existing SDK and Gradle cache. Three JVM and four Python tests passed. Rebuilt APK matched the December 1 staged APK byte for byte.",
+    "device": {
+      "device": "Pixel 7",
+      "android_release": "17",
+      "api": 37,
+      "android_build": "CP3A.261005.002.A1",
+      "package": "ai.unplugged.posa.debug",
+      "version": "0.1.0-preview.1-debug",
+      "version_code": 7,
+      "installed_apk_sha256": "3e9f9a5d121cb0365403ca120a437a52a89c6f376ae3b8ecd4a635eec79242eb",
+      "bytes": 2464290
+    },
+    "starting_state": "Open Ask appeared on first launch in a fresh Android test profile.",
+    "connectivity_before": {
+      "airplane_mode": "1",
+      "wifi": "Wifi is disabled",
+      "mobile_data": "0",
+      "default_network": "none"
+    },
+    "connectivity_after": {
+      "airplane_mode": "1",
+      "wifi": "Wifi is disabled",
+      "mobile_data": "0",
+      "default_network": "none"
+    },
+    "reviewed": {
+      "question": "What basic items belong in an emergency supply kit?",
+      "label": "Reviewed",
+      "action": "Show sources (1)",
+      "title": "Build A Kit",
+      "section": "Basic emergency supply kit",
+      "excerpt_chars": 879,
+      "excerpt_sha256": "5d5c17c3c670e3fa45bf48fcae5b1b8255b7de7604878cdd8fccb44ee6167e76",
+      "matched_entire_bundled_excerpt": true,
+      "seconds_from_answer_tap_to_ui_excerpt": 4.68
+    },
+    "timing_method": "Host monotonic time from issuing the Answer tap to observing the complete excerpt, including the source tap and USB UI dumps.",
+    "unsupported": {
+      "question": "Where can I refill my water bottle on this trail?",
+      "message": "No reviewed answer matches this question. This installation has no additional source corpus. Try the emergency kit question.",
+      "prior_answer_and_citation_cleared": true
+    }
   }
 }

@@ -164,7 +164,15 @@ class MapAreasActivity : PosaActivity() {
             mapIntent.putExtra(MapActivity.EXTRA_LATITUDE, place.latitude)
             mapIntent.putExtra(MapActivity.EXTRA_LONGITUDE, place.longitude)
         }
-        startActivity(mapIntent)
+        startActivityForResult(mapIntent, SELECT_PLACE)
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == SELECT_PLACE && resultCode == RESULT_OK && data != null) {
+            setResult(RESULT_OK, data)
+            finish()
+        }
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -178,5 +186,9 @@ class MapAreasActivity : PosaActivity() {
         searchTask?.cancel(false)
         searchWorker.shutdown()
         super.onDestroy()
+    }
+
+    private companion object {
+        const val SELECT_PLACE = 1
     }
 }

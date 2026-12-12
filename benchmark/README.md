@@ -4,6 +4,8 @@ Which search method finds the card a reader needs on an offline phone? The v0.4.
 
 The Android UI benchmark records the cards and missing-evidence messages shown on the phone, plus the time from tapping Search to the first visible result. The Day 10 report compares all 105 rankings with Day 4. A separate five-question replay checks the actual passages and citations. [Day 10 Pixel 7 results](ask/day-10/README.md) · [Day 9 citation baseline](ask/day-09/README.md)
 
+The Day 11 walkthrough follows an unsent Ask draft through Map and Field Kit on preview.10. [Offline navigation results](navigation/day-11/README.md)
+
 ## Run a baseline
 
 Sign in to Colab or open the notebook in local Jupyter. Choose **Run all** to compare Snowflake, GTE, BGE, E5 and Granite on the same 105 queries. Each model downloads its weights on first use. The notebook scores the returned cards and checks their order against each model’s published run. To run one method, change `METHOD = "all"` in the first code cell to a model name, `"custom"` for a recipe, or `"keyword"`. [Open in Colab](https://colab.research.google.com/#fileId=https://huggingface.co/datasets/UnpluggedAI/posa-retrieval-bench/blob/main/benchmark/retrieval/run.ipynb) · [Notebook in this checkout](retrieval/run.ipynb)

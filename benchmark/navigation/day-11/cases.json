@@ -1,0 +1,27 @@
+{
+  "draft": "What should I pack for Juniper Shelf",
+  "field_kit": "Pittsburgh overnight",
+  "map_pack": "Downtown Pittsburgh 2026-12-06.1",
+  "search_result": "Fort Pitt Museum",
+  "cases": [
+    {
+      "id": "map-without-pack",
+      "start": "Ask with the draft typed but unsent; no downloaded area",
+      "actions": ["Open Map from Ask", "Open Map areas", "Inspect offline search and map availability", "Return to Ask with Back"],
+      "expect": ["Missing pack is identifiable", "No unavailable result can be selected", "Back restores the identical draft without submitting it"]
+    },
+    {
+      "id": "map-with-pack",
+      "start": "Ask with the same unsent draft; the map and index are verified",
+      "actions": ["Open map search using the available controls", "Find and select Fort Pitt Museum", "View guidance for this place in Ask", "Remove place context on a separate replay", "Return to the selected place"],
+      "expect": ["Place name and coordinates match the search selection", "Ask displays the unsent draft and place context", "Opening or removing context does not submit the question", "Removal clears the context but preserves the draft", "Return reopens the same place"]
+    },
+    {
+      "id": "checklist",
+      "start": "The saved Pittsburgh overnight checklist in Field Kit",
+      "actions": ["Attach this checklist to Ask", "Inspect the displayed checklist and submission state", "Return to this checklist", "Repeat and remove checklist context"],
+      "expect": ["Ask shows the correct checklist and does not submit a question automatically", "Return reopens the exact checklist", "Removing context clears the attachment and preserves the draft"],
+      "control": "From Ask with the same unsent draft, open Field Kit, inspect the saved list, and use Back to check draft retention."
+    }
+  ]
+}

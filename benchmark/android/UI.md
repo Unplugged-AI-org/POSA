@@ -28,9 +28,9 @@ Where Android permits it, the report records the operating system’s process-wi
 Install the POSA debug APK on a test phone or emulator. Turn on airplane mode, turn off Wi-Fi, and leave the device awake and unlocked. Use Python 3.10 or later and pass the installed APK file so the runner can verify its SHA-256. The runner restarts POSA and preserves app data. A new profile also lets it record the first-use welcome screen.
 
 ```sh
-python3 benchmark/android/semantic_ui.py --apk app/build/outputs/apk/debug/app-debug.apk --output ask-ui.json
+python3 benchmark/android/semantic_ui.py --apk app/build/outputs/apk/debug/app-debug.apk --reference-run benchmark/ask/day-12/host-reference.json --output ask-ui.json
 ```
 
-Use `--serial SERIAL` to select a device and `--user ID` to select the active test profile. The probe submits all 105 frozen prompts and compares the three displayed card IDs, in order, with the Snowflake reference. For each search, `evidence_notice` records the visible message or `null` if none appeared. The probe also opens the first campsite result and the reviewed emergency-kit source.
+Use `--serial SERIAL` to select a device and `--user ID` to select the active test profile. The probe submits all 105 frozen prompts and compares the three displayed card IDs, in order, with the Day 12 host reference. It also compares the presence of each evidence notice and records the visible message or `null`. To replay Day 4 or Day 10, omit `--reference-run` to use the original Snowflake rankings. The probe also opens the first campsite result and the reviewed emergency-kit source.
 
 Timing starts immediately before the Search tap and stops when the first result title becomes visible in Android’s accessibility tree. The first search includes model setup. The warm median and p95 use the remaining 104 searches. The probe reads the notice and remaining titles after it stops the timer. [Day 10 Pixel 7 measurements](../ask/day-10/README.md#full-pixel-7-benchmark)

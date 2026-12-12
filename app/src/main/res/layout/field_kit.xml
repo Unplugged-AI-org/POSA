@@ -78,6 +78,10 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:accessibilityLiveRegion="polite" />
+                <Button
+                    android:id="@+id/kit_attach"
+                    style="@style/KitAction"
+                    android:text="@string/kit_attach" />
             </LinearLayout>
             <LinearLayout style="@style/KitSectionRow">
                 <TextView style="@style/KitSectionLabel" android:text="@string/kit_checklist" />

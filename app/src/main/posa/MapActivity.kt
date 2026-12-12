@@ -42,12 +42,22 @@ class MapActivity : PosaActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // A tracking notification can open a new map after the original map was closed.
+        // Reopen through Main so this map can return a place to the current Ask draft.
+        if (callingActivity == null) {
+            startActivity(Intent(this, MainActivity::class.java).apply {
+                action = MainActivity.ACTION_OPEN_MAP
+                addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+            })
+            finish()
+            return
+        }
         setContentView(R.layout.offline_map)
         applyInsets(findViewById(R.id.page))
         findViewById<Button>(R.id.back).setOnClickListener { finish() }
         findViewById<Button>(R.id.map_areas).apply {
             visibility = if (downloaded) View.GONE else View.VISIBLE
-            setOnClickListener { startActivity(Intent(this@MapActivity, MapAreasActivity::class.java)) }
+            setOnClickListener { startActivityForResult(Intent(this@MapActivity, MapAreasActivity::class.java), SELECT_PLACE) }
         }
         if (downloaded) findViewById<TextView>(R.id.map_heading).text = MapPackStore.TITLE
         findViewById<Button>(R.id.map_attribution).setOnClickListener {
@@ -130,10 +140,32 @@ class MapActivity : PosaActivity() {
                 text = getString(R.string.map_place_details, place.name, coordinates)
                 visibility = View.VISIBLE
             }
+            findViewById<Button>(R.id.ask_about_place).apply {
+                visibility = View.VISIBLE
+                setOnClickListener { askAboutPlace(place) }
+            }
         }
         val followCamera = savedInstanceState?.getBoolean("follow_camera", selectedPlace == null) ?: (selectedPlace == null)
         location = MapLocation(this, map, followCamera, newMapEntry = savedInstanceState == null) { waypoints?.selecting != true }
         if (started) location?.start()
+    }
+
+    private fun askAboutPlace(place: Waypoint) {
+        val attachment = Intent()
+            .putExtra(EXTRA_DOWNLOADED, downloaded)
+            .putExtra(EXTRA_PLACE_NAME, place.name)
+            .putExtra(EXTRA_LATITUDE, place.point.latitude)
+            .putExtra(EXTRA_LONGITUDE, place.point.longitude)
+        setResult(RESULT_OK, attachment)
+        finish()
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == SELECT_PLACE && resultCode == RESULT_OK && data != null) {
+            setResult(RESULT_OK, data)
+            finish()
+        }
     }
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
@@ -180,6 +212,7 @@ class MapActivity : PosaActivity() {
     }
 
     companion object {
+        private const val SELECT_PLACE = 1
         internal const val EXTRA_DOWNLOADED = "downloaded_area"
         internal const val EXTRA_PLACE_NAME = "place_name"
         internal const val EXTRA_LATITUDE = "place_latitude"
