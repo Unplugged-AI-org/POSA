@@ -264,6 +264,15 @@ class MapTrackingService : Service() {
         private fun hasLocationPermission(context: Context) =
             context.checkSelfPermission(ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
 
+        /** Main-thread snapshot for one search. Reading the origin never starts a tracking session. */
+        internal fun freshLocation(context: Context): Location? {
+            if (!state.active || state.unavailable || !hasLocationPermission(context) ||
+                context.getSystemService(LocationManager::class.java)?.isLocationEnabled != true) return null
+            val fix = state.location ?: return null
+            if (!isRecentMapFix(fix.elapsedRealtimeNanos, SystemClock.elapsedRealtimeNanos())) return null
+            return Location(fix)
+        }
+
         /** Call only from the visible Map. All service state and observers run on the main looper. */
         internal fun start(context: Context): Boolean {
             if (starting || (state.active && !state.unavailable)) return true

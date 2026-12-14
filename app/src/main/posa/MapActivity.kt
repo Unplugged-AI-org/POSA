@@ -14,7 +14,6 @@ import org.mapsforge.map.android.graphics.AndroidGraphicFactory
 import org.mapsforge.map.android.util.AndroidUtil
 import org.mapsforge.map.android.view.MapView
 import org.mapsforge.map.layer.cache.InMemoryTileCache
-import org.mapsforge.map.reader.MapFile
 import org.mapsforge.map.rendertheme.internal.MapsforgeThemes
 import java.io.File
 import java.nio.file.Files
@@ -30,7 +29,13 @@ class MapActivity : PosaActivity() {
     private var location: MapLocation? = null
     private var started = false
     private var stopWatchingPack: (() -> Unit)? = null
+    private val states by lazy { StatePackStore.get(this) }
+    private val city by lazy { MapPackStore.get(this) }
+    private val allAreas by lazy { intent.getBooleanExtra(EXTRA_ALL_AREAS, false) }
+    private var stopWatchingStates: (() -> Unit)? = null
+    private lateinit var installed: List<StatePack>
     private val downloaded by lazy { intent.getBooleanExtra(EXTRA_DOWNLOADED, false) }
+    private val stateCode by lazy { intent.getStringExtra(EXTRA_STATE_CODE) }
     private val selectedPlace by lazy {
         intent.getStringExtra(EXTRA_PLACE_NAME)?.let {
             Waypoint(it, LatLong(intent.getDoubleExtra(EXTRA_LATITUDE, 0.0), intent.getDoubleExtra(EXTRA_LONGITUDE, 0.0)))
@@ -55,48 +60,92 @@ class MapActivity : PosaActivity() {
         setContentView(R.layout.offline_map)
         applyInsets(findViewById(R.id.page))
         findViewById<Button>(R.id.back).setOnClickListener { finish() }
-        findViewById<Button>(R.id.map_areas).apply {
-            visibility = if (downloaded) View.GONE else View.VISIBLE
-            setOnClickListener { startActivityForResult(Intent(this@MapActivity, MapAreasActivity::class.java), SELECT_PLACE) }
+        installed = states.installedPacks()
+        findViewById<Button>(R.id.map_areas).setOnClickListener { openAreas() }
+        val focus = states.pack(stateCode)
+        val title = when {
+            focus != null -> focus.name
+            downloaded && !allAreas -> MapPackStore.TITLE
+            installed.isNotEmpty() -> getString(R.string.offline_maps_heading)
+            allAreas -> MapPackStore.TITLE
+            else -> getString(R.string.map_title)
         }
-        if (downloaded) findViewById<TextView>(R.id.map_heading).text = MapPackStore.TITLE
+        findViewById<TextView>(R.id.map_heading).text = title
         findViewById<Button>(R.id.map_attribution).setOnClickListener {
-            val notice = if (downloaded) getString(R.string.pack_attribution, MapPackStore.TITLE, MapPackStore.VERSION)
-                else assets.open("notices/PENNSYLVANIA-MAP.txt").bufferedReader().use { it.readText() }
-            AlertDialog.Builder(this).setTitle(R.string.map_notice).setMessage(notice)
+            val notices = buildList {
+                if (installed.isNotEmpty()) {
+                    add(getString(R.string.state_map_source))
+                    add(installed.joinToString("\n") { "${it.name} · ${it.version}" })
+                }
+                if (downloaded && city.state.status == PackStatus.READY) {
+                    add(getString(R.string.pack_attribution, MapPackStore.TITLE, MapPackStore.VERSION))
+                }
+                if (!downloaded && installed.none { it.code == BUNDLED_REGION }) {
+                    add(assets.open("notices/PENNSYLVANIA-MAP.txt").bufferedReader().use { it.readText() })
+                }
+            }
+            AlertDialog.Builder(this).setTitle(R.string.map_notice).setMessage(notices.joinToString("\n\n"))
                 .setPositiveButton(android.R.string.ok, null).show()
         }
-        if (savedInstanceState != null) {
+        if (savedInstanceState?.containsKey("zoom") == true) {
             center = LatLong(savedInstanceState.getDouble("latitude"), savedInstanceState.getDouble("longitude"))
             zoom = savedInstanceState.getByte("zoom")
         }
-        if (downloaded) {
-            val store = MapPackStore.get(this)
-            stopWatchingPack = store.observe { state ->
+        if (stateCode != null && focus !in installed) {
+            findViewById<TextView>(R.id.map_status).setText(R.string.state_map_missing)
+        } else if (downloaded && stateCode == null && (!allAreas || installed.isEmpty())) {
+            // A city-only map can reopen before its asynchronous startup check finishes.
+            stopWatchingPack = city.observe { state ->
                 if (loading == null && !isFinishing && !isDestroyed) {
-                    if (state.status == PackStatus.READY) loadMap(savedInstanceState) { store.mapFile }
+                    if (state.status == PackStatus.READY) loadMap(savedInstanceState)
                     else findViewById<TextView>(R.id.map_status).setText(R.string.pack_map_failed)
                 }
             }
         } else {
-            loadMap(savedInstanceState) { cachedMap(applicationContext) }
+            loadMap(savedInstanceState)
         }
     }
 
-    private fun loadMap(savedInstanceState: Bundle?, file: () -> File) {
+    private fun openAreas() {
+        val point = mapView?.model?.mapViewPosition?.center
+        val target = Intent(this, MapAreasActivity::class.java).putExtra(EXTRA_STATE_CODE, stateCode)
+            .putExtra(EXTRA_DOWNLOADED, downloaded && !allAreas)
+        if (point != null) {
+            target.putExtra(EXTRA_CENTER_LATITUDE, point.latitude)
+                .putExtra(EXTRA_CENTER_LONGITUDE, point.longitude)
+        }
+        if (callingActivity?.className == MapAreasActivity::class.java.name) {
+            // Keep the query and filters on the existing screen, even after several pans.
+            setResult(RESULT_CENTER, target)
+            finish()
+        } else {
+            startActivityForResult(target, SELECT_PLACE)
+        }
+    }
+
+    private fun loadMap(savedInstanceState: Bundle?) {
+        val sources = installed.associate { it.code to states.mapFiles(it.code) }.toMutableMap()
+        // Prefer a single statewide render source when Pennsylvania is installed.
+        // Downtown place search remains available through its own index.
+        if (downloaded && BUNDLED_REGION !in sources && city.state.status == PackStatus.READY) {
+            sources[CITY_REGION] = listOf(city.mapFile)
+        }
         findViewById<TextView>(R.id.map_status).setText(R.string.map_loading)
         loading = mapWorker.submit {
-            val data = try {
-                MapFile(file())
+            val offline = try {
+                if (!downloaded && BUNDLED_REGION !in sources) {
+                    sources[BUNDLED_REGION] = listOf(cachedMap(applicationContext))
+                }
+                openRegionMaps(sources)
             } catch (failure: Exception) {
                 Log.e("POSA", "Offline map could not be opened", failure)
                 null
             }
             runOnUiThread {
                 if (isFinishing || isDestroyed) {
-                    data?.close()
-                } else if (data != null) {
-                    displayMap(data, savedInstanceState)
+                    offline?.data?.close()
+                } else if (offline != null) {
+                    displayMap(offline, savedInstanceState)
                 } else {
                     findViewById<TextView>(R.id.map_status).setText(if (downloaded) R.string.pack_map_failed else R.string.map_failed)
                 }
@@ -104,17 +153,46 @@ class MapActivity : PosaActivity() {
         }
     }
 
-    private fun displayMap(data: MapFile, savedInstanceState: Bundle?) {
+    private fun displayMap(offline: OfflineMap, savedInstanceState: Bundle?) {
+        val data = offline.data
+        val regionNames = offline.regions.keys.map { if (it == CITY_REGION) MapPackStore.TITLE else it }.sorted()
+        findViewById<TextView>(R.id.map_coverage).apply {
+            visibility = if (regionNames.size > 1) View.VISIBLE else View.GONE
+            text = regionNames.joinToString(" · ")
+        }
         AndroidGraphicFactory.createInstance(applicationContext)
         val map = MapView(this)
         mapView = map
         val position = map.model.mapViewPosition
         position.mapLimit = data.boundingBox()
-        map.setZoomLevelMin(6)
+        val container = findViewById<FrameLayout>(R.id.map_container)
+        map.setZoomLevelMin(if (installed.isNotEmpty()) 1 else 6)
         map.setZoomLevelMax(20)
-        if (downloaded && savedInstanceState == null) {
-            center = selectedPlace?.point ?: data.boundingBox().centerPoint
-            zoom = 17
+        val metrics = resources.displayMetrics
+        val width = container.width.takeIf { it > 0 } ?: metrics.widthPixels
+        val height = container.height.takeIf { it > 0 } ?: metrics.heightPixels / 2
+        val display = map.model.displayModel
+        // The packs start showing highways at zoom 6. On dense screens, a slightly
+        // smaller tile can fit the same extent without dropping that detail level.
+        if (installed.isNotEmpty() && stateCode == null && (!downloaded || allAreas) &&
+            stateViewport(null, data.boundingBox(), width, height, display.tileSize).zoomLevel < 6 &&
+            stateViewport(null, data.boundingBox(), width, height, display.tileSize * 3 / 4).zoomLevel >= 6
+        ) {
+            display.userScaleFactor = 0.75f
+        }
+        if (savedInstanceState?.containsKey("zoom") != true || !data.boundingBox().contains(center)) {
+            val place = selectedPlace
+            val cityFocus = downloaded && stateCode == null && !allAreas
+            if (place != null || cityFocus || (allAreas && installed.isEmpty())) {
+                center = place?.point ?: offline.regions[CITY_REGION]?.centerPoint ?: center
+                zoom = 17
+            } else if (installed.isNotEmpty()) {
+                val code = stateCode ?: offline.regions.keys.singleOrNull()
+                val bounds = offline.regions[code] ?: data.boundingBox()
+                val view = stateViewport(code, bounds, width, height, display.tileSize)
+                center = view.latLong
+                zoom = view.zoomLevel
+            }
         }
         map.setCenter(center)
         position.setZoomLevel(zoom, false)
@@ -128,10 +206,18 @@ class MapActivity : PosaActivity() {
             this, map.model.displayModel.tileSize, map.model.frameBufferModel.overdrawFactor, 1f,
         )
         map.addLayer(AndroidUtil.createTileRendererLayer(InMemoryTileCache(cacheSize), position, data, MapsforgeThemes.DEFAULT))
+        if (installed.isNotEmpty()) {
+            // Distant downloads can fit together only below the road-detail zoom.
+            map.addLayer(WaypointLayer(metrics, maxZoom = 5) { false }.also { labels ->
+                labels.waypoints = offline.regions.map { (code, bounds) -> Waypoint(code, bounds.centerPoint) }
+            })
+        }
         findViewById<TextView>(R.id.map_status).visibility = View.GONE
-        findViewById<FrameLayout>(R.id.map_container).addView(map, 0)
-        waypoints = MapWaypoints(this, map, mapWorker) { location?.browseMap() }.also {
-            it.open(savedInstanceState) { !downloaded && location?.canShowInitialWaypoint != false }
+        container.addView(map, 0)
+        waypoints = MapWaypoints(this, map, mapWorker, { offline.covers(it.latitude, it.longitude) }) {
+            location?.browseMap()
+        }.also {
+            it.open(savedInstanceState) { !downloaded && installed.isEmpty() && location?.canShowInitialWaypoint != false }
         }
         selectedPlace?.let { place ->
             map.addLayer(WaypointLayer(resources.displayMetrics) { false }.also { it.waypoints = listOf(place) })
@@ -145,14 +231,17 @@ class MapActivity : PosaActivity() {
                 setOnClickListener { askAboutPlace(place) }
             }
         }
-        val followCamera = savedInstanceState?.getBoolean("follow_camera", selectedPlace == null) ?: (selectedPlace == null)
-        location = MapLocation(this, map, followCamera, newMapEntry = savedInstanceState == null) { waypoints?.selecting != true }
+        // An explicit region, overview or search result stays in view until the user recenters.
+        val followCamera = savedInstanceState?.getBoolean("follow_camera", !downloaded) ?: !downloaded
+        location = MapLocation(this, map, followCamera, newMapEntry = savedInstanceState == null,
+            covers = offline::covers) { waypoints?.selecting != true }
         if (started) location?.start()
     }
 
     private fun askAboutPlace(place: Waypoint) {
         val attachment = Intent()
             .putExtra(EXTRA_DOWNLOADED, downloaded)
+            .putExtra(EXTRA_STATE_CODE, stateCode)
             .putExtra(EXTRA_PLACE_NAME, place.name)
             .putExtra(EXTRA_LATITUDE, place.point.latitude)
             .putExtra(EXTRA_LONGITUDE, place.point.longitude)
@@ -170,14 +259,22 @@ class MapActivity : PosaActivity() {
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-        if (requestCode == MapLocation.PERMISSION_REQUEST || requestCode == MapLocation.NOTIFICATION_REQUEST) {
-            location?.refresh()
+        when (requestCode) {
+            MapLocation.PERMISSION_REQUEST -> location?.onPermissionResult(grantResults.isNotEmpty())
+            MapLocation.NOTIFICATION_REQUEST -> location?.refresh()
         }
     }
 
     override fun onStart() {
         super.onStart()
         started = true
+        if (isFinishing) return
+        stopWatchingStates = states.observe {
+            if (started && !isFinishing && installed != states.installedPacks()) {
+                stopWatchingStates?.invoke()
+                recreate()
+            }
+        }
         location?.start()
     }
 
@@ -188,6 +285,8 @@ class MapActivity : PosaActivity() {
 
     override fun onStop() {
         started = false
+        stopWatchingStates?.invoke()
+        stopWatchingStates = null
         location?.stop()
         super.onStop()
     }
@@ -196,12 +295,12 @@ class MapActivity : PosaActivity() {
         super.onSaveInstanceState(outState)
         waypoints?.saveState(outState)
         location?.let { outState.putBoolean("follow_camera", it.followCamera) }
-        val position = mapView?.model?.mapViewPosition?.mapPosition
-        val mapCenter = position?.latLong ?: center
+        val position = mapView?.model?.mapViewPosition?.mapPosition ?: return
+        val mapCenter = position.latLong
         val savedCenter = location?.centerForSavedState(mapCenter) ?: mapCenter
         outState.putDouble("latitude", savedCenter.latitude)
         outState.putDouble("longitude", savedCenter.longitude)
-        outState.putByte("zoom", position?.zoomLevel ?: zoom)
+        outState.putByte("zoom", position.zoomLevel)
     }
 
     override fun onDestroy() {
@@ -213,7 +312,14 @@ class MapActivity : PosaActivity() {
 
     companion object {
         private const val SELECT_PLACE = 1
+        private const val BUNDLED_REGION = "PA"
+        private const val CITY_REGION = "pittsburgh"
+        internal const val RESULT_CENTER = RESULT_FIRST_USER
+        internal const val EXTRA_ALL_AREAS = "all_areas"
+        internal const val EXTRA_CENTER_LATITUDE = "map_center_latitude"
+        internal const val EXTRA_CENTER_LONGITUDE = "map_center_longitude"
         internal const val EXTRA_DOWNLOADED = "downloaded_area"
+        internal const val EXTRA_STATE_CODE = "state_code"
         internal const val EXTRA_PLACE_NAME = "place_name"
         internal const val EXTRA_LATITUDE = "place_latitude"
         internal const val EXTRA_LONGITUDE = "place_longitude"

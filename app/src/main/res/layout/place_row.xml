@@ -1,0 +1,40 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="60dp"
+    android:paddingVertical="10dp"
+    android:paddingHorizontal="4dp"
+    android:foreground="?android:attr/selectableItemBackground"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center_vertical">
+    <TextView
+        android:id="@+id/result_name"
+        style="@style/BodyText"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginEnd="8dp"
+        android:textColor="@color/ink" />
+    <TextView
+        android:id="@+id/result_area"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:minWidth="36dp"
+        android:maxWidth="90dp"
+        android:background="@drawable/field_kit_summary"
+        android:gravity="center"
+        android:paddingHorizontal="7dp"
+        android:paddingVertical="3dp"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        android:textColor="@color/forest" />
+    <TextView
+        android:id="@+id/result_distance"
+        style="@style/MapDetail"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:minWidth="66dp"
+        android:layout_marginStart="8dp"
+        android:gravity="end" />
+</LinearLayout>

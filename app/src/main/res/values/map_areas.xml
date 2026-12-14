@@ -1,0 +1,89 @@
+<resources>
+    <string name="choose_area">Download a map</string>
+    <string name="area_coverage">All 50 states, D.C. and Downtown Pittsburgh</string>
+    <string name="state_query_hint">State name or two-letter code</string>
+    <string name="state_no_results">No matching areas. Try a state name or its two-letter code.</string>
+    <string name="downloaded_count">%1$d</string>
+    <string name="area_ready">Ready offline</string>
+    <string name="area_downloading">Downloading</string>
+    <string name="area_interrupted">Incomplete</string>
+    <string name="all_place_hint">Search for a place</string>
+    <string name="search_pittsburgh">Pittsburgh</string>
+    <string name="search_from">Search from</string>
+    <string name="set_search_origin">Set center</string>
+    <string name="search_map_center">Map center</string>
+    <string name="search_move_center">Set center on map</string>
+    <string name="search_origin_instructions">Move the map to the point you want to search around, then tap Offline Maps.</string>
+    <string name="search_no_fix">No recent location. Tap My location on the map or use the map center.</string>
+    <string name="search_needs_center">Choose a search center or select All distances.</string>
+    <string name="search_distance_title">Search radius</string>
+    <string name="search_any_distance">All distances</string>
+    <plurals name="search_distance_limit">
+        <item quantity="one">%1$d mile</item>
+        <item quantity="other">%1$d miles</item>
+    </plurals>
+    <string name="search_place_distance">%1$.1f mi</string>
+    <string name="search_place_near">&lt;0.1 mi</string>
+    <string name="search_all_running">Searching downloaded areas…</string>
+    <string name="search_all_failed">Couldn’t search the downloaded areas. Check the downloads and try again.</string>
+    <string name="search_all_empty">No matching places in your downloads.</string>
+    <plurals name="search_radius_empty">
+        <item quantity="one">No matches within %1$d mile. Try a wider radius.</item>
+        <item quantity="other">No matches within %1$d miles. Try a wider radius.</item>
+    </plurals>
+    <plurals name="search_nearest_limit">
+        <item quantity="one">Showing the nearest %1$d match</item>
+        <item quantity="other">Showing the nearest %1$d matches</item>
+    </plurals>
+    <plurals name="search_limit">
+        <item quantity="one">Showing the first %1$d match</item>
+        <item quantity="other">Showing the first %1$d matches</item>
+    </plurals>
+    <string name="remove_area">Remove download</string>
+    <string name="remove_area_title">Remove the %1$s download?</string>
+    <string name="remove_area_message">This deletes the downloaded map files from this phone. Your saved waypoints will stay.</string>
+    <string name="remove_area_confirm">Remove</string>
+    <string name="download_first_map">Download your first map</string>
+    <string name="download_another_map">Download another map</string>
+    <string name="first_map_title">Take maps offline</string>
+    <string name="first_map_description">Pennsylvania’s map is included. Download an area to search for places offline.</string>
+    <string name="downloaded_maps">Downloaded maps</string>
+    <string name="used_space">%1$s used</string>
+    <string name="download_size">%1$s download</string>
+    <string name="clear_place_query">Clear search</string>
+    <string name="close_map_details">Close map details</string>
+    <string name="manage_transfer">Manage %1$s download</string>
+
+    <color name="map_secondary">#536359</color>
+    <color name="map_rule">#DADFD5</color>
+    <color name="map_remove">#9A352B</color>
+
+    <style name="MapIconButton" parent="@android:style/Widget.Material.ImageButton">
+        <item name="android:layout_width">48dp</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:background">?android:attr/selectableItemBackgroundBorderless</item>
+        <item name="android:padding">10dp</item>
+        <item name="android:scaleType">center</item>
+    </style>
+    <style name="AreaMenuButton" parent="TextButton">
+        <item name="android:drawableEnd">@drawable/ic_map_down</item>
+        <item name="android:drawablePadding">6dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingHorizontal">8dp</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">@color/forest</item>
+    </style>
+    <style name="MapAction" parent="PrimaryButton">
+        <item name="android:background">@drawable/map_action</item>
+        <item name="android:elevation">0dp</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:textColor">@android:color/white</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:paddingHorizontal">16dp</item>
+        <item name="android:paddingVertical">12dp</item>
+    </style>
+    <style name="MapDetail" parent="BodyText">
+        <item name="android:textColor">@color/map_secondary</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+</resources>

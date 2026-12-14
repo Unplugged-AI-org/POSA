@@ -7,101 +7,229 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:paddingHorizontal="16dp"
-        android:paddingBottom="16dp"
+        android:paddingHorizontal="20dp"
+        android:paddingBottom="20dp"
         android:focusableInTouchMode="true">
-        <Button
-            android:id="@+id/back"
-            style="@style/TextButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/back" />
-        <TextView
-            style="@style/PageTitle"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/map_areas" />
-        <TextView
-            android:id="@+id/pack_title"
-            style="@style/SectionTitle"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp" />
-        <TextView
-            android:id="@+id/pack_version"
-            style="@style/BodyText"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
-        <TextView
-            android:id="@+id/pack_status"
-            style="@style/BodyText"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:accessibilityLiveRegion="polite" />
-        <ProgressBar
-            android:id="@+id/pack_progress"
-            style="?android:attr/progressBarStyleHorizontal"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginVertical="6dp"
-            android:contentDescription="@string/download_progress"
-            android:max="100"
-            android:visibility="gone" />
-        <Button
-            android:id="@+id/pack_action"
-            style="@style/PrimaryButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:enabled="false"
-            android:text="@string/download_area" />
-        <Button
-            android:id="@+id/open_pack_map"
-            style="@style/TextButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:enabled="false"
-            android:text="@string/open_pack_map" />
+            android:layout_marginStart="-12dp"
+            android:layout_marginVertical="8dp"
+            android:gravity="center_vertical">
+            <ImageButton
+                android:id="@+id/back"
+                style="@style/MapIconButton"
+                android:src="@drawable/ic_back_map"
+                android:contentDescription="@string/back" />
+            <TextView
+                style="@style/PageTitle"
+                android:textColor="@color/ink"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="4dp"
+                android:textSize="26sp"
+                android:text="@string/map_areas" />
+        </LinearLayout>
         <LinearLayout
             android:id="@+id/place_search_panel"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
             android:orientation="vertical"
             android:visibility="gone">
-            <TextView
-                style="@style/SectionTitle"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:labelFor="@id/place_query"
-                android:text="@string/offline_place_search" />
-            <EditText
-                android:id="@+id/place_query"
+                android:minHeight="54dp"
+                android:gravity="center_vertical"
+                android:addStatesFromChildren="true"
+                android:background="@drawable/map_search_field">
+                <ImageButton
+                    android:id="@+id/place_search"
+                    style="@style/MapIconButton"
+                    android:contentDescription="@string/search_places"
+                    android:src="@drawable/ic_search_map" />
+                <EditText
+                    android:id="@+id/place_query"
+                    style="@style/BodyText"
+                    android:textColor="@color/ink"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="@null"
+                    android:paddingVertical="10dp"
+                    android:paddingStart="0dp"
+                    android:paddingEnd="6dp"
+                    android:minHeight="48dp"
+                    android:hint="@string/all_place_hint"
+                    android:textColorHint="@color/map_secondary"
+                    android:imeOptions="actionSearch"
+                    android:importantForAutofill="no"
+                    android:inputType="textNoSuggestions"
+                    android:saveEnabled="false"
+                    android:maxLength="128"
+                    android:singleLine="true" />
+                <ImageButton
+                    android:id="@+id/clear_search"
+                    style="@style/MapIconButton"
+                    android:contentDescription="@string/clear_place_query"
+                    android:src="@drawable/ic_clear_map"
+                    android:visibility="gone" />
+            </LinearLayout>
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:minHeight="48dp"
-                android:imeOptions="actionSearch"
-                android:inputType="text"
-                android:maxLength="160"
-                android:singleLine="true" />
-            <Button
-                android:id="@+id/place_search"
-                style="@style/PrimaryButton"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/search_places" />
+                android:layout_marginVertical="6dp"
+                android:gravity="center_vertical">
+                <Button
+                    android:id="@+id/search_origin"
+                    style="@style/AreaMenuButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:drawableStart="@drawable/ic_map_pin" />
+                <View
+                    android:layout_width="1dp"
+                    android:layout_height="20dp"
+                    android:background="@color/map_rule" />
+                <Button
+                    android:id="@+id/search_radius"
+                    style="@style/AreaMenuButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1" />
+            </LinearLayout>
             <TextView
                 android:id="@+id/place_status"
-                style="@style/BodyText"
+                style="@style/MapDetail"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
                 android:accessibilityLiveRegion="polite"
                 android:visibility="gone" />
             <LinearLayout
                 android:id="@+id/place_results"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:divider="@drawable/map_row_divider"
+                android:showDividers="middle"
                 android:orientation="vertical" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/map_library"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+            <Button
+                android:id="@+id/open_all_maps"
+                style="@style/MapAction"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="24dp"
+                android:text="@string/open_map" />
+            <LinearLayout
+                android:id="@+id/map_transfers"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+            <LinearLayout
+                android:id="@+id/empty_maps"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="52dp"
+                android:layout_marginBottom="22dp"
+                android:gravity="center"
+                android:orientation="vertical">
+                <ImageView
+                    android:layout_width="80dp"
+                    android:layout_height="80dp"
+                    android:background="@drawable/field_kit_summary"
+                    android:padding="20dp"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_map_folded" />
+                <TextView
+                    style="@style/SectionTitle"
+                    android:textColor="@color/ink"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:gravity="center"
+                    android:text="@string/first_map_title" />
+                <TextView
+                    style="@style/BodyText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="8dp"
+                    android:layout_marginTop="8dp"
+                    android:gravity="center"
+                    android:textColor="@color/map_secondary"
+                    android:text="@string/first_map_description" />
+            </LinearLayout>
+            <Button
+                android:id="@+id/first_download"
+                style="@style/MapAction"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/download_first_map" />
+            <LinearLayout
+                android:id="@+id/downloaded_section"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="10dp"
+                    android:gravity="center_vertical">
+                    <TextView
+                        style="@style/SectionTitle"
+                        android:textColor="@color/ink"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textSize="19sp"
+                        android:text="@string/downloaded_maps" />
+                    <TextView
+                        android:id="@+id/download_count"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:minWidth="26dp"
+                        android:minHeight="26dp"
+                        android:paddingHorizontal="7dp"
+                        android:gravity="center"
+                        android:background="@drawable/field_kit_summary"
+                        android:textColor="@color/forest"
+                        android:textStyle="bold"
+                        android:textSize="14sp" />
+                    <TextView
+                        android:id="@+id/storage_total"
+                        style="@style/MapDetail"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="end"
+                        android:textSize="14sp" />
+                </LinearLayout>
+                <LinearLayout
+                    android:id="@+id/downloaded_list"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:divider="@drawable/map_row_divider"
+                    android:showDividers="beginning|middle|end"
+                    android:orientation="vertical" />
+            </LinearLayout>
+            <Button
+                android:id="@+id/choose_area"
+                style="@style/TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="12dp"
+                android:drawablePadding="8dp"
+                android:drawableStart="@drawable/ic_map_add"
+                android:textSize="16sp"
+                android:text="@string/download_another_map" />
         </LinearLayout>
     </LinearLayout>
 </ScrollView>

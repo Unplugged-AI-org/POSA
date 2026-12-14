@@ -1,5 +1,11 @@
 <resources>
     <string name="map_recenter">Recenter</string>
+    <string name="map_permission_title">Location access is off</string>
+    <string name="map_permission_help_button">Location help</string>
+    <string name="map_permission_help">To show your position, open Permissions → Location and allow access while using POSA. You can still browse the map without location.</string>
+    <string name="map_location_title">Device location is off</string>
+    <string name="map_location_help">Turn on Location in Android settings, then return to the map to see your position.</string>
+    <string name="map_open_settings">Open settings</string>
     <string name="map_tracking_permission_note">If you allow location, tracking continues after you leave Map.</string>
     <string name="map_tracking_notification">Tracking continues when you leave Map. Stop it from the tracking notification.</string>
     <string name="map_tracking_no_notification">Tracking continues when you leave Map.</string>

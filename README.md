@@ -1,10 +1,26 @@
 # POSA
 
-Portable Offline Survival Assistant (POSA) is a free, open-source Android app from Unplugged AI for hikers and campers. Save a trip checklist in Field Kit, find your location on a statewide Pennsylvania map, mark waypoints, and search 808 field-guide cards offline. An optional download adds place search in downtown Pittsburgh.
+Portable Offline Survival Assistant (POSA) is a free, open-source Android app from Unplugged AI for hikers and campers. Save a trip checklist in Field Kit, find your location, mark waypoints and search 808 field-guide cards offline. Pennsylvania comes with the app.
+
+**Day 14 · Offline Maps.** Download any combination of the 50 U.S. states and D.C. Browse them together and search all downloads by name or distance. [Download a state map](#download-a-state-map) · [Pixel 7 walkthrough](benchmark/offline-map-pixel-7/day-14/layout/README.md) · [Build and install](#build-and-install)
 
 **Day 13 · Signed Android release candidate.** We installed `0.1.0-preview.12` (20) locally on a Pixel 7. In airplane mode with Wi-Fi off, we opened the full **Build A Kit** source and returned from Ask to the selected place and checklist. Google Play closed testing is on hold while we complete developer registration. [Release record](release/day-13.md) · [Review the tester instructions](release/day-13.md#closed-test-instructions)
 
-For a ready-to-install APK, the latest GitHub release is Day 10. [Download the Day 10 APK](https://github.com/Unplugged-AI-org/POSA/releases/download/v0.1.0-preview.10/posa-0.1.0-preview.10-debug.apk) · [Day 10 release notes and checksum](https://github.com/Unplugged-AI-org/POSA/releases/tag/v0.1.0-preview.10)
+The signed Day 13 candidate and the public [Day 10 APK](https://github.com/Unplugged-AI-org/POSA/releases/download/v0.1.0-preview.10/posa-0.1.0-preview.10-debug.apk) predate state downloads. [Day 10 release notes and checksum](https://github.com/Unplugged-AI-org/POSA/releases/tag/v0.1.0-preview.10)
+
+## Download a state map
+
+1. While connected, tap **Open Map → Offline Maps** or **Find on map** in Ask.
+2. Tap **Download your first map** or **Download another map**. Search by state name or two-letter code. Select an area, check its size and tap **Download map**. Allow about twice the listed size during installation. You can pause and use **Retry download** to continue.
+3. Once the area appears under **Downloaded maps**, tap **Open Map** to see all downloads together. To center on one area, tap its name and choose **View map**. Pan across borders without switching maps.
+
+**Find a place.** Type into the search bar. Results replace the download list as you type and include every ready area, even during another download. Tap a result for its marker and coordinates. Tap **×** to restore your downloads. The bundled Pennsylvania map needs the Pennsylvania download for statewide place search.
+
+**Search nearby.** Keep **All distances** or choose **5, 20, 50, 100 or 500 miles**. Distances are straight-line miles from a recent location fix or the map center. To pick a center, use the menu beside the pin, choose **Set center on map**, pan and tap **Offline Maps**. You can also open a result and tap **Offline Maps** to search around it. With a center, the list shows up to 30 nearest matches. Without one, **All distances** puts exact names first.
+
+**Manage storage.** The download list shows the total space used by installed maps and place indexes. Tap an area to see its size and version or choose **Remove download**. Removal asks for confirmation and keeps saved waypoints and other downloads.
+
+The app includes a [versioned catalog](app/src/main/assets/maps/states.json). It fetches only the areas you select from the [POSA map library](https://unpluggedai.io/posa/data). Each state ZIP and its map files and place index are checked against SHA-256 digests. The map and place data can come from different dates.
 
 ## Try Day 12 on Android
 
@@ -27,8 +43,8 @@ On an offline Pixel 7, we installed Day 8 over Day 7. The edited task, both head
 
 ## Offline map and field guide
 
-- **Find your location.** Turn on Android Location, tap **Open Map**, and allow location while using the app. A fresh position inside the open map appears as a blue marker. Outside coverage, Map shows the coordinates and keeps your current view. After stopping tracking, tap **My location** to start a new session. For offline GPS, allow precise access and try outdoors with a clear view of the sky.
-- **Find a place offline.** With Wi-Fi on, tap **Open Map → Map areas → Download area** for **Downtown Pittsburgh**. Wait for **Ready offline**. Turn on airplane mode, switch off Wi-Fi, and search for `Fort Pitt Museum`. Tap the result to see its marker. Broader searches display up to 30 places. The map and place index total 538 kB. If the transfer stops, reconnect and tap **Retry download**.
+- **Find your location.** Turn on Android Location, tap **Open Map**, and allow location while using the app. If you dismissed the prompt, tap **My location** to try again. If Android blocks the request, **Location help** explains how to grant access. A fresh position inside coverage appears as a blue marker. Outside coverage, Map shows the coordinates and keeps your current view. After stopping tracking, tap **My location** to start a new session. For offline GPS, allow precise access and try outdoors with a clear view of the sky.
+- **Find a place offline.** With Wi-Fi on, [download](#download-a-state-map) **Downtown Pittsburgh**. Turn on airplane mode, switch off Wi-Fi and search for `Fort Pitt Museum`. Tap the result to see its marker. The map and place index total 538 kB.
 - **Save a waypoint.** On the bundled Pennsylvania map, tap **Add waypoint**. Tap a spot, or pan and choose **Use map center**. Name it and tap **Save**. Reopen Map to see the marker and its entry under **Saved waypoints**. If you saved it on the downloaded map, reopen the statewide map to refresh that list. The statewide map works on first launch without a download or location permission. Opening it uses about 271 MB of additional storage for a local copy.
 - **Search the field guide.** From the welcome screen, tap **Open Ask** and search for `Where should I pitch camp tonight?`. Open **Choose and use a low-impact campsite** to read the card. To inspect a reviewed answer and its source passage, return to Ask and tap **Use emergency kit question → Answer → Show sources (1)**.
 
@@ -38,7 +54,7 @@ On a Pixel 7, we switched off Wi-Fi after the Pittsburgh map arrived and before 
 
 Use JDK 17 or 21, Python 3.9+, and the Android SDK with platform 36, Build Tools 35.0.0, and Platform Tools. Set `JAVA_HOME` and `ANDROID_HOME`.
 
-Clone the repository and select the source revision you want to build.
+For the current Offline Maps screen, use the checkout with `0.1.0-preview.14.2` (code 23) in [app/build.gradle.kts](app/build.gradle.kts). For an earlier build, clone the repository and select the corresponding revision.
 
 ```sh
 git clone https://github.com/Unplugged-AI-org/POSA.git
@@ -92,4 +108,4 @@ Check the reported SHA-256 certificate fingerprint against the upload certificat
 
 ## Licenses
 
-POSA code is licensed under Apache 2.0. The Pennsylvania map, Pittsburgh map, and place index use data © OpenStreetMap contributors under ODbL 1.0. The Mapsforge renderer uses LGPL v3 with upstream linking exceptions. [License](LICENSE) · [Project notice](NOTICE) · [Third-party notices](app/src/main/assets/notices) · [Pittsburgh data and redistribution terms](tools/map-packs/pittsburgh/README.md#source-and-redistribution)
+POSA code is licensed under Apache 2.0. The bundled map, downloadable maps and place indexes use data © OpenStreetMap contributors under ODbL 1.0. The Mapsforge renderer uses LGPL v3 with upstream linking exceptions. [License](LICENSE) · [Project notice](NOTICE) · [Third-party notices](app/src/main/assets/notices) · [State map release](https://github.com/Unplugged-AI/posa-data/releases/tag/v2026.08.07.1) · [Pittsburgh data and redistribution terms](tools/map-packs/pittsburgh/README.md#source-and-redistribution)

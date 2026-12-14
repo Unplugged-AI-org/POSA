@@ -1,0 +1,18 @@
+[OH, WV, PA] — one combined store, zoom 13
+  OH  Saint Clairsville (40.080627, -80.900092)  labeled POI found, 199 ways
+  OH  Bridgeport (40.069795, -80.740083)  labeled POI found, 504 ways
+  WV  Wheeling (40.063962, -80.720915)  labeled POI found, 1681 ways
+  WV  Triadelphia (40.052573, -80.628410)  labeled POI found, 246 ways
+  WV  Valley Grove (40.087573, -80.570351)  labeled POI found, 175 ways
+  PA  West Alexander (40.105073, -80.507847)  labeled POI found, 222 ways
+  PA  Claysville (40.117850, -80.410344)  labeled POI found, 134 ways
+  PA  Washington (40.170977, -80.245453)  labeled POI found, 1734 ways
+  PASS: 70 covered samples, 17 distinct tiles, all nonempty
+[CA, NV] — one combined store, zoom 13
+  CA  Meyers (38.856019, -120.012960)  labeled POI found, 387 ways
+  CA  South Lake Tahoe (38.931929, -119.978019)  labeled POI found, 631 ways
+  NV  Stateline (38.963067, -119.939946)  labeled POI found, 597 ways
+  NV  Zephyr Cove (39.006010, -119.947238)  labeled POI found, 410 ways
+  NV  Carson City (39.166326, -119.767037)  labeled POI found, 3893 ways
+  PASS: 37 covered samples, 14 distinct tiles, all nonempty
+PASS: 40, -100 is inside the five-region envelope but outside covered regions

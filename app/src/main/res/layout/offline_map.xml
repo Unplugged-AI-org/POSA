@@ -30,6 +30,19 @@
             android:text="@string/map_areas" />
     </LinearLayout>
     <TextView
+        android:id="@+id/map_coverage"
+        style="@style/BodyText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:textSize="14sp"
+        android:maxLines="2"
+        android:ellipsize="end"
+        android:textColor="@color/forest"
+        android:paddingHorizontal="16dp"
+        android:paddingBottom="6dp"
+        android:visibility="gone" />
+    <TextView
         android:id="@+id/map_place"
         style="@style/BodyText"
         android:layout_width="match_parent"
@@ -103,6 +116,13 @@
             android:paddingBottom="4dp"
             android:textSize="13sp"
             android:saveEnabled="false"
+            android:visibility="gone" />
+        <Button
+            android:id="@+id/location_help"
+            style="@style/TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/map_permission_help_button"
             android:visibility="gone" />
         <Button
             android:id="@+id/stop_tracking"

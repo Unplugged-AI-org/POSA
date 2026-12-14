@@ -39,6 +39,7 @@ class MapPackStore internal constructor(
         private set
 
     init {
+        val initial = state
         worker.execute {
             val restored = try {
                 inspectFiles()
@@ -46,7 +47,8 @@ class MapPackStore internal constructor(
                 PackState(PackStatus.INTERRUPTED, 0, total, "Could not open the saved area. Retry the download.")
             }
             synchronized(this) {
-                if (active == null && (state.status == PackStatus.NOT_INSTALLED || restored.status == PackStatus.READY)) {
+                // A removal queued during startup must supersede the earlier disk snapshot.
+                if (state === initial || (state.status == PackStatus.INTERRUPTED && restored.status == PackStatus.READY)) {
                     publish(restored)
                 }
             }
@@ -83,8 +85,26 @@ class MapPackStore internal constructor(
         publish(PackState(PackStatus.INTERRUPTED, request.verifiedBytes, total, "Download paused."))
     }
 
+    @Synchronized
+    fun remove() {
+        if (active != null || state.status == PackStatus.NOT_INSTALLED) return
+        val removed = PackState(PackStatus.NOT_INSTALLED, 0, total)
+        publish(removed)
+        // The same single worker finishes any cancelled transfer before removing its files.
+        worker.execute {
+            val readyRemoved = installed.deleteRecursively()
+            val stagingRemoved = staging.deleteRecursively()
+            if (!readyRemoved || !stagingRemoved) synchronized(this) {
+                if (state === removed) {
+                    publish(PackState(PackStatus.INTERRUPTED, 0, total, "Could not remove all files. Try again."))
+                }
+            }
+        }
+    }
+
     private fun install(request: Transfer) {
         try {
+            request.checkActive()
             val previous = inspectFiles()
             if (previous.status == PackStatus.READY) {
                 synchronized(this) {
