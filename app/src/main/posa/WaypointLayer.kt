@@ -14,6 +14,7 @@ import org.mapsforge.map.layer.Layer
 
 internal class WaypointLayer(
     metrics: DisplayMetrics,
+    private val maxZoom: Int = 20,
     private val onSelect: (LatLong) -> Boolean,
 ) : Layer() {
     @Volatile var waypoints = emptyList<Waypoint>()
@@ -31,6 +32,7 @@ internal class WaypointLayer(
     }
 
     override fun draw(bounds: BoundingBox, zoom: Byte, canvas: Canvas, topLeft: Point, rotation: Rotation) {
+        if (zoom > maxZoom) return
         val mapSize = MercatorProjection.getMapSize(zoom, displayModel.tileSize)
         val target = AndroidGraphicFactory.getCanvas(canvas)
         for (waypoint in waypoints.asReversed()) {

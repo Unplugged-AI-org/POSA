@@ -24,8 +24,6 @@ class MapPoiSearchServiceTest {
 
     @Test
     fun searchesThePublishedIndexWithTheProductionSql() {
-        // Android's SQLite APIs are stubs in a local JVM test. Exercise the same
-        // bound SQL with Python's SQLite, already used by the project build.
         val check = """
             import sqlite3, sys
             from pathlib import Path
@@ -50,11 +48,76 @@ class MapPoiSearchServiceTest {
             assert not search("%' OR 1=1 --")
             assert not search('%')
         """.trimIndent()
-        val process = ProcessBuilder(
-            "python3", "-c", check, "../tools/map-packs/pittsburgh/pittsburgh.poi",
+        verifySql(
+            check, "../tools/map-packs/pittsburgh/pittsburgh.poi",
             MapPoiSearchService.normalizedQuery(" FORT PITT MUSEUM "), MapPoiSearchService.normalizedQuery("TÄKŌ"),
-        ).redirectErrorStream(true).start()
-        process.outputStream.bufferedWriter().use { it.write(MapPoiSearchService.searchSql) }
+        )
+    }
+
+    @Test
+    fun ranksStatewideMatchesBeforeLimitingAndIgnoresOtherTags() {
+        verifySql("""
+            import sqlite3, sys
+            db = sqlite3.connect(':memory:')
+            db.executescript('''
+                CREATE TABLE poi_data (id INTEGER PRIMARY KEY, data TEXT);
+                CREATE TABLE poi_index (id INTEGER PRIMARY KEY, lat REAL, lon REAL);
+                CREATE INDEX poi_index_idx_lon ON poi_index (lon);
+                CREATE INDEX poi_index_idx_lat ON poi_index (lat);
+            ''')
+            def place(i, name, lat, lon, extra=''):
+                tags = 'name=' + name + '\rnormalized_name=' + name.lower() + extra
+                db.execute('INSERT INTO poi_data VALUES (?, ?)', (i, tags))
+                db.execute('INSERT INTO poi_index VALUES (?, ?, ?)', (i, lat, lon))
+            for i in range(100):
+                place(i, 'East Dover ' + str(i), 39.1, -75.5)
+            place(100, 'Dover Public Library', 39.15892, -75.52269)
+            place(101, 'Dover', 39.16, -75.52)
+            place(102, 'Dover', 40.1, -75.52)
+            place(103, 'Museum', 39.15, -75.51, '\raddr:city=dover\rdescription=public library')
+            sql = sys.stdin.read()
+            def search(query):
+                return db.execute(sql, ('38.39', '39.84', '-75.79', '-74.95', query)).fetchall()
+            rows = search('dover')
+            assert len(rows) == 30 and rows[0][1:] == (39.16, -75.52)
+            assert rows[1][1:] == (39.15892, -75.52269)
+            assert search('public library') == [rows[1]]
+        """.trimIndent())
+    }
+
+    @Test
+    fun distancePagesKeepCandidatesBeyondTheFirstPageForEitherQueryPlan() {
+        val check = """
+            import sqlite3, sys
+            db = sqlite3.connect(':memory:')
+            db.executescript('''
+                CREATE TABLE poi_data (id INTEGER PRIMARY KEY, data TEXT);
+                CREATE TABLE poi_index (id INTEGER PRIMARY KEY, lat REAL, lon REAL);
+                CREATE INDEX poi_index_idx_lat ON poi_index (lat);
+                CREATE INDEX poi_index_idx_lon ON poi_index (lon);
+            ''')
+            page_size = int(sys.argv[1])
+            for i in range(page_size + 3):
+                db.execute('INSERT INTO poi_data VALUES (?, ?)', (i, 'name=Park\rnormalized_name=park'))
+                db.execute('INSERT INTO poi_index VALUES (?, ?, ?)',
+                           (i, 40.01 if i >= page_size else 40.1, -80.0 if i != page_size + 2 else -70.0))
+            args = ['39', '41', '-81', '-79', 'park']
+            for sql in sys.stdin.read().split(';'):
+                first = db.execute(sql, [*args, '-1']).fetchall()
+                assert len(first) == page_size
+                second = db.execute(sql, [*args, str(first[-1][3])]).fetchall()
+                assert [r[3] for r in second] == [page_size, page_size + 1]
+                assert all(r[1] < first[0][1] for r in second)
+        """.trimIndent()
+        val sql = listOf(false, true).joinToString(";") { MapPoiSearchService.distanceSql(it) }
+        verifySql(check, MapPoiSearchService.PAGE_SIZE.toString(), sql = sql)
+    }
+
+    // Android's SQLite APIs are stubs in a local JVM test. Exercise the same
+    // bound SQL with Python's SQLite, already used by the project build.
+    private fun verifySql(check: String, vararg arguments: String, sql: String = MapPoiSearchService.searchSql) {
+        val process = ProcessBuilder("python3", "-c", check, *arguments).redirectErrorStream(true).start()
+        process.outputStream.bufferedWriter().use { it.write(sql) }
         val output = process.inputStream.bufferedReader().use { it.readText() }
         assertEquals(output, 0, process.waitFor())
     }

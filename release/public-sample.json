@@ -1,6 +1,6 @@
 {
   "id": "posa-offline-ask",
-  "version": "2026-12-06.1",
+  "version": "2026-12-14.1",
   "catalog_version": "2026-11-14.1",
   "assets": [
     {
@@ -87,6 +87,15 @@
       "source": "https://huggingface.co/datasets/UnpluggedAI/posa-retrieval-bench/resolve/de3815091bb4b7dbe24e90808990f1a2e2e9f286/benchmark/retrieval/indexes/snowflake.npz",
       "bytes": 9271,
       "sha256": "2483414446d26f7e087d7d0c21fb1905152593c6c37aa1b11feb86e463e16f74"
+    },
+    {
+      "path": "maps/states.json",
+      "attribution": "POSA US Offline Data. © OpenStreetMap contributors, ODbL 1.0.",
+      "version": "2026-08-07.1",
+      "source": "https://raw.githubusercontent.com/Unplugged-AI/posa-data/main/catalog/v1.json",
+      "release": "https://github.com/Unplugged-AI/posa-data/releases/tag/v2026.08.07.1",
+      "bytes": 22303,
+      "sha256": "18cce289875a2e64076f97b2f03fbbd8bc43dcfa4a57cfbf440aa9ac93efca67"
     },
     {
       "path": "maps/pennsylvania.sha256",

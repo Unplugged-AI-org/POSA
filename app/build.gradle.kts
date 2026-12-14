@@ -52,8 +52,8 @@ android {
         applicationId = "ai.unplugged.posa"
         minSdk = 31
         targetSdk = 36
-        versionCode = 20
-        versionName = "0.1.0-preview.12"
+        versionCode = 23
+        versionName = "0.1.0-preview.14.2"
     }
 
     signingConfigs {
@@ -102,6 +102,7 @@ dependencies {
     implementation("org.mapsforge:mapsforge-themes:$mapsforgeVersion")
     add(runtimeArchive.name, "$onnxRuntime@aar")
     testImplementation("junit:junit:4.13.2")
+    testImplementation("org.json:json:20240303")
 }
 
 tasks.matching { it.name == "preReleaseBuild" }.configureEach {

@@ -1,0 +1,81 @@
+{
+  "date": "2026-12-14",
+  "device": "Pixel 7",
+  "android": 17,
+  "api": 37,
+  "package": "ai.unplugged.posa.debug",
+  "version": "0.1.0-preview.14-debug",
+  "code": 21,
+  "channel": "USB debug upgrade from 0.1.0-preview.12-debug (20)",
+  "apk_sha256": "9d883484eae0d17806175117bc287ab745f108a302b901c2f231678b61ec462d",
+  "catalog_version": "2026-08-07.1",
+  "catalog_sha256": "18cce289875a2e64076f97b2f03fbbd8bc43dcfa4a57cfbf440aa9ac93efca67",
+  "picker": {
+    "catalog_areas": 51,
+    "additional_area": "Downtown Pittsburgh",
+    "observed_rows": 52,
+    "missing": []
+  },
+  "delaware_saved_bytes_at_force_stop": 1880073,
+  "delaware_saved_bytes_after_restart": 1880073,
+  "alaska_bytes_at_pause": 392847360,
+  "alaska_bytes_after_retry_while_viewing_another_area": 434174528,
+  "checked_against_installed_manifests": {
+    "DE": {
+      "delaware.map": {
+        "sha256": "f9470e5136df8b61745161dbb9fd29cbcdcf36af2eb095c5c10e09bf766aaa79",
+        "bytes": 16952430
+      },
+      "delaware.poi": {
+        "sha256": "8caeaabb5beb5f780c4eaccb90d26f0ecd546c55de84b3dd554afe422dc2cf31",
+        "bytes": 4521984
+      }
+    },
+    "AK": {
+      "alaska-1.map": {
+        "sha256": "20ac3a104d5583d356bbe3fdbb6094d67d54b3d8208b1f742ef00555545a19f8",
+        "bytes": 617744343
+      },
+      "alaska-2.map": {
+        "sha256": "18aa70f4ef35b3c815ad48e75a7bc9964d4b88ab5f4554cc5d97145c1acac1d5",
+        "bytes": 604518364
+      },
+      "alaska.poi": {
+        "sha256": "28f2d2667c7e0d53fd94e31df0b794a9967b3beca710d5c0c5bc56874b72dbb1",
+        "bytes": 6950912
+      }
+    }
+  },
+  "offline_check": {
+    "airplane_mode": true,
+    "wifi": false,
+    "default_network": "none",
+    "maps_in_open_order": [
+      "Pennsylvania map",
+      "Delaware",
+      "Delaware",
+      "Delaware",
+      "Alaska",
+      "Alaska",
+      "Downtown Pittsburgh"
+    ],
+    "results": [
+      "Dover Public Library · 39.15892, -75.52269",
+      "Alaska State Museum · 58.29998, -134.41615",
+      "Fort Pitt Museum · 40.44068, -80.00966"
+    ],
+    "ask_return": "Dover Public Library · 39.15892, -75.52269",
+    "draft_preserved": true
+  },
+  "network_restored": true,
+  "removal_check": {
+    "removed": "AK",
+    "still_ready_after_restart": "DE"
+  },
+  "host_checks": {
+    "unit_tests_passed": 41,
+    "release_files_with_matching_url_size_and_digest": 51,
+    "maps_opened": 52,
+    "local_place_indexes_searched": 51
+  }
+}

@@ -1,10 +1,44 @@
 package ai.unplugged.posa
 
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class MapLocationTest {
+    @Test
+    fun dismissingFirstPromptStillAllowsManualRequest() {
+        fun action(event: LocationEvent, asked: Boolean) = locationAction(
+            event, permitted = false, locationEnabled = true, promptedBefore = asked, showRationale = false,
+        )
+        assertEquals(LocationAction.REQUEST, action(LocationEvent.REFRESH, asked = false))
+        assertEquals(LocationAction.WAIT, action(LocationEvent.REFRESH, asked = true))
+        assertEquals(LocationAction.REQUEST, action(LocationEvent.TAP, asked = true))
+    }
+
+    @Test
+    fun settingsAreOnlyOfferedAfterAnExplicitUnsuccessfulRequest() {
+        fun action(event: LocationEvent, rationale: Boolean) = locationAction(
+            event, permitted = false, locationEnabled = true, promptedBefore = true, showRationale = rationale,
+        )
+        assertEquals(LocationAction.WAIT, action(LocationEvent.TAP_RESULT, rationale = true))
+        assertEquals(LocationAction.REQUEST, action(LocationEvent.TAP, rationale = true))
+        assertEquals(LocationAction.OFFER_APP_SETTINGS, action(LocationEvent.TAP_RESULT, rationale = false))
+        assertEquals(LocationAction.WAIT, action(LocationEvent.REFRESH, rationale = false))
+    }
+
+    @Test
+    fun locationSwitchAndPermissionAreSeparate() {
+        fun action(event: LocationEvent, enabled: Boolean) = locationAction(
+            event, permitted = true, locationEnabled = enabled, promptedBefore = true, showRationale = false,
+        )
+        assertEquals(LocationAction.WAIT, action(LocationEvent.REFRESH, enabled = false))
+        assertEquals(LocationAction.OFFER_LOCATION_SETTINGS, action(LocationEvent.TAP, enabled = false))
+        assertEquals(LocationAction.OFFER_LOCATION_SETTINGS, action(LocationEvent.TAP_RESULT, enabled = false))
+        assertEquals(LocationAction.TRACK, action(LocationEvent.TAP_RESULT, enabled = true))
+        assertEquals(LocationAction.TRACK, action(LocationEvent.REFRESH, enabled = true))
+    }
+
     @Test
     fun acceptsOnlyFixesWithinTheLastThirtySeconds() {
         val now = 90_000_000_000L

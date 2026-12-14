@@ -20,6 +20,7 @@ internal class MapWaypoints(
     private val activity: MapActivity,
     private val map: MapView,
     private val worker: Executor,
+    private val covers: (LatLong) -> Boolean,
     private val browseMap: () -> Unit,
 ) {
     private val add = activity.findViewById<Button>(R.id.add_waypoint)
@@ -60,7 +61,7 @@ internal class MapWaypoints(
                     hint.visibility = View.VISIBLE
                     return@runOnUiThread
                 }
-                layer.waypoints = points.filter { map.model.mapViewPosition.mapLimit.contains(it.point) }
+                layer.waypoints = points.filter { covers(it.point) }
                 layer.requestRedraw()
                 if (state == null && centerOnNewest()) layer.waypoints.firstOrNull()?.let { map.setCenter(it.point) }
                 select(state?.getBoolean("waypoint_selecting") == true)
@@ -113,7 +114,7 @@ internal class MapWaypoints(
 
     private fun namePoint(point: LatLong, draft: String = "") {
         if (selected != null) return
-        if (!map.model.mapViewPosition.mapLimit.contains(point)) {
+        if (!covers(point)) {
             Toast.makeText(activity, R.string.waypoint_outside, Toast.LENGTH_SHORT).show()
             return
         }

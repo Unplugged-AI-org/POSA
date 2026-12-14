@@ -1,0 +1,150 @@
+{
+  "date": "2026-12-14",
+  "device": "Pixel 7",
+  "android": 17,
+  "api": 37,
+  "package": "ai.unplugged.posa.debug",
+  "catalog_version": "2026-08-07.1",
+  "catalog_sha256": "18cce289875a2e64076f97b2f03fbbd8bc43dcfa4a57cfbf440aa9ac93efca67",
+  "version": "0.1.0-preview.14.1-debug",
+  "code": 22,
+  "apk_sha256": "5c781ee0bc4f34c764f19a76204a96060adde8de13e5a38e2fde03f0dc743c39",
+  "checked_against_installed_manifests": {
+    "OH": {
+      "ohio.map": {
+        "sha256": "f50467fb4679056eb1d10057375d673a78cd71ddf81ca4d53e53c7c7424ee21a",
+        "bytes": 254835115
+      },
+      "ohio.poi": {
+        "sha256": "aa837b44e8b361cc1536a89d08b72ce4e3e111585d433a750a7b2c7bf3976b02",
+        "bytes": 56688640
+      }
+    },
+    "WV": {
+      "west-virginia.map": {
+        "sha256": "de684338c65c3dac49b31b6fa9f884493bfc45d7ca4fce353e29bdc9da0630b3",
+        "bytes": 92495279
+      },
+      "west-virginia.poi": {
+        "sha256": "30a5353180e90585f1982d4a66e8f83829ee082ee1a9051fe6b723f0bef7edb9",
+        "bytes": 9703424
+      }
+    },
+    "PA": {
+      "pennsylvania.map": {
+        "sha256": "547fdde77f9acdcfe5d5c6ec8107026157a1a9f543f51c9e1e1772bc29e93508",
+        "bytes": 258107649
+      },
+      "pennsylvania.poi": {
+        "sha256": "3ec9bcf8b014a2014fba1cd08c6471be9de97c5ff6bd5aeea89e0ed38a651c46",
+        "bytes": 63184896
+      }
+    },
+    "DE": {
+      "delaware.map": {
+        "sha256": "f9470e5136df8b61745161dbb9fd29cbcdcf36af2eb095c5c10e09bf766aaa79",
+        "bytes": 16952430
+      },
+      "delaware.poi": {
+        "sha256": "8caeaabb5beb5f780c4eaccb90d26f0ecd546c55de84b3dd554afe422dc2cf31",
+        "bytes": 4521984
+      }
+    }
+  },
+  "network_during_map_tests": {
+    "airplane": true,
+    "wifi": false,
+    "default": "none"
+  },
+  "map_coverage": "DE · OH · PA · WV",
+  "place_search_center": "Wheeling, WV · 40.06396, -80.72091",
+  "results_by_radius": {
+    "library": {
+      "20 miles": "11 matching places",
+      "5 miles": "2 matching places",
+      "50 miles": "Showing the nearest 30 matches",
+      "100 miles": "Showing the nearest 30 matches",
+      "500 miles": "Showing the nearest 30 matches",
+      "All distances": "Showing the nearest 30 matches"
+    },
+    "Bridge Park": {
+      "5 miles": "1 matching place"
+    },
+    "Dover Public Library": {
+      "5 miles": "No matches within 5 miles. Try a wider radius.",
+      "100 miles": "1 matching place",
+      "500 miles": "3 matching places",
+      "20 miles": "No matches within 20 miles. Try a wider radius."
+    }
+  },
+  "library_within_20_miles": [
+    "Ohio County Public Library · WV\n<0.1 mi · 40.06364, -80.71998",
+    "Benwood-Mcmechen Public Library · WV\n4.8 mi · 39.99421, -80.72997",
+    "St. Clairsville Public Library · OH\n9.6 mi · 40.08023, -80.90096",
+    "Belmont County Law Library · OH\n9.6 mi · 40.08090, -80.90120",
+    "Miracle Valley Regional Library System Headquarters · WV\n9.9 mi · 39.92114, -80.74413",
+    "Moundsville-Marshall County Public Library · WV\n10.0 mi · 39.92060, -80.74474",
+    "Eastern Campus Library · OH\n13.5 mi · 40.07335, -80.97588",
+    "Powhatan Point Public Library · OH\n14.5 mi · 39.86487, -80.80517",
+    "Brooke County Public Library · WV\n15.5 mi · 40.27269, -80.61309",
+    "Follansbee Public Library · WV\n19.3 mi · 40.32693, -80.59554",
+    "Avella Area Public Library · PA\n19.7 mi · 40.27212, -80.46477"
+  ],
+  "markers_opened": {
+    "Pennsylvania": "Avella Area Public Library · 40.27212, -80.46477",
+    "Ohio": "St. Clairsville Public Library · 40.08023, -80.90096",
+    "West Virginia": "Ohio County Public Library · 40.06364, -80.71998",
+    "Delaware": "Dover Public Library · 39.15892, -75.52269"
+  },
+  "location_test": [
+    {
+      "name": "location retry",
+      "prior_prompt": true,
+      "permission_granted": false,
+      "trial": 1,
+      "screen": "Android location permission"
+    },
+    {
+      "name": "permission dismissed",
+      "help": true,
+      "screen": "Map"
+    },
+    {
+      "name": "location retry",
+      "prior_prompt": true,
+      "permission_granted": false,
+      "trial": 2,
+      "screen": "Android location permission"
+    },
+    {
+      "name": "temporary location",
+      "permission": "Only this time",
+      "fresh_fix": true,
+      "recenter": true,
+      "stop_control": true
+    },
+    {
+      "name": "search origin",
+      "automatic": "My location",
+      "fix": true
+    },
+    {
+      "name": "tracking stopped",
+      "button": "My location"
+    },
+    {
+      "name": "after one time grant",
+      "location_granted": false
+    }
+  ],
+  "synthetic_map_tests": {
+    "OH_WV_PA": {
+      "points": 70,
+      "tiles": 17
+    },
+    "CA_NV": {
+      "points": 37,
+      "tiles": 14
+    }
+  }
+}

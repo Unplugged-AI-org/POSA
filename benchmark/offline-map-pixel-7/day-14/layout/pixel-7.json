@@ -1,0 +1,112 @@
+{
+  "date": "2026-12-14",
+  "device": "Pixel 7",
+  "android": 17,
+  "package": "ai.unplugged.posa.debug",
+  "version": "0.1.0-preview.14.2-debug",
+  "code": 23,
+  "apk_sha256": "2b3acdecac69b21cd79e50a501ef763d0b3a368d55c13cae25130b7b30abe330",
+  "library": {
+    "at": "2026-12-14T19:16:40.149063+00:00",
+    "name": "Offline Maps",
+    "count": 5,
+    "used": "757 MB used",
+    "radius": "All distances",
+    "airplane": true,
+    "wifi": false,
+    "default": "none"
+  },
+  "isolated_first_install": {
+    "DC": {
+      "district-of-columbia.map": {
+        "sha256": "f7243cf2bfbe120dd4354e255ed1ef9a57d83d7f2be9c852e46856ca4ff7b6d3",
+        "bytes": 12402004
+      },
+      "district-of-columbia.poi": {
+        "sha256": "122272f33f04c7b8e0d3db55264c399f87e1561a96f6e1fc3d4febc7be7bd069",
+        "bytes": 6791168
+      }
+    },
+    "removed": true
+  },
+  "offline_checks": [
+    {
+      "at": "2026-12-14T19:16:50.474896+00:00",
+      "name": "auto-search without Enter",
+      "found": "Wheeling, WV",
+      "airplane": true,
+      "wifi": false,
+      "default": "none"
+    },
+    {
+      "at": "2026-12-14T19:17:14.179121+00:00",
+      "name": "library search",
+      "radius": "20 miles",
+      "count": 11,
+      "origin": "Wheeling, WV",
+      "airplane": true,
+      "wifi": false,
+      "default": "none"
+    },
+    {
+      "at": "2026-12-14T19:17:18.338773+00:00",
+      "name": "verified results",
+      "rows": {
+        "Ohio County Public Library": "WV",
+        "Benwood-Mcmechen Public Library": "WV",
+        "St. Clairsville Public Library": "OH",
+        "Belmont County Law Library": "OH",
+        "Miracle Valley Regional Library System Headquarters": "WV",
+        "Moundsville-Marshall County Public Library": "WV",
+        "Eastern Campus Library": "OH",
+        "Powhatan Point Public Library": "OH",
+        "Brooke County Public Library": "WV",
+        "Follansbee Public Library": "WV",
+        "Avella Area Public Library": "PA"
+      },
+      "airplane": true,
+      "wifi": false,
+      "default": "none"
+    },
+    {
+      "at": "2026-12-14T19:17:26.878609+00:00",
+      "name": "cleared",
+      "library": true,
+      "airplane": true,
+      "wifi": false,
+      "default": "none"
+    },
+    {
+      "at": "2026-12-14T19:17:34.955033+00:00",
+      "name": "canceled removal",
+      "count": 5,
+      "airplane": true,
+      "wifi": false,
+      "default": "none"
+    },
+    {
+      "at": "2026-12-14T19:17:41.035025+00:00",
+      "name": "View map",
+      "state": "West Virginia",
+      "airplane": true,
+      "wifi": false,
+      "default": "none"
+    },
+    {
+      "at": "2026-12-14T19:17:53.463635+00:00",
+      "name": "picker",
+      "query": "PA",
+      "area": "Pennsylvania",
+      "airplane": true,
+      "wifi": false,
+      "default": "none"
+    }
+  ],
+  "network_after_tests": {
+    "at": "2026-12-14T19:17:56.572184+00:00",
+    "name": "network",
+    "airplane": false,
+    "wifi": true,
+    "default": "present"
+  }
+}

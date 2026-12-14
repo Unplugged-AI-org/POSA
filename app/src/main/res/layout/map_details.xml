@@ -1,0 +1,58 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="22dp"
+        android:background="@color/paper"
+        android:paddingTop="12dp"
+        android:paddingBottom="16dp"
+        android:orientation="vertical">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="-12dp"
+            android:gravity="center_vertical">
+            <TextView
+                android:id="@+id/pack_title"
+                style="@style/SectionTitle"
+                android:textColor="@color/ink"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1" />
+            <ImageButton
+                android:id="@+id/close_details"
+                style="@style/MapIconButton"
+                android:src="@drawable/ic_clear_map"
+                android:contentDescription="@string/close_map_details" />
+        </LinearLayout>
+        <TextView
+            android:id="@+id/pack_size"
+            style="@style/BodyText"
+            android:textColor="@color/ink"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp" />
+        <TextView
+            android:id="@+id/pack_version"
+            style="@style/MapDetail"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp" />
+        <Button
+            android:id="@+id/pack_action"
+            style="@style/MapAction"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp" />
+        <Button
+            android:id="@+id/remove_area"
+            style="@style/TextButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="@string/remove_area"
+            android:textColor="@color/map_remove" />
+    </LinearLayout>
+</ScrollView>

@@ -126,6 +126,69 @@ class MapPackRetryPolicyTest {
         assertEquals(PackStatus.READY, store.state.status)
     }
 
+    @Test
+    fun removingReadyCityUpdatesObserversAndQueuesDeletionBeforeRedownload() {
+        val directory = temporary.newFolder()
+        val tasks = ArrayDeque<Runnable>()
+        val requested = mutableListOf<String>()
+        val store = MapPackStore(directory, Executor { tasks.addLast(it) }, immediate) { url ->
+            val file = File(fixture, url.path.substringAfterLast('/'))
+            requested += file.name
+            response(url, file.readBytes())
+        }
+        tasks.removeFirst().run()
+        store.download()
+        store.remove()
+        assertEquals(PackStatus.DOWNLOADING, store.state.status)
+        tasks.removeFirst().run()
+        assertEquals(PackStatus.READY, store.state.status)
+        val observed = mutableListOf<PackState>()
+        store.observe { observed += it }
+        store.remove()
+        assertEquals(PackStatus.NOT_INSTALLED, observed.last().status)
+        assertEquals(0L, observed.last().downloadedBytes)
+        assertTrue(store.mapFile.exists())
+        store.download()
+        tasks.removeFirst().run()
+        assertFalse(store.mapFile.exists())
+        assertFalse(store.poiFile.exists())
+        tasks.removeFirst().run()
+        assertEquals(PackStatus.READY, store.state.status)
+        assertEquals(listOf(map.name, poi.name, map.name, poi.name), requested)
+    }
+
+    @Test
+    fun removingAnInterruptedCityClearsItsVerifiedStagingFilesAcrossRestart() {
+        val directory = temporary.newFolder()
+        val store = MapPackStore(directory, immediate, immediate) { url ->
+            if (url.path.endsWith(poi.name)) throw IOException("Interrupted")
+            response(url, map.readBytes())
+        }
+        store.download()
+        assertEquals(PackStatus.INTERRUPTED, store.state.status)
+        assertEquals(map.length(), store.state.downloadedBytes)
+        store.remove()
+        assertTrue(directory.listFiles().orEmpty().isEmpty())
+        val reopened = MapPackStore(directory, immediate, immediate)
+        assertEquals(PackStatus.NOT_INSTALLED, reopened.state.status)
+    }
+
+    @Test
+    fun removingAPausedCityWhileStartupIsQueuedDiscardsStaleReadySnapshot() {
+        val directory = temporary.newFolder()
+        val ready = File(directory, "ready").apply { mkdirs() }
+        map.copyTo(File(ready, map.name))
+        poi.copyTo(File(ready, poi.name))
+        val tasks = ArrayDeque<Runnable>()
+        val store = MapPackStore(directory, Executor { tasks.addLast(it) }, immediate) { error("Unexpected request") }
+        store.download()
+        store.cancel()
+        store.remove()
+        while (tasks.isNotEmpty()) tasks.removeFirst().run()
+        assertEquals(PackStatus.NOT_INSTALLED, store.state.status)
+        assertTrue(directory.listFiles().orEmpty().isEmpty())
+    }
+
     private fun response(url: URL, data: ByteArray) = object : HttpURLConnection(url) {
         override fun connect() = Unit
         override fun disconnect() = Unit

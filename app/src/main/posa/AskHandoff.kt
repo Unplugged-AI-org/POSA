@@ -9,9 +9,10 @@ internal sealed class AskHandoff {
     abstract fun extras(): Bundle
     abstract fun destination(context: Context): Intent
 
-    data class Place(val name: String, val latitude: Double, val longitude: Double) : AskHandoff() {
+    data class Place(val name: String, val latitude: Double, val longitude: Double, val stateCode: String?) : AskHandoff() {
         override fun extras() = Bundle().apply {
             putBoolean(MapActivity.EXTRA_DOWNLOADED, true)
+            putString(MapActivity.EXTRA_STATE_CODE, stateCode)
             putString(MapActivity.EXTRA_PLACE_NAME, name)
             putDouble(MapActivity.EXTRA_LATITUDE, latitude)
             putDouble(MapActivity.EXTRA_LONGITUDE, longitude)
@@ -41,7 +42,9 @@ internal sealed class AskHandoff {
             val name = extras.getString(MapActivity.EXTRA_PLACE_NAME)
             val lat = extras.getDouble(MapActivity.EXTRA_LATITUDE, Double.NaN)
             val lon = extras.getDouble(MapActivity.EXTRA_LONGITUDE, Double.NaN)
-            if (!name.isNullOrBlank() && lat in -90.0..90.0 && lon in -180.0..180.0) return Place(name, lat, lon)
+            if (!name.isNullOrBlank() && lat in -90.0..90.0 && lon in -180.0..180.0) {
+                return Place(name, lat, lon, extras.getString(MapActivity.EXTRA_STATE_CODE))
+            }
             return null
         }
     }
