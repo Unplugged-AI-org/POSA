@@ -31,9 +31,11 @@ These steps use the Day 12 features included in the signed candidate. [Build fro
 
 ## Live location
 
-Open Map and allow location access. The blue marker follows your position. Swipe to explore, then tap **Recenter** to move the camera back to the current fix and resume following. With the phone flat, the compass arrow points along the top of the screen. With it upright, the arrow points where the rear camera faces. On the Day 12 Pixel test, the arrow disappeared when the heading expired and the blue marker stayed visible as GPS updates continued. [Phone orientation checks](benchmark/offline-map-pixel-7/day-10/README.md) · [Day 12 compass check](benchmark/offline-map-pixel-7/day-12/README.md)
+The first time you open Map in build 24, including after an upgrade, choose **Start tracking** or **Continue without location**. You can still browse, download maps and search around the map center without tracking. To change your mind later, tap **My location**. Read the **Privacy policy** offline from the welcome screen or Ask.
 
-Tracking continues when you leave Map, switch apps or turn off the screen. Tap **Stop tracking** in the Android notification to end the session. If notifications are blocked, **Stop tracking** appears in Map. POSA keeps the latest position and heading in memory. [Tracking and stop controls](benchmark/offline-map-pixel-7/day-9/README.md)
+After choosing **Start tracking**, allow Android location access if prompted. The blue marker follows your position. Swipe to explore, then tap **Recenter** to move the camera back to the current fix and resume following. With the phone flat, the compass arrow points along the top of the screen. With it upright, the arrow points where the rear camera faces. [Phone orientation checks](benchmark/offline-map-pixel-7/day-10/README.md) · [Day 12 compass check](benchmark/offline-map-pixel-7/day-12/README.md)
+
+Tracking continues when you leave Map, switch apps or turn off the screen. Tap **Stop tracking** in the Android notification to end the session. If notifications are blocked, **Stop tracking** appears in Map. Turning off Android Location also ends tracking. Opening Map again or restoring location access leaves tracking off until you tap **My location**. POSA keeps the latest position and heading in memory during a session. [Tracking and stop controls](benchmark/offline-map-pixel-7/day-9/README.md)
 
 ## Field Kit
 
@@ -43,7 +45,7 @@ On an offline Pixel 7, we installed Day 8 over Day 7. The edited task, both head
 
 ## Offline map and field guide
 
-- **Find your location.** Turn on Android Location, tap **Open Map**, and allow location while using the app. If you dismissed the prompt, tap **My location** to try again. If Android blocks the request, **Location help** explains how to grant access. A fresh position inside coverage appears as a blue marker. Outside coverage, Map shows the coordinates and keeps your current view. After stopping tracking, tap **My location** to start a new session. For offline GPS, allow precise access and try outdoors with a clear view of the sky.
+- **Find your location.** Turn on Android Location, tap **Open Map**, choose **Start tracking** and allow location while using the app. If you dismissed the prompt, tap **My location** to try again. If Android blocks the request, **Location help** explains how to grant access. Tap **My location** after returning from settings. A fresh position inside coverage appears as a blue marker. Outside coverage, Map shows the coordinates and keeps your current view. For offline GPS, allow precise access and try outdoors with a clear view of the sky.
 - **Find a place offline.** With Wi-Fi on, [download](#download-a-state-map) **Downtown Pittsburgh**. Turn on airplane mode, switch off Wi-Fi and search for `Fort Pitt Museum`. Tap the result to see its marker. The map and place index total 538 kB.
 - **Save a waypoint.** On the bundled Pennsylvania map, tap **Add waypoint**. Tap a spot, or pan and choose **Use map center**. Name it and tap **Save**. Reopen Map to see the marker and its entry under **Saved waypoints**. If you saved it on the downloaded map, reopen the statewide map to refresh that list. The statewide map works on first launch without a download or location permission. Opening it uses about 271 MB of additional storage for a local copy.
 - **Search the field guide.** From the welcome screen, tap **Open Ask** and search for `Where should I pitch camp tonight?`. Open **Choose and use a low-impact campsite** to read the card. To inspect a reviewed answer and its source passage, return to Ask and tap **Use emergency kit question → Answer → Show sources (1)**.
@@ -54,7 +56,7 @@ On a Pixel 7, we switched off Wi-Fi after the Pittsburgh map arrived and before 
 
 Use JDK 17 or 21, Python 3.9+, and the Android SDK with platform 36, Build Tools 35.0.0, and Platform Tools. Set `JAVA_HOME` and `ANDROID_HOME`.
 
-For the current Offline Maps screen, use the checkout with `0.1.0-preview.14.2` (code 23) in [app/build.gradle.kts](app/build.gradle.kts). For an earlier build, clone the repository and select the corresponding revision.
+For Offline Maps, the offline privacy policy and the tracking choice, use the checkout with `0.1.0-preview.14.3` (code 24) in [app/build.gradle.kts](app/build.gradle.kts). For an earlier build, clone the repository and select the corresponding revision.
 
 ```sh
 git clone https://github.com/Unplugged-AI-org/POSA.git

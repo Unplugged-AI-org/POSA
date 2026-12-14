@@ -38,30 +38,33 @@ internal fun isNextFollowFix(fixNanos: Long, startNanos: Long, previousNanos: Lo
     fixNanos >= startNanos && fixNanos > previousNanos && isRecentMapFix(fixNanos, nowNanos)
 
 internal enum class LocationEvent { REFRESH, TAP, TAP_RESULT }
-internal enum class LocationAction { WAIT, REQUEST, OFFER_APP_SETTINGS, OFFER_LOCATION_SETTINGS, TRACK }
+internal enum class TrackingConsent { UNDECIDED, DECLINED, ACCEPTED }
+internal enum class LocationAction { WAIT, DISCLOSE, REQUEST, OFFER_APP_SETTINGS, OFFER_LOCATION_SETTINGS, TRACK }
 
-// A dismissed permission prompt can leave shouldShowRequestPermissionRationale false.
-// Let Android handle each explicit tap. Only offer settings after an unsuccessful request.
+// Refresh attaches to a running session. Only a user action can start a new one.
 internal fun locationAction(
     event: LocationEvent,
     permitted: Boolean,
     locationEnabled: Boolean,
-    promptedBefore: Boolean,
+    consent: TrackingConsent,
     showRationale: Boolean,
 ): LocationAction = when {
-    permitted && locationEnabled -> LocationAction.TRACK
-    permitted -> if (event == LocationEvent.REFRESH) LocationAction.WAIT else LocationAction.OFFER_LOCATION_SETTINGS
+    consent != TrackingConsent.ACCEPTED -> when {
+        event == LocationEvent.TAP -> LocationAction.DISCLOSE
+        event == LocationEvent.REFRESH && consent == TrackingConsent.UNDECIDED -> LocationAction.DISCLOSE
+        else -> LocationAction.WAIT
+    }
+    event == LocationEvent.REFRESH -> LocationAction.WAIT
+    permitted -> if (locationEnabled) LocationAction.TRACK else LocationAction.OFFER_LOCATION_SETTINGS
     event == LocationEvent.TAP -> LocationAction.REQUEST
-    event == LocationEvent.TAP_RESULT -> if (showRationale) LocationAction.WAIT else LocationAction.OFFER_APP_SETTINGS
-    !promptedBefore -> LocationAction.REQUEST
-    else -> LocationAction.WAIT
+    showRationale -> LocationAction.WAIT
+    else -> LocationAction.OFFER_APP_SETTINGS
 }
 
 internal class MapLocation(
     private val activity: MapActivity,
     private val map: MapView,
     followInitially: Boolean,
-    private var newMapEntry: Boolean,
     private val covers: (Double, Double) -> Boolean = { lat, lon -> map.model.mapViewPosition.mapLimit.contains(lat, lon) },
     private val canMoveCamera: () -> Boolean,
 ) {
@@ -72,6 +75,13 @@ internal class MapLocation(
     private val stopTracking = activity.findViewById<Button>(R.id.stop_tracking)
     private val manager = activity.getSystemService(LocationManager::class.java)
     private val preferences = activity.getSharedPreferences("map_location", Context.MODE_PRIVATE)
+    // A system permission or a prompt in an older version is not consent to ongoing tracking.
+    private val consent: TrackingConsent
+        get() = when {
+            !preferences.contains(CONSENT) -> TrackingConsent.UNDECIDED
+            preferences.getBoolean(CONSENT, false) -> TrackingConsent.ACCEPTED
+            else -> TrackingConsent.DECLINED
+        }
     private val marker = MapUserMarker(activity.resources.displayMetrics.density)
     private var visible = false
     private var timeFormat = DateFormat.getTimeFormat(activity)
@@ -85,6 +95,7 @@ internal class MapLocation(
     private var shownFixNanos = 0L
     private var pendingRecenter = false
     private var requestedByTap = false
+    private var consentPrompt: AlertDialog? = null
     private var settingsPrompt: AlertDialog? = null
     private var fixCenter: LatLong? = null
     private var previousCenter: LatLong? = null
@@ -134,6 +145,8 @@ internal class MapLocation(
     fun stop() {
         if (!visible) return
         visible = false
+        consentPrompt?.dismiss()
+        consentPrompt = null
         settingsPrompt?.dismiss()
         settingsPrompt = null
         activity.unregisterReceiver(providerChanges)
@@ -165,37 +178,44 @@ internal class MapLocation(
             notifications.getNotificationChannel(MapTrackingService.CHANNEL)?.importance != NotificationManager.IMPORTANCE_NONE
         val action = locationAction(
             event, permitted, locationEnabled,
-            promptedBefore = preferences.getBoolean("prompted", false),
+            consent = consent,
             showRationale = event == LocationEvent.TAP_RESULT &&
                 activity.shouldShowRequestPermissionRationale(ACCESS_COARSE_LOCATION),
         )
-        if (action != LocationAction.TRACK) {
-            render()
-            if (action == LocationAction.REQUEST) {
-                requestedByTap = event == LocationEvent.TAP
-                preferences.edit().putBoolean("prompted", true).apply()
+        when (action) {
+            LocationAction.DISCLOSE -> offerTracking()
+            LocationAction.REQUEST -> {
+                requestedByTap = true
                 activity.requestPermissions(arrayOf(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION), PERMISSION_REQUEST)
-            } else if (action == LocationAction.OFFER_APP_SETTINGS) {
+            }
+            LocationAction.OFFER_APP_SETTINGS -> {
                 // Android can return the same denial for Back as for a blocked prompt.
                 // Let the user keep browsing or explicitly open the help dialog.
                 locationHelp.visibility = View.VISIBLE
-            } else if (action == LocationAction.OFFER_LOCATION_SETTINGS) {
-                offerSettings(action)
             }
-            return
-        }
-        val userRequested = event != LocationEvent.REFRESH
-        val tracking = state
-        val automaticStartAllowed = tracking?.stoppedByUser != true && tracking?.unavailable != true
-        if (tracking?.active == true || newMapEntry || userRequested || automaticStartAllowed) {
-            val needsStart = tracking?.active != true || (userRequested && tracking.unavailable)
-            startFailed = needsStart && !MapTrackingService.start(activity)
-            if (!startFailed) {
-                newMapEntry = false
-                requestNotificationsOnce()
+            LocationAction.OFFER_LOCATION_SETTINGS -> offerSettings(action)
+            LocationAction.TRACK -> {
+                startFailed = !MapTrackingService.start(activity)
+                if (!startFailed) requestNotificationsOnce()
             }
+            LocationAction.WAIT -> Unit
         }
         render()
+    }
+
+    private fun offerTracking() {
+        if (consentPrompt?.isShowing == true || activity.isFinishing || activity.isDestroyed) return
+        fun decide(allow: Boolean) {
+            preferences.edit().putBoolean(CONSENT, allow).apply()
+            if (allow) refresh(LocationEvent.TAP)
+        }
+        consentPrompt = AlertDialog.Builder(activity)
+            .setTitle(R.string.map_consent_title)
+            .setMessage(R.string.map_consent_message)
+            .setPositiveButton(R.string.map_start_tracking) { _, _ -> decide(true) }
+            .setNegativeButton(R.string.map_without_location) { _, _ -> decide(false) }
+            .setOnCancelListener { decide(false) }
+            .show()
     }
 
     private fun offerSettings(action: LocationAction) {
@@ -212,8 +232,6 @@ internal class MapLocation(
                 } else Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS)
                 try {
                     activity.startActivity(intent)
-                    // The user asked to start tracking, even if an earlier session was stopped.
-                    newMapEntry = true
                 } catch (_: ActivityNotFoundException) {
                     Toast.makeText(activity, message, Toast.LENGTH_LONG).show()
                 }
@@ -234,8 +252,8 @@ internal class MapLocation(
         val message = when {
             !permitted -> R.string.location_denied
             !locationEnabled -> R.string.location_off
-            tracking?.stoppedByUser == true -> R.string.map_tracking_stopped
             startFailed || tracking?.unavailable == true -> R.string.location_unavailable
+            tracking?.active != true && !MapTrackingService.starting -> R.string.map_tracking_stopped
             tracking?.active != true || fix == null -> R.string.follow_waiting
             else -> {
                 showFix(fix, tracking.heading)
@@ -303,6 +321,7 @@ internal class MapLocation(
         if (center == fixCenter) previousCenter ?: center else center
 
     companion object {
+        private const val CONSENT = "tracking_consent"
         const val PERMISSION_REQUEST = 801
         const val NOTIFICATION_REQUEST = 802
     }

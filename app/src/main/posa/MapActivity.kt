@@ -233,8 +233,9 @@ class MapActivity : PosaActivity() {
         }
         // An explicit region, overview or search result stays in view until the user recenters.
         val followCamera = savedInstanceState?.getBoolean("follow_camera", !downloaded) ?: !downloaded
-        location = MapLocation(this, map, followCamera, newMapEntry = savedInstanceState == null,
-            covers = offline::covers) { waypoints?.selecting != true }
+        location = MapLocation(this, map, followCamera, covers = offline::covers) {
+            waypoints?.selecting != true
+        }
         if (started) location?.start()
     }
 

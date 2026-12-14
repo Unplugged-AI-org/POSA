@@ -20,6 +20,10 @@
             android:exported="false"
             android:foregroundServiceType="location" />
         <activity
+            android:name=".PrivacyActivity"
+            android:label="@string/privacy_policy"
+            android:exported="false" />
+        <activity
             android:name=".FieldKitActivity"
             android:label="@string/field_kit_title"
             android:windowSoftInputMode="adjustResize|stateAlwaysHidden"

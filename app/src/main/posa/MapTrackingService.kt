@@ -29,7 +29,6 @@ import java.util.concurrent.TimeUnit
 
 internal data class MapTrackingState(
     val active: Boolean = false,
-    val stoppedByUser: Boolean = false,
     val unavailable: Boolean = false,
     val location: Location? = null,
     val heading: MapHeading? = null,
@@ -67,7 +66,7 @@ class MapTrackingService : Service() {
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         starting = false
         if (intent?.action == STOP) {
-            finishTracking(byUser = true)
+            finishTracking()
             return START_NOT_STICKY
         }
         if (!hasLocationPermission(this)) {
@@ -121,15 +120,16 @@ class MapTrackingService : Service() {
 
     private fun updateProviders() {
         if (!running) return
-        if (!hasLocationPermission(this)) {
+        val locationManager = manager
+        locationEnabled = locationManager?.isLocationEnabled == true
+        if (!hasLocationPermission(this) || !locationEnabled) {
+            // Turning Location back on must not silently resume a previous session.
             finishTracking()
             return
         }
-        val locationManager = manager
-        locationEnabled = locationManager?.isLocationEnabled == true
         val fine = checkSelfPermission(ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
         val providers = buildSet {
-            if (locationManager != null && locationEnabled) {
+            if (locationManager != null) {
                 if (locationManager.isProviderEnabled(LocationManager.FUSED_PROVIDER)) add(LocationManager.FUSED_PROVIDER)
                 else if (locationManager.isProviderEnabled(LocationManager.NETWORK_PROVIDER)) add(LocationManager.NETWORK_PROVIDER)
                 if (fine && locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER)) add(LocationManager.GPS_PROVIDER)
@@ -232,9 +232,9 @@ class MapTrackingService : Service() {
         magneticHeading = null
     }
 
-    private fun finishTracking(byUser: Boolean = false, unavailable: Boolean = false) {
+    private fun finishTracking(unavailable: Boolean = false) {
         releaseTracking()
-        publish(MapTrackingState(stoppedByUser = byUser, unavailable = unavailable))
+        publish(MapTrackingState(unavailable = unavailable))
         stopForeground(STOP_FOREGROUND_REMOVE)
         stopSelf()
     }
@@ -257,7 +257,8 @@ class MapTrackingService : Service() {
         internal const val CHANNEL = "map_tracking"
         private const val STOP = "ai.unplugged.posa.STOP_MAP_TRACKING"
         private const val NOTIFICATION_ID = 921
-        private var starting = false
+        internal var starting = false
+            private set
         private var state = MapTrackingState()
         private val observers = mutableSetOf<(MapTrackingState) -> Unit>()
 

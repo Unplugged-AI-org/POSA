@@ -6,21 +6,53 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class MapLocationTest {
+    private fun action(
+        event: LocationEvent,
+        consent: TrackingConsent = TrackingConsent.ACCEPTED,
+        permitted: Boolean = false,
+        enabled: Boolean = true,
+        rationale: Boolean = false,
+    ) = locationAction(event, permitted, enabled, consent, rationale)
+
+    @Test
+    fun newInstallsAndExistingAndroidGrantsRequireTheSameDisclosure() {
+        for (permitted in listOf(false, true)) {
+            for (event in listOf(LocationEvent.REFRESH, LocationEvent.TAP)) {
+                assertEquals(LocationAction.DISCLOSE, action(event, TrackingConsent.UNDECIDED, permitted))
+            }
+            assertEquals(LocationAction.WAIT, action(LocationEvent.TAP_RESULT, TrackingConsent.UNDECIDED, permitted))
+        }
+        assertEquals(LocationAction.REQUEST, action(LocationEvent.TAP))
+        assertEquals(LocationAction.TRACK, action(LocationEvent.TAP, permitted = true))
+    }
+
+    @Test
+    fun decliningKeepsMapsUsableAndOnlyAnExplicitRetryReopensDisclosure() {
+        for (permitted in listOf(false, true)) {
+            assertEquals(LocationAction.WAIT, action(LocationEvent.REFRESH, TrackingConsent.DECLINED, permitted))
+            assertEquals(LocationAction.WAIT, action(LocationEvent.TAP_RESULT, TrackingConsent.DECLINED, permitted))
+            assertEquals(LocationAction.DISCLOSE, action(LocationEvent.TAP, TrackingConsent.DECLINED, permitted))
+        }
+    }
+
+    @Test
+    fun stopReentryAndSettingsResetsCannotStartANewSession() {
+        for (permitted in listOf(false, true)) {
+            for (enabled in listOf(false, true)) {
+                assertEquals(LocationAction.WAIT, action(LocationEvent.REFRESH, permitted = permitted, enabled = enabled))
+            }
+        }
+        assertEquals(LocationAction.TRACK, action(LocationEvent.TAP, permitted = true))
+    }
+
     @Test
     fun dismissingFirstPromptStillAllowsManualRequest() {
-        fun action(event: LocationEvent, asked: Boolean) = locationAction(
-            event, permitted = false, locationEnabled = true, promptedBefore = asked, showRationale = false,
-        )
-        assertEquals(LocationAction.REQUEST, action(LocationEvent.REFRESH, asked = false))
-        assertEquals(LocationAction.WAIT, action(LocationEvent.REFRESH, asked = true))
-        assertEquals(LocationAction.REQUEST, action(LocationEvent.TAP, asked = true))
+        assertEquals(LocationAction.WAIT, action(LocationEvent.REFRESH))
+        assertEquals(LocationAction.REQUEST, action(LocationEvent.TAP))
     }
 
     @Test
     fun settingsAreOnlyOfferedAfterAnExplicitUnsuccessfulRequest() {
-        fun action(event: LocationEvent, rationale: Boolean) = locationAction(
-            event, permitted = false, locationEnabled = true, promptedBefore = true, showRationale = rationale,
-        )
         assertEquals(LocationAction.WAIT, action(LocationEvent.TAP_RESULT, rationale = true))
         assertEquals(LocationAction.REQUEST, action(LocationEvent.TAP, rationale = true))
         assertEquals(LocationAction.OFFER_APP_SETTINGS, action(LocationEvent.TAP_RESULT, rationale = false))
@@ -29,14 +61,9 @@ class MapLocationTest {
 
     @Test
     fun locationSwitchAndPermissionAreSeparate() {
-        fun action(event: LocationEvent, enabled: Boolean) = locationAction(
-            event, permitted = true, locationEnabled = enabled, promptedBefore = true, showRationale = false,
-        )
-        assertEquals(LocationAction.WAIT, action(LocationEvent.REFRESH, enabled = false))
-        assertEquals(LocationAction.OFFER_LOCATION_SETTINGS, action(LocationEvent.TAP, enabled = false))
-        assertEquals(LocationAction.OFFER_LOCATION_SETTINGS, action(LocationEvent.TAP_RESULT, enabled = false))
-        assertEquals(LocationAction.TRACK, action(LocationEvent.TAP_RESULT, enabled = true))
-        assertEquals(LocationAction.TRACK, action(LocationEvent.REFRESH, enabled = true))
+        assertEquals(LocationAction.OFFER_LOCATION_SETTINGS, action(LocationEvent.TAP, permitted = true, enabled = false))
+        assertEquals(LocationAction.OFFER_LOCATION_SETTINGS, action(LocationEvent.TAP_RESULT, permitted = true, enabled = false))
+        assertEquals(LocationAction.TRACK, action(LocationEvent.TAP_RESULT, permitted = true))
     }
 
     @Test

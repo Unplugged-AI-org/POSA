@@ -1,0 +1,50 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@id/page"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+    <Button
+        android:id="@+id/close_privacy"
+        style="@style/TextButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:text="@string/back" />
+    <ScrollView
+        android:id="@+id/privacy_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="24dp"
+            android:paddingBottom="24dp">
+            <TextView
+                style="@style/PageTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/privacy_policy" />
+            <TextView style="@style/PrivacyText" android:text="@string/privacy_intro" />
+            <TextView style="@style/PrivacyHeading" android:text="@string/privacy_device_title" />
+            <TextView style="@style/PrivacyText" android:text="@string/privacy_device" />
+            <TextView style="@style/PrivacyHeading" android:text="@string/privacy_location_title" />
+            <TextView style="@style/PrivacyText" android:text="@string/privacy_location" />
+            <TextView style="@style/PrivacyText" android:text="@string/privacy_stop" />
+            <TextView style="@style/PrivacyHeading" android:text="@string/privacy_downloads_title" />
+            <TextView style="@style/PrivacyText" android:text="@string/privacy_downloads" />
+            <TextView style="@style/PrivacyHeading" android:text="@string/privacy_test_title" />
+            <TextView style="@style/PrivacyText" android:text="@string/privacy_test" />
+            <TextView style="@style/PrivacyHeading" android:text="@string/privacy_delete_title" />
+            <TextView style="@style/PrivacyText" android:text="@string/privacy_delete" />
+            <TextView style="@style/PrivacyText" android:text="@string/privacy_leave_test" />
+            <TextView style="@style/PrivacyHeading" android:text="@string/privacy_contact_title" />
+            <TextView style="@style/PrivacyText" android:text="@string/privacy_contact" />
+            <TextView
+                style="@style/PrivacyText"
+                android:text="@string/privacy_email"
+                android:textIsSelectable="true" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
