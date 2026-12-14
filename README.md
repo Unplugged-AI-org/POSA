@@ -2,11 +2,13 @@
 
 Portable Offline Survival Assistant (POSA) is a free, open-source Android app from Unplugged AI for hikers and campers. Save a trip checklist in Field Kit, find your location on a statewide Pennsylvania map, mark waypoints, and search 808 field-guide cards offline. An optional download adds place search in downtown Pittsburgh.
 
-**Day 12 developer preview · Android 12 or later.** In Ask, you can attach a place from the map or a saved checklist to your draft. A return button reopens that place or checklist. We tested version `0.1.0-preview.12-debug` (20) on an offline Pixel 7. The Google Play closed-test submission is pending. [Build Day 12 from source](#build-and-install) · [Pixel 7 walkthrough and screenshots](benchmark/navigation/day-12/README.md)
+**Day 13 · Signed Android release candidate.** We installed `0.1.0-preview.12` (20) locally on a Pixel 7. In airplane mode with Wi-Fi off, we opened the full **Build A Kit** source and returned from Ask to the selected place and checklist. Google Play closed testing is on hold while we complete developer registration. [Release record](release/day-13.md) · [Review the tester instructions](release/day-13.md#closed-test-instructions)
 
 For a ready-to-install APK, the latest GitHub release is Day 10. [Download the Day 10 APK](https://github.com/Unplugged-AI-org/POSA/releases/download/v0.1.0-preview.10/posa-0.1.0-preview.10-debug.apk) · [Day 10 release notes and checksum](https://github.com/Unplugged-AI-org/POSA/releases/tag/v0.1.0-preview.10)
 
 ## Try Day 12 on Android
+
+These steps use the Day 12 features included in the signed candidate. [Build from source](#build-and-install) · [Day 12 walkthrough and screenshots](benchmark/navigation/day-12/README.md)
 
 - **Ask about a place.** While connected, open **Map → Map areas → Download area** for **Downtown Pittsburgh** and wait for **Ready offline**. Switch to airplane mode and turn off Wi-Fi. In **Ask**, type a question and leave it unsent. Tap **Find on map**, search for **Fort Pitt Museum**, select it, then tap **Ask about this place**. Your draft now shows the museum’s name and coordinates. Tap **Return to place** to reopen its marker.
 - **Return to a checklist.** From your draft, tap **Open Field Kit**, select a saved trip and tap **Attach checklist to Ask**. Open Field Kit again, visit a different trip, then press Back. **Return to checklist** opens the attached trip with its own tasks. **Remove attachment** keeps your draft. Tap **Search** or **Answer** when you are ready to submit it.
@@ -34,9 +36,9 @@ On a Pixel 7, we switched off Wi-Fi after the Pittsburgh map arrived and before 
 
 ## Build and install
 
-Use JDK 17 or 21, Python 3.9+, and the Android SDK with platform 36, Build Tools 35.0.0, and Platform Tools. Set `JAVA_HOME` and `ANDROID_HOME`. To reproduce the tested Day 12 app, start in a checkout containing commit `8a0b751` on `06-release-freeze` and run `git switch --detach 8a0b751`.
+Use JDK 17 or 21, Python 3.9+, and the Android SDK with platform 36, Build Tools 35.0.0, and Platform Tools. Set `JAVA_HOME` and `ANDROID_HOME`.
 
-To build a published preview, clone the repository and select its release tag.
+Clone the repository and select the source revision you want to build.
 
 ```sh
 git clone https://github.com/Unplugged-AI-org/POSA.git
@@ -45,10 +47,12 @@ cd POSA
 
 | Build | Checkout command |
 | --- | --- |
+| Day 13 signed candidate source | `git switch --detach 4b92d9c` |
+| Day 12 debug walkthrough | `git switch --detach 8a0b751` |
 | Day 10 preview with Ask evidence notices and Map recentering | `git switch --detach v0.1.0-preview.10` |
 | Published Day 8 preview with one-tap location | `git switch --detach v0.1.0-preview.8.1` |
 
-Build and check the selected version.
+Build and check a debug APK from that source. For a signed bundle, see [Release signing](#release-signing).
 
 ```sh
 ./gradlew :app:assembleDebug :app:testDebugUnitTest :app:lintDebug
