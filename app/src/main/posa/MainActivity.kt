@@ -48,6 +48,7 @@ class MainActivity : PosaActivity() {
             showPage(R.layout.welcome)
             findViewById<Button>(R.id.open_map).setOnClickListener { openMap() }
             findViewById<Button>(R.id.open_field_kit).setOnClickListener { openFieldKit() }
+            findViewById<Button>(R.id.open_privacy).setOnClickListener { openPrivacy() }
             findViewById<Button>(R.id.open_ask).setOnClickListener {
                 preferences.edit().putBoolean("opened_ask", true).apply()
                 showAsk(null)
@@ -69,6 +70,8 @@ class MainActivity : PosaActivity() {
     private fun openMap() = openForAsk(Intent(this, MapActivity::class.java))
 
     private fun openFieldKit() = openForAsk(Intent(this, FieldKitActivity::class.java))
+
+    private fun openPrivacy() = startActivity(Intent(this, PrivacyActivity::class.java))
 
     private fun openForAsk(destination: Intent) = startActivityForResult(destination, ASK_CONTEXT)
 
@@ -122,6 +125,7 @@ class MainActivity : PosaActivity() {
         val header = layoutInflater.inflate(R.layout.ask, page, false) as ViewGroup
         header.findViewById<Button>(R.id.open_map).setOnClickListener { openMap() }
         header.findViewById<Button>(R.id.open_field_kit).setOnClickListener { openFieldKit() }
+        header.findViewById<Button>(R.id.open_privacy).setOnClickListener { openPrivacy() }
         header.findViewById<Button>(R.id.find_on_map).setOnClickListener {
             openForAsk(Intent(this, MapAreasActivity::class.java))
         }

@@ -4,11 +4,25 @@
     android:focusableInTouchMode="true"
     android:orientation="vertical"
     android:padding="24dp">
-    <TextView
-        style="@style/PageTitle"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="@string/ask" />
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+        <TextView
+            style="@style/PageTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/ask" />
+        <Button
+            android:id="@+id/open_privacy"
+            style="@style/TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="end|center_vertical"
+            android:text="@string/privacy_policy" />
+    </LinearLayout>
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

@@ -39,5 +39,11 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/open_field_kit" />
+        <Button
+            android:id="@+id/open_privacy"
+            style="@style/TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/privacy_policy" />
     </LinearLayout>
 </ScrollView>

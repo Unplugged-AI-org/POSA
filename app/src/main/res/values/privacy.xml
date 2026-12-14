@@ -1,0 +1,36 @@
+<resources>
+    <style name="PrivacyHeading" parent="SectionTitle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">24dp</item>
+    </style>
+    <style name="PrivacyText" parent="BodyText">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">8dp</item>
+    </style>
+
+    <string name="privacy_policy">Privacy policy</string>
+    <string name="privacy_intro">POSA by Unplugged AI\nUpdated December 14, 2026\n\nYou can use POSA without an account. The app has no ads or analytics services.</string>
+
+    <string name="privacy_device_title">What stays on your phone</string>
+    <string name="privacy_device">POSA searches the field guide and downloaded maps on your phone. It stores trips, checklists, gear, notes, saved waypoints, preferences and downloaded maps in app storage. Android may keep a draft, search text or map center to restore a screen. POSA does not send this information to Unplugged AI.</string>
+
+    <string name="privacy_location_title">Location and compass</string>
+    <string name="privacy_location">You can browse and search maps without location permission. Choose <b>Start tracking</b> to use your approximate or precise location and compass readings to show your position, direction and distances to places. POSA does not record a route or send your coordinates to Unplugged AI or the map download service.</string>
+    <string name="privacy_stop"><b>Tracking can continue when you switch apps or turn off the screen.</b> Tap <b>Stop tracking</b> in the notification or, if notifications are blocked, on the map. This clears recent readings from the tracking service. To start again, tap <b>My location</b>. You can change location permission in Android settings.</string>
+
+    <string name="privacy_downloads_title">Optional map downloads</string>
+    <string name="privacy_downloads">When you download or resume a map, POSA requests files over HTTPS from GitHub and its delivery services. They receive your IP address, the requested area and file version, and standard connection details. Requests exclude your searches and saved locations.</string>
+
+    <string name="privacy_test_title">Optional U.S. testing program</string>
+    <string name="privacy_test">If you request access through Google Forms, Google Groups or email, the team uses your Google Play email, group membership and any feedback or device details you provide to manage testing and respond to you. Google processes signups, group membership and Play access on its services. Other members may see group messages. Keep personal details and locations out of public posts.</string>
+
+    <string name="privacy_delete_title">Keeping and deleting information</string>
+    <string name="privacy_delete">To delete a map, select it in Offline Maps and tap <b>Remove download</b>. Saved waypoints remain. To erase all local POSA data, clear app storage in Android settings or uninstall POSA.</string>
+    <string name="privacy_leave_test">Uninstalling POSA leaves signup and support records in place. You can leave the test in Google Play and leave the Google Group separately. Contact us to request removal from a manual tester list or deletion of signup and support records we control. Google and GitHub manage their own records.</string>
+
+    <string name="privacy_contact_title">Contact Unplugged AI</string>
+    <string name="privacy_contact">For privacy questions, corrections or deletion requests, email us. Please leave out passwords and precise locations.</string>
+    <string name="privacy_email" translatable="false">Software@unpluggedai.io</string>
+</resources>
