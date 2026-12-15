@@ -2,25 +2,31 @@
 
 Portable Offline Survival Assistant (POSA) is a free, open-source Android app from Unplugged AI for hikers and campers. Save a trip checklist in Field Kit, find your location, mark waypoints and search 808 field-guide cards offline. Pennsylvania comes with the app.
 
-**Day 15 · Join the Android closed test.** Google Play lists `0.1.0-preview.14.3` (build 24) for selected testers in the U.S. We're looking for at least 12 people aged 18 or older with Android 12 or newer who can stay opted in for 14 consecutive days.
+**Join the Android closed test.** We're looking for at least 12 people in the U.S. aged 18 or older with Android 12 or newer who can stay opted in on Google Play for 14 consecutive days.
 
 ## Join the closed test
 
-Use the **same Google account** for both steps and in the Play Store on your phone. If you already have a locally signed release with saved data, use another device for this test. Uninstalling POSA erases its local data.
+On your Android phone, use the **same Google account** in your browser and the Play Store. Google Groups keeps tester messages private, so you may see a permission warning when you open the first link.
 
-1. Open [POSA Android Testers](https://groups.google.com/g/posa-android-testers) and choose **Join group**. The group’s messages are private. You can join even if you see a message about missing permission to read them.
-2. [Join the test on Google Play](https://play.google.com/apps/testing/ai.unplugged.posa), then follow the store link to install POSA. The 14 days start when you opt in on Play. If you see **App not available**, check your group membership and the active Google account, then reopen the test link.
+1. Open [POSA Android Testers](https://groups.google.com/g/posa-android-testers). If you see **Sign in**, tap it and choose your Play Store account. If Google takes you to the Groups home page, come back here and reopen the first link.
+2. Tap **Join group** even if Google says you can’t read the messages. Confirm that you want to join. If you already see the conversations or **No conversations yet**, go to step 3.
+3. Open the [Google Play invitation](https://play.google.com/apps/testing/ai.unplugged.posa) and tap **Become a tester**. Your opt-in starts when Play says **You are a tester**.
+4. On that page, tap **download it on Google Play**. Look for **POSA (Early Access)** by **Unplugged AI** and tap **Install** or **Update**.
+
+**“App not available” on Play?** Check that you joined the group with the same account selected in the Play Store, then reopen the invitation in step 3.
+
+**Already installed POSA outside Play?** Uninstalling erases that copy’s saved data. If you need to keep it, use another device or [contact us](mailto:Software@unpluggedai.io) before removing it.
 
 ## Try Ask offline
 
 The emergency kit example comes with the app. You can skip map downloads and location access.
 
 1. Open POSA and tap **Open Ask** if the welcome screen appears. Turn on airplane mode and switch off Wi-Fi.
-2. Tap **Use emergency kit question**. On build 24 you may see only the end of the question. The full question is filled in. Tap **Answer** where **Search** used to be and look for **Reviewed**.
+2. Tap **Use emergency kit question**. Build 25 wraps the question across lines. On build 24, the beginning may scroll out of view, but the full question is filled in. Tap **Answer** and look for **Reviewed**.
 3. Tap **Show sources (1)** below the answer. Can you read **Build A Kit**? Scroll down if needed.
 4. Reconnect and [email the team](mailto:Software@unpluggedai.io) with your phone model, Android version, POSA version from App info, how you installed it and the first step that made you pause. If everything worked, tell us what you saw and whether you knew what to download before going offline.
 
-On a Pixel 7, a local copy of build 24 opened the complete passage on first use and after a restart offline. An independent Play install still needs confirmation. [Day 15 checks](benchmark/first-use/day-15/README.md) · [Build from source](#build-and-install)
+On a Pixel 7, we installed build 24 from Google Play and opened the complete passage offline on first use and after restarting POSA. Our account already belonged to the group. We’d like to hear how signup goes for new members. [Day 15 checks](benchmark/first-use/day-15/README.md) · [Build from source](#build-and-install)
 
 **Day 14 · Offline Maps.** Download any combination of the 50 U.S. states and D.C. Browse them together and search all downloads by name or distance. [Pixel 7 walkthrough](benchmark/offline-map-pixel-7/day-14/layout/README.md)
 
@@ -74,7 +80,7 @@ On a Pixel 7, we switched off Wi-Fi after the Pittsburgh map arrived and before 
 
 Use JDK 17 or 21, Python 3.9+, and the Android SDK with platform 36, Build Tools 35.0.0, and Platform Tools. Set `JAVA_HOME` and `ANDROID_HOME`.
 
-The [current source](app/build.gradle.kts) builds `0.1.0-preview.15` (code 25), which wraps the example question in Ask. To build the version on the closed track or an earlier preview, select its revision after cloning.
+The [current source](app/build.gradle.kts) builds `0.1.0-preview.15` (code 25), which wraps the example question in Ask. To reproduce a specific build, select its revision after cloning.
 
 ```sh
 git clone https://github.com/Unplugged-AI-org/POSA.git
@@ -83,7 +89,8 @@ cd POSA
 
 | Build | Checkout command |
 | --- | --- |
-| Google Play closed test, build 24 | `git switch --detach 7800df5` |
+| Build 25 · `0.1.0-preview.15` | `git switch --detach aa00d35` |
+| Build 24 · `0.1.0-preview.14.3` | `git switch --detach 7800df5` |
 | Day 13 signed candidate source | `git switch --detach 4b92d9c` |
 | Day 12 debug walkthrough | `git switch --detach 8a0b751` |
 | Day 10 preview with Ask evidence notices and Map recentering | `git switch --detach v0.1.0-preview.10` |
