@@ -2,11 +2,29 @@
 
 Portable Offline Survival Assistant (POSA) is a free, open-source Android app from Unplugged AI for hikers and campers. Save a trip checklist in Field Kit, find your location, mark waypoints and search 808 field-guide cards offline. Pennsylvania comes with the app.
 
-**Day 14 · Offline Maps.** Download any combination of the 50 U.S. states and D.C. Browse them together and search all downloads by name or distance. [Download a state map](#download-a-state-map) · [Pixel 7 walkthrough](benchmark/offline-map-pixel-7/day-14/layout/README.md) · [Build and install](#build-and-install)
+**Day 15 · Join the Android closed test.** Google Play lists `0.1.0-preview.14.3` (build 24) for selected testers in the U.S. We're looking for at least 12 people aged 18 or older with Android 12 or newer who can stay opted in for 14 consecutive days.
 
-**Day 13 · Signed Android release candidate.** We installed `0.1.0-preview.12` (20) locally on a Pixel 7. In airplane mode with Wi-Fi off, we opened the full **Build A Kit** source and returned from Ask to the selected place and checklist. Google Play closed testing is on hold while we complete developer registration. [Release record](release/day-13.md) · [Review the tester instructions](release/day-13.md#closed-test-instructions)
+## Join the closed test
 
-The signed Day 13 candidate and the public [Day 10 APK](https://github.com/Unplugged-AI-org/POSA/releases/download/v0.1.0-preview.10/posa-0.1.0-preview.10-debug.apk) predate state downloads. [Day 10 release notes and checksum](https://github.com/Unplugged-AI-org/POSA/releases/tag/v0.1.0-preview.10)
+Use the **same Google account** for both steps and in the Play Store on your phone. If you already have a locally signed release with saved data, use another device for this test. Uninstalling POSA erases its local data.
+
+1. Open [POSA Android Testers](https://groups.google.com/g/posa-android-testers) and choose **Join group**. The group’s messages are private. You can join even if you see a message about missing permission to read them.
+2. [Join the test on Google Play](https://play.google.com/apps/testing/ai.unplugged.posa), then follow the store link to install POSA. The 14 days start when you opt in on Play. If you see **App not available**, check your group membership and the active Google account, then reopen the test link.
+
+## Try Ask offline
+
+The emergency kit example comes with the app. You can skip map downloads and location access.
+
+1. Open POSA and tap **Open Ask** if the welcome screen appears. Turn on airplane mode and switch off Wi-Fi.
+2. Tap **Use emergency kit question**. On build 24 you may see only the end of the question. The full question is filled in. Tap **Answer** where **Search** used to be and look for **Reviewed**.
+3. Tap **Show sources (1)** below the answer. Can you read **Build A Kit**? Scroll down if needed.
+4. Reconnect and [email the team](mailto:Software@unpluggedai.io) with your phone model, Android version, POSA version from App info, how you installed it and the first step that made you pause. If everything worked, tell us what you saw and whether you knew what to download before going offline.
+
+On a Pixel 7, a local copy of build 24 opened the complete passage on first use and after a restart offline. An independent Play install still needs confirmation. [Day 15 checks](benchmark/first-use/day-15/README.md) · [Build from source](#build-and-install)
+
+**Day 14 · Offline Maps.** Download any combination of the 50 U.S. states and D.C. Browse them together and search all downloads by name or distance. [Pixel 7 walkthrough](benchmark/offline-map-pixel-7/day-14/layout/README.md)
+
+The [Day 13 signed candidate](release/day-13.md) and [Day 10 public APK](https://github.com/Unplugged-AI-org/POSA/releases/download/v0.1.0-preview.10/posa-0.1.0-preview.10-debug.apk) predate state downloads. [Day 10 notes and checksum](https://github.com/Unplugged-AI-org/POSA/releases/tag/v0.1.0-preview.10). Use Google Play for the closed test.
 
 ## Download a state map
 
@@ -56,7 +74,7 @@ On a Pixel 7, we switched off Wi-Fi after the Pittsburgh map arrived and before 
 
 Use JDK 17 or 21, Python 3.9+, and the Android SDK with platform 36, Build Tools 35.0.0, and Platform Tools. Set `JAVA_HOME` and `ANDROID_HOME`.
 
-For Offline Maps, the offline privacy policy and the tracking choice, use the checkout with `0.1.0-preview.14.3` (code 24) in [app/build.gradle.kts](app/build.gradle.kts). For an earlier build, clone the repository and select the corresponding revision.
+The [current source](app/build.gradle.kts) builds `0.1.0-preview.15` (code 25), which wraps the example question in Ask. To build the version on the closed track or an earlier preview, select its revision after cloning.
 
 ```sh
 git clone https://github.com/Unplugged-AI-org/POSA.git
@@ -65,6 +83,7 @@ cd POSA
 
 | Build | Checkout command |
 | --- | --- |
+| Google Play closed test, build 24 | `git switch --detach 7800df5` |
 | Day 13 signed candidate source | `git switch --detach 4b92d9c` |
 | Day 12 debug walkthrough | `git switch --detach 8a0b751` |
 | Day 10 preview with Ask evidence notices and Map recentering | `git switch --detach v0.1.0-preview.10` |

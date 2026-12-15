@@ -141,6 +141,9 @@ class MainActivity : PosaActivity() {
         setContentView(page)
         applyInsets(page)
         val question = header.findViewById<EditText>(R.id.question)
+        // Wrap the example without switching the keyboard's Search action to a newline.
+        question.setHorizontallyScrolling(false)
+        question.maxLines = 4
         val answer = header.findViewById<Button>(R.id.answer)
         val status = header.findViewById<TextView>(R.id.status)
         val evidenceNotice = header.findViewById<TextView>(R.id.evidence_notice)

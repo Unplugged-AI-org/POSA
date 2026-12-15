@@ -1,0 +1,51 @@
+package ai.unplugged.posa
+
+import android.view.inputmethod.EditorInfo
+import android.widget.Button
+import android.widget.EditText
+import android.widget.TextView
+import androidx.test.core.app.ActivityScenario
+import androidx.test.platform.app.InstrumentationRegistry
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class FirstUseTest {
+    @Test
+    fun emergencyQuestionFitsBeforeOpeningReviewedSource() {
+        val instrumentation = InstrumentationRegistry.getInstrumentation()
+        ActivityScenario.launch(MainActivity::class.java).use { screen ->
+            screen.onActivity { it.findViewById<Button>(R.id.open_ask)?.performClick() }
+            instrumentation.waitForIdleSync()
+            screen.onActivity { it.findViewById<Button>(R.id.example).performClick() }
+            instrumentation.waitForIdleSync()
+            screen.onActivity { activity ->
+                val field = activity.findViewById<EditText>(R.id.question)
+                assertEquals("What basic items belong in an emergency supply kit?", field.text.toString())
+                val layout = field.layout
+                val width = field.width - field.compoundPaddingLeft - field.compoundPaddingRight
+                val height = field.height - field.compoundPaddingTop - field.compoundPaddingBottom
+                assertEquals("Opening words scrolled off screen", 0, field.scrollX)
+                assertEquals(0, field.scrollY)
+                assertTrue("Question exceeds the field height", layout.height <= height)
+                for (line in 0 until layout.lineCount) {
+                    assertTrue("Question extends past the field", layout.getLineWidth(line) <= width)
+                    assertEquals(0, layout.getEllipsisCount(line))
+                }
+                val editor = EditorInfo()
+                field.onCreateInputConnection(editor)
+                assertEquals(EditorInfo.IME_ACTION_SEARCH, editor.imeOptions and EditorInfo.IME_MASK_ACTION)
+                assertEquals(0, editor.imeOptions and EditorInfo.IME_FLAG_NO_ENTER_ACTION)
+
+                val answer = activity.findViewById<Button>(R.id.answer)
+                assertEquals("Answer", answer.text.toString())
+                answer.performClick()
+                assertEquals("Reviewed", activity.findViewById<TextView>(R.id.status).text.toString())
+                activity.findViewById<Button>(R.id.toggle_sources).performClick()
+                val source = activity.findViewById<TextView>(R.id.source_title)
+                assertTrue(source.isShown)
+                assertEquals("Build A Kit", source.text.toString())
+            }
+        }
+    }
+}

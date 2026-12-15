@@ -1,0 +1,92 @@
+{
+  "date": "2026-12-15",
+  "device": "Pixel 7",
+  "android": "17",
+  "api": 37,
+  "method": "Automated Android UI walkthrough via USB in a separate Android user",
+  "question": "What basic items belong in an emergency supply kit?",
+  "fixture_sha256": "36a583027d00892ad9c617099aa4c5731c60efc9d34cc7adbd8fa618ddec895f",
+  "airplane_mode": true,
+  "wifi": false,
+  "default_network": null,
+  "location_permission": false,
+  "downloaded_maps": 0,
+  "builds": [
+    {
+      "source": "7800df500487add1d2e2615325d3c0085b666722",
+      "version": "0.1.0-preview.14.3",
+      "code": 24,
+      "package": "ai.unplugged.posa",
+      "channel": "Local signed APKs enabled for test user with install-existing",
+      "aab_sha256": "ac1f094cfdaec61d093df3af350a182715b451bfd8e879d22a2541fbe43cf55c",
+      "apk_sha256": {
+        "splits/base-master.apk": "8cf370a21bc98aabf15cb59a57db9fc744de210be2553fde3832b83de6a61d7c",
+        "splits/base-arm64_v8a.apk": "ea427f78a7fe5d59c2247a2c4f017cf5b55a0e67f054ee769f293da036df18fd"
+      },
+      "first_question_fully_visible": false,
+      "runs": [
+        {
+          "start": "fresh app data",
+          "observed_at_utc": "2026-12-15T19:07:52.860329+00:00",
+          "label": "Reviewed",
+          "source_button": "Show sources (1)",
+          "source_title": "Build A Kit",
+          "excerpt_characters": 879,
+          "excerpt_sha256": "5d5c17c3c670e3fa45bf48fcae5b1b8255b7de7604878cdd8fccb44ee6167e76",
+          "matches_bundled_excerpt": true
+        },
+        {
+          "start": "offline cold restart",
+          "observed_at_utc": "2026-12-15T19:08:05.818284+00:00",
+          "label": "Reviewed",
+          "source_button": "Show sources (1)",
+          "source_title": "Build A Kit",
+          "excerpt_characters": 879,
+          "excerpt_sha256": "5d5c17c3c670e3fa45bf48fcae5b1b8255b7de7604878cdd8fccb44ee6167e76",
+          "matches_bundled_excerpt": true
+        }
+      ]
+    },
+    {
+      "source": "ce8e7956b3f32424d9c763cf21360e1d19ca6d59",
+      "version": "0.1.0-preview.15-debug",
+      "code": 25,
+      "package": "ai.unplugged.posa.firstusecheck.debug",
+      "channel": "Local isolated debug APK via adb",
+      "apk_sha256": "0f8e411e1373b9ba08a34d2fe3e09faa80260d16458adb3f4309085a9d61690e",
+      "first_question_fully_visible": true,
+      "runs": [
+        {
+          "start": "fresh app data",
+          "observed_at_utc": "2026-12-15T19:13:11.894704+00:00",
+          "label": "Reviewed",
+          "source_button": "Show sources (1)",
+          "source_title": "Build A Kit",
+          "excerpt_characters": 879,
+          "excerpt_sha256": "5d5c17c3c670e3fa45bf48fcae5b1b8255b7de7604878cdd8fccb44ee6167e76",
+          "matches_bundled_excerpt": true
+        },
+        {
+          "start": "offline cold restart",
+          "observed_at_utc": "2026-12-15T19:13:24.719354+00:00",
+          "label": "Reviewed",
+          "source_button": "Show sources (1)",
+          "source_title": "Build A Kit",
+          "excerpt_characters": 879,
+          "excerpt_sha256": "5d5c17c3c670e3fa45bf48fcae5b1b8255b7de7604878cdd8fccb44ee6167e76",
+          "matches_bundled_excerpt": true
+        }
+      ]
+    }
+  ],
+  "layout_regression": {
+    "baseline": "Isolated debug build with the original single-line layout",
+    "baseline_apk_sha256": "2ad23eba1cfd48928956d26e4d78d90e2e45e5f81b5333e040c47a396d2bbde8",
+    "baseline_scroll_x_px": 167,
+    "corrected_scroll_x_px": 0,
+    "fresh_launch": "pass",
+    "returning_launch": "pass"
+  },
+  "google_play_install": "unverified",
+  "unassisted_first_use": "unrun"
+}
