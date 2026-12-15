@@ -6,14 +6,16 @@ Portable Offline Survival Assistant (POSA) is a free, open-source Android app fr
 
 ## Join the closed test
 
-On your Android phone, use the **same Google account** in your browser and the Play Store. Google Groups keeps tester messages private, so you may see a permission warning when you open the first link.
+On your Android phone, use the **same Google account** in your browser and the Play Store. Already a group member? Start at step 2.
 
-1. Open [POSA Android Testers](https://groups.google.com/g/posa-android-testers). If you see **Sign in**, tap it and choose your Play Store account. If Google takes you to the Groups home page, come back here and reopen the first link.
-2. Tap **Join group** even if Google says you can’t read the messages. Confirm that you want to join. If you already see the conversations or **No conversations yet**, go to step 3.
-3. Open the [Google Play invitation](https://play.google.com/apps/testing/ai.unplugged.posa) and tap **Become a tester**. Your opt-in starts when Play says **You are a tester**.
-4. On that page, tap **download it on Google Play**. Look for **POSA (Early Access)** by **Unplugged AI** and tap **Install** or **Update**.
+1. **[Join POSA Android Testers](https://groups.google.com/g/posa-android-testers/about)** to get access. Sign in, tap **Join group** and confirm. If you see **Joined on** or **Leave group**, you’re already in.
+2. **[Continue to Google Play](https://play.google.com/apps/testing/ai.unplugged.posa)** and tap **Become a tester**. When Play shows **You are a tester**, tap **download it on Google Play** and install **POSA (Early Access)** by Unplugged AI.
 
-**“App not available” on Play?** Check that you joined the group with the same account selected in the Play Store, then reopen the invitation in step 3.
+**Already opted in? [Install or update POSA directly in the Play Store](https://play.google.com/store/apps/details?id=ai.unplugged.posa).**
+
+**Still on the group page after joining?** Open **☰ → Conversations** and tap **Continue to Google Play** in the welcome message. If signing in took you to the Google Groups home page, reopen step 1.
+
+**“App not available” on Play?** Check that you joined the group with the same account selected in the Play Store, then reopen the invitation in step 2.
 
 **Already installed POSA outside Play?** Uninstalling erases that copy’s saved data. If you need to keep it, use another device or [contact us](mailto:Software@unpluggedai.io) before removing it.
 
