@@ -8,7 +8,7 @@ On first use, tapping **Use emergency kit question** filled in all 51 characters
 | --- | --- |
 | [<img src="question-24.png" width="255" alt="The beginning of the question is offscreen.">](question-24.png) | [<img src="question-25.png" width="255" alt="The whole question fits on two lines above Answer.">](question-25.png) |
 
-## What ran
+## Local comparison
 
 The automated walkthrough used a separate Android user with fresh POSA data, portrait orientation, a 1080 × 2400 display at 420 dpi and the default font size. The [test case](../../offline-source.json) uses the [bundled emergency kit passage](../../../app/src/main/assets/cards/basic-supplies.xml).
 
@@ -38,6 +38,8 @@ The [device test](../../../app/src/androidTest/java/ai/unplugged/posa/FirstUseTe
 
 ## Google Play and independent first use
 
-On December 15 Play Console listed build 24 for selected U.S. testers. A nonmember saw **Join group** alongside a permissions warning in Google Groups and **App not available** on the Play signup page. The [revised guide](../../../README.md#join-the-closed-test) puts group membership first and explains which account to use.
+On December 15, 2026, Google Play updated an enrolled Pixel 7 from Build 24 to **Build 25** (`0.1.0-preview.15`) in place. The question fit on two lines. All 879 characters of the source passage matched offline, both immediately after the update and after a cold restart.
 
-The next check is for someone new to POSA to join, install through Google Play, confirm the version and open the passage without coaching. Record their first pause and any help they needed, then repeat with a second person after correcting the instructions. Build 25 has only been tested locally.
+Earlier, a nonmember saw a permissions warning in Google Groups and **App not available** on Play. The [signup guide](../../../README.md#join-the-closed-test) now starts on the group’s About page and links directly to the Play invitation.
+
+The next check is for someone new to POSA to join, install through Google Play, confirm the version and open the passage without coaching. Record their first pause and any help they needed, then repeat with a second person after correcting the instructions.

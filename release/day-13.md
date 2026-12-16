@@ -1,6 +1,6 @@
 # Day 13 · POSA Android release candidate
 
-> **December 15 update.** Google Play now lists build 24 for selected U.S. testers. [Join the closed test and try Ask offline](../README.md#join-the-closed-test). This page records the earlier build 20 rehearsal.
+> **December 15, 2026 update.** Google Play released **Build 25** (`0.1.0-preview.15`) to selected U.S. testers. [Join the closed test and try Ask offline](../README.md#join-the-closed-test). This page records the earlier build 20 rehearsal.
 
 **December 13, 2026 · Google Play closed testing is on hold.** We signed version `0.1.0-preview.12` (20) and tested a fresh local install on a Pixel 7. Developer registration is still in progress. We have yet to upload the bundle or submit it for review. The latest public APK is the [Day 10 debug preview](https://github.com/Unplugged-AI-org/POSA/releases/tag/v0.1.0-preview.10).
 
