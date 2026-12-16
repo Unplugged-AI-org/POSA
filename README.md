@@ -6,6 +6,8 @@ Portable Offline Survival Assistant (POSA) is a free, open-source Android app fr
 
 ## Join the closed test
 
+Google Play offers **Build 25** (`0.1.0-preview.15`) to eligible U.S. testers as of December 16, 2026. You can check your installed version in Android’s **App info** for POSA.
+
 On your Android phone, use the **same Google account** in your browser and the Play Store. Already a group member? Start at step 2.
 
 1. **[Join POSA Android Testers](https://groups.google.com/g/posa-android-testers/about)** to get access. Sign in, tap **Join group** and confirm. If you see **Joined on** or **Leave group**, you’re already in.
@@ -24,11 +26,11 @@ On your Android phone, use the **same Google account** in your browser and the P
 The emergency kit example comes with the app. You can skip map downloads and location access.
 
 1. Open POSA and tap **Open Ask** if the welcome screen appears. Turn on airplane mode and switch off Wi-Fi.
-2. Tap **Use emergency kit question**. Build 25 wraps the question across lines. On build 24, the beginning may scroll out of view, but the full question is filled in. Tap **Answer** and look for **Reviewed**.
+2. Tap **Use emergency kit question**. The full question should wrap onto multiple lines if needed. Tap **Answer** and look for **Reviewed**.
 3. Tap **Show sources (1)** below the answer. Can you read **Build A Kit**? Scroll down if needed.
 4. Reconnect and [email the team](mailto:Software@unpluggedai.io) with your phone model, Android version, POSA version from App info, how you installed it and the first step that made you pause. If everything worked, tell us what you saw and whether you knew what to download before going offline.
 
-On a Pixel 7, we installed build 24 from Google Play and opened the complete passage offline on first use and after restarting POSA. Our account already belonged to the group. We’d like to hear how signup goes for new members. [Day 15 checks](benchmark/first-use/day-15/README.md) · [Build from source](#build-and-install)
+On December 15, Google Play updated our Pixel 7 to **Build 25**. The full question and source appeared offline, including after restarting POSA. Our account already belonged to the group. We’d like to hear how signup goes for new members. [Day 15 checks](benchmark/first-use/day-15/README.md) · [Build from source](#build-and-install)
 
 **Day 14 · Offline Maps.** Download any combination of the 50 U.S. states and D.C. Browse them together and search all downloads by name or distance. [Pixel 7 walkthrough](benchmark/offline-map-pixel-7/day-14/layout/README.md)
 
@@ -57,7 +59,7 @@ These steps use the Day 12 features included in the signed candidate. [Build fro
 
 ## Live location
 
-The first time you open Map in build 24, including after an upgrade, choose **Start tracking** or **Continue without location**. You can still browse, download maps and search around the map center without tracking. To change your mind later, tap **My location**. Read the **Privacy policy** offline from the welcome screen or Ask.
+When Map asks about location, choose **Start tracking** or **Continue without location**. You can still browse, download maps and search around the map center without tracking. To change your mind later, tap **My location**. Read the **Privacy policy** offline from the welcome screen or Ask.
 
 After choosing **Start tracking**, allow Android location access if prompted. The blue marker follows your position. Swipe to explore, then tap **Recenter** to move the camera back to the current fix and resume following. With the phone flat, the compass arrow points along the top of the screen. With it upright, the arrow points where the rear camera faces. [Phone orientation checks](benchmark/offline-map-pixel-7/day-10/README.md) · [Day 12 compass check](benchmark/offline-map-pixel-7/day-12/README.md)
 
