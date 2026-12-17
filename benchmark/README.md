@@ -8,7 +8,7 @@ The Day 11 walkthrough follows an unsent Ask draft through Map and Field Kit on 
 
 The [Day 16 Android compatibility benchmark](compatibility/day-16/README.md) tests offline source reading, map rendering and checklist persistence on a small Android 12 phone emulator and an Android 15 tablet emulator.
 
-The [Day 17 Pixel 7 walkthrough](compatibility/day-17/README.md) covers dismissing the tracking notification, stopping from Map and retaining a waypoint and checklist through an update.
+The [Day 17 Pixel 7 walkthrough](compatibility/day-17/README.md) covers the Google Play update from Build 25 to 26, four ways to test Stop tracking, offline Ask and Map, and saved data checks on separate installations.
 
 ## Run a baseline
 

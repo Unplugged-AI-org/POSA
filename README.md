@@ -6,9 +6,9 @@ Portable Offline Survival Assistant (POSA) is a free, open-source Android app fr
 
 ## Join the closed test
 
-Google Play offers **Build 25** (`0.1.0-preview.15`) to eligible U.S. testers as of December 17, 2026. You can check your installed version in Android’s **App info** for POSA.
+Google Play released **Build 26** (`0.1.0-preview.17`) to eligible U.S. testers on December 17, 2026. You can check your installed version in Android’s **App info** for POSA.
 
-**Build 25 tracking tip.** Keep the tracking notification until you tap **Stop tracking**. Swiping it away can leave tracking running without a stop button in Map. If this happens, open Android’s **App info → POSA → Force stop**. This ends the session and closes POSA. [Build 26 keeps the stop button on the map](benchmark/compatibility/day-17/README.md).
+**Build 26 keeps Stop tracking on the map** throughout an active session, even if you dismiss the notification or start with notifications turned off. If you're still on Build 25 and the stop control is missing, open Android’s **App info → POSA → Force stop** to end the session, then update POSA.
 
 On your Android phone, use the **same Google account** in your browser and the Play Store. Already a group member? Start at step 2.
 
@@ -32,7 +32,7 @@ The emergency kit example comes with the app. You can skip map downloads and loc
 3. Tap **Show sources (1)** below the answer. Can you read **Build A Kit**? Scroll down if needed.
 4. Reconnect and [email the team](mailto:Software@unpluggedai.io) with your phone model, Android version, POSA version from App info, how you installed it and the first step that made you pause. If everything worked, tell us what you saw and whether you knew what to download before going offline.
 
-On December 15, Google Play updated our Pixel 7 to **Build 25**. The full question and source appeared offline, including after restarting POSA. Our account already belonged to the group. We’d like to hear how signup goes for new members. [Day 15 checks](benchmark/first-use/day-15/README.md) · [Build from source](#build-and-install)
+Google Play updated our Pixel 7 from Build 25 to **Build 26**. We opened the complete source offline twice, including after restarting POSA. All four tracking checks passed. Our account already belonged to the group. We’d like to hear how signup goes for new members. [Day 17 results](benchmark/compatibility/day-17/README.md) · [Build from source](#build-and-install)
 
 **Day 14 · Offline Maps.** Download any combination of the 50 U.S. states and D.C. Browse them together and search all downloads by name or distance. [Pixel 7 walkthrough](benchmark/offline-map-pixel-7/day-14/layout/README.md)
 
@@ -65,7 +65,7 @@ When Map asks about location, choose **Start tracking** or **Continue without lo
 
 After choosing **Start tracking**, allow Android location access if prompted. The blue marker follows your position. Swipe to explore, then tap **Recenter** to move the camera back to the current fix and resume following. With the phone flat, the compass arrow points along the top of the screen. With it upright, the arrow points where the rear camera faces. [Phone orientation checks](benchmark/offline-map-pixel-7/day-10/README.md) · [Day 12 compass check](benchmark/offline-map-pixel-7/day-12/README.md)
 
-Tracking continues when you leave Map, switch apps or turn off the screen. Tap **Stop tracking** in the Android notification to end the session. In Build 25, Map shows its own **Stop tracking** button when notifications are blocked. In Build 26, the button stays on the map throughout the session, even if you dismiss the notification. Turning off Android Location also ends tracking. Opening Map again or restoring location access leaves tracking off until you tap **My location**. POSA keeps the latest position and heading in memory during a session. [Tracking and stop controls](benchmark/offline-map-pixel-7/day-9/README.md) · [Day 17 Pixel 7 checks](benchmark/compatibility/day-17/README.md)
+Tracking continues when you leave Map, switch apps or turn off the screen. Tap **Stop tracking** on the map or in the Android notification to end the session. Dismissing the notification leaves tracking on. On Build 26, return to Map at any time to stop it. Turning off Android Location also ends tracking. Opening Map again or restoring location access leaves tracking off until you tap **My location**. POSA keeps the latest position and heading in memory during a session. [Tracking and stop controls](benchmark/offline-map-pixel-7/day-9/README.md) · [Day 17 Pixel 7 checks](benchmark/compatibility/day-17/README.md)
 
 ## Field Kit
 
@@ -95,6 +95,7 @@ cd POSA
 
 | Build | Checkout command |
 | --- | --- |
+| Build 26 · `0.1.0-preview.17` | `git switch --detach 25b17b7` |
 | Build 25 · `0.1.0-preview.15` | `git switch --detach aa00d35` |
 | Build 24 · `0.1.0-preview.14.3` | `git switch --detach 7800df5` |
 | Day 13 signed candidate source | `git switch --detach 4b92d9c` |
