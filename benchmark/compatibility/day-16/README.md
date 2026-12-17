@@ -40,6 +40,8 @@ Launch times are Android's `am start -W` TotalTime values. The initial activity 
 
 **Tablet startup needs a second device.** Android logged slow process starts around the 19,666 ms first launch. After the full walkthrough we reinstalled the identical verified APK on the same running tablet emulator. [Welcome appeared in 901 ms](tablet-15/launch-replay.json). The delay did not recur in this launch-only check. The cause is unresolved. Recheck on a physical tablet before drawing a performance conclusion.
 
+On December 17 the [tablet startup investigation](../day-17/tablet-startup.md) compared ten more launches across Builds 25 and 26. We also repeated the [offline walkthrough on Build 26](../day-17/README.md#build-26-emulator-checks).
+
 ## Repeat the walkthrough
 
 1. Install the app on a fresh test profile. Before the first launch turn on airplane mode, switch off Wi-Fi and mobile data, and check that Android has no default network. Leave location permissions off throughout. Open **Ask** from the welcome screen.
@@ -49,7 +51,7 @@ Launch times are Android's `am start -W` TotalTime values. The initial activity 
 
 ## Run on a disposable emulator
 
-Use the [Android build environment](../../../README.md#build-and-install) with Python 3.9+ and `adb` on PATH. The runner checks specifically for Build 25. Run the build commands below in a separate checkout of [`b4b59c7`](https://github.com/Unplugged-AI-org/POSA/commit/b4b59c72159ea6a622db3537ad731ae7813bcec3), then run the benchmark from this checkout with `--build-root` pointing at the Build 25 checkout. The original build used JDK 21 and the verified local asset cache. All 57 JVM tests passed. The [packaging check](../../../scripts/verify_sample.py) verified 20 app assets and 155 theme files.
+Use the [Android build environment](../../../README.md#build-and-install) with Python 3.9+ and `adb` on PATH. The runner checks for Build 25 by default. Run the build commands below in a separate checkout of [`b4b59c7`](https://github.com/Unplugged-AI-org/POSA/commit/b4b59c72159ea6a622db3537ad731ae7813bcec3), then run the benchmark from this checkout with `--build-root` pointing at the Build 25 checkout. The original build used JDK 21 and the verified local asset cache. All 57 JVM tests passed. The [packaging check](../../../scripts/verify_sample.py) verified 20 app assets and 155 theme files.
 
 ```sh
 ./gradlew :app:assembleDebug :app:assembleDebugAndroidTest :app:testDebugUnitTest
@@ -72,6 +74,12 @@ Once the default network reads `none`, leave POSA unopened. In the same shell, r
 
 ```sh
 python3 benchmark/compatibility/day-16/benchmark.py "$serial" /tmp/posa-day16-phone --build-root "$build25"
+```
+
+For Build 26, use the same steps with [`25b17b7`](https://github.com/Unplugged-AI-org/POSA/commit/25b17b7380bd8abe96b1a2125a4b99c5d99013f9) as your build checkout and `build26` as the variable in the build and install commands. Install both APKs on a new emulator. Return to the checkout containing this updated runner, since the older revision only accepts Build 25. The runner checks both the version and the installed APK hashes.
+
+```sh
+python3 benchmark/compatibility/day-16/benchmark.py "$serial" /tmp/posa-build26-phone --build 26 --build-root "$build26"
 ```
 
 The [runner](benchmark.py) verifies both installed APK hashes against the local build, compares the source text with the [bundled excerpt](../../../app/src/main/assets/cards/basic-supplies.xml), checks both gear links after restart and runs [FirstUseTest](../../../app/src/androidTest/java/ai/unplugged/posa/FirstUseTest.kt) for clipping and horizontal scrolling. It writes `run.json` and screenshots. Inspect `map-open.png` and `map-zoom.png` for actual tile rendering and scale change. Review the question, final passage lines, checklist and tapped controls at the recorded font scale. Close the disposable emulator afterward.

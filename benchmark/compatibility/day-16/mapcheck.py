@@ -8,11 +8,12 @@ def run(ui):
     ui.tap("open_map")
 
     # POSA copies and verifies the bundled map before showing the consent dialog.
-    deadline = time.monotonic() + 60
+    # Match MapTrackingTest's allowance for the initial 271 MB copy on slow emulators.
+    deadline = time.monotonic() + 180
     while not ui.has("Continue without location"):
         ui.require(not ui.has("Couldn’t open the offline map. Check available storage and reopen Map."),
                    "POSA could not open the bundled Pennsylvania map")
-        ui.require(time.monotonic() < deadline, "Map did not offer location consent within 60 s")
+        ui.require(time.monotonic() < deadline, "Map did not offer location consent within 180 s")
         time.sleep(0.5)
     ui.capture("map-consent")
     ui.tap("Continue without location")

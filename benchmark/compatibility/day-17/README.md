@@ -36,9 +36,25 @@ For the Play 26 saved-data check, we used the same Play-signed APKs in a separat
 
 The local copies used a [separate application ID](isolated.gradle) and the same debug signing key. We verified the original installation time and data directory through the local update. Only this isolated installation had sample records before the 25 → 26 upgrade.
 
+## Build 26 emulator checks
+
+We repeated the [Day 16 offline walkthrough](../day-16/README.md#run-on-a-disposable-emulator) with `--build 26` on three disposable Android emulators. Each ran the same sideloaded debug APK at the default text size with location access denied. Android reported airplane mode on, Wi-Fi off and no default network. [Run details and APK hashes](emulator-26.json)
+
+We used four virtual cores and Google APIs arm64 images. The Android 12 phone used 2 GiB RAM at 320 dpi. The Android 15 tablet used 2,560 MiB at 160 dpi after the emulator raised the requested memory. The Android 16 phone used 3 GiB at 420 dpi.
+
+| Emulator | First launch to Welcome | Reviewed source before and after restart | Map zoom | Field Kit after restart |
+| --- | ---: | --- | --- | --- |
+| Android 12 · 720 × 1280 phone | 1,207 ms | 879/879 twice | 200 m → 100 m | 2 links, 1 missing item |
+| Android 15 · 1280 × 800 tablet | 8,493 ms | 879/879 twice | 200 m → 100 m | 2 links, 1 missing item |
+| Android 16 · 1080 × 2400 phone | 2,867 ms | 879/879 twice | 200 m → 100 m | 2 links, 1 missing item |
+
+All three passed the question layout check. We inspected the map captures for Pittsburgh streets at both scales and confirmed that each reopened checklist still showed two unfinished tasks using the same missing headlamp. Each of the 24 recorded taps per profile targeted a control at least 48 dp wide and tall.
+
+**Accessibility follow-up.** On Android 16, the full title, passage and credit were visible after expanding the source. The [top of the Hide sources label](android-16-source.png) was partly above the viewport. Check the control’s visibility and focus at larger text sizes and with TalkBack.
+
 ## Tablet startup
 
-The [Android 15 tablet investigation](tablet-startup.md) repeated the original Welcome launch on fresh emulators. The earlier 19.7-second delay did not recur in ten cold starts. First launches took 2.79 seconds on Build 25 and 3.81 seconds on Build 26. Both took under a second after reinstalling on the running emulators. The cause remains open.
+The earlier 19.7-second delay did not recur in the [Android 15 tablet investigation](tablet-startup.md). On fresh emulators, Build 26 took 3.81 seconds in the startup trial and 8.49 seconds in the walkthrough above. After waiting for lower CPU use on another fresh tablet, it took 1.10 seconds. The cause remains open.
 
 ## Repeat the tracking check
 
@@ -55,7 +71,7 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 4. Repeat with the notification left visible. Stop once from Map and once from the notification. Finally block notifications for the test app and repeat the Map stop.
 5. Check the service with `adb shell dumpsys activity service ai.unplugged.posa.day17.debug/ai.unplugged.posa.MapTrackingService` for the isolated build. The service should report active during tracking and disappear after stopping.
 
-### Automated regression
+### Automated tracking regression
 
 [MapTrackingTest](../../../app/src/androidTest/java/ai/unplugged/posa/MapTrackingTest.kt) starts a session through Map, checks that the stop button is on screen, presses it and reopens Map. The test opts in explicitly on an emulator. The Pixel walkthrough above covers the actual swipe and notification action.
 
@@ -64,8 +80,11 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 | Android 15 tablet, notifications allowed | Failed at missing Map button | Passed |
 | Android 15 tablet, notifications blocked | Passed | Passed |
 | Android 12 small phone, notifications allowed | Unrun | Passed |
+| Android 12 small phone, notifications blocked | Unrun | Passed |
+| Android 16 phone, notifications allowed | Unrun | Passed |
+| Android 16 phone, notifications blocked | Unrun | Passed |
 
-Use a fresh Android 15 emulator with Android Location enabled. Substitute its serial below. On Android 12 skip the notification permission commands and run only the allowed case.
+Use a disposable Android 15 or 16 emulator with Android Location enabled. Substitute its serial below. If you just finished the offline walkthrough, keep the installed APKs and start with the location grants. For Android 12, see the notification setting below.
 
 ```sh
 ./gradlew :app:assembleDebug :app:assembleDebugAndroidTest
@@ -82,5 +101,7 @@ adb -s "$serial" shell pm revoke "$pkg" android.permission.POST_NOTIFICATIONS
 adb -s "$serial" shell am instrument -w -e class ai.unplugged.posa.MapTrackingTest \
   -e trackingNotifications blocked "$pkg.test/androidx.test.runner.AndroidJUnitRunner"
 ```
+
+**Android 12.** Skip both `POST_NOTIFICATIONS` commands. Run the allowed test first, open POSA’s **App info → Notifications** and switch off **All POSA notifications** before the blocked test. Our first attempt to block notifications with an app-op left them enabled. The test caught that setup error before tracking began. We repeated both cases on a fresh Android 12 emulator with matching APK hashes and verified the switch in Settings.
 
 **More hardware needed.** On a physical Android 12 phone or another brand, try the [offline source walkthrough](../../../README.md#try-ask-offline). Report the model, Android version, POSA version, installation channel and first failed step or successful completion. Omit location, trip and account details.
