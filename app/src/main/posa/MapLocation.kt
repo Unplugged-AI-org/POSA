@@ -4,7 +4,6 @@ import android.Manifest.permission.ACCESS_COARSE_LOCATION
 import android.Manifest.permission.ACCESS_FINE_LOCATION
 import android.Manifest.permission.POST_NOTIFICATIONS
 import android.app.AlertDialog
-import android.app.NotificationManager
 import android.content.ActivityNotFoundException
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -88,7 +87,6 @@ internal class MapLocation(
     private var permitted = false
     private var precise = false
     private var locationEnabled = false
-    private var notificationVisible = true
     private var startFailed = false
     private var state: MapTrackingState? = null
     private var unsubscribe: (() -> Unit)? = null
@@ -173,9 +171,6 @@ internal class MapLocation(
         precise = hasPermission(ACCESS_FINE_LOCATION)
         locationEnabled = manager?.isLocationEnabled == true
         timeFormat = DateFormat.getTimeFormat(activity)
-        val notifications = activity.getSystemService(NotificationManager::class.java)
-        notificationVisible = notifications?.areNotificationsEnabled() == true &&
-            notifications.getNotificationChannel(MapTrackingService.CHANNEL)?.importance != NotificationManager.IMPORTANCE_NONE
         val action = locationAction(
             event, permitted, locationEnabled,
             consent = consent,
@@ -271,12 +266,12 @@ internal class MapLocation(
         setText(locationButton, activity.getString(if (trackingAvailable) R.string.map_recenter else R.string.my_location))
         val note = when {
             !permitted -> R.string.map_tracking_permission_note
-            tracking?.active != true -> null
-            !notificationVisible -> R.string.map_tracking_no_notification
-            else -> R.string.map_tracking_notification
+            tracking?.active == true -> R.string.map_tracking_active
+            else -> null
         }
         if (note == null) notice.visibility = View.GONE else setText(notice, activity.getString(note))
-        stopTracking.visibility = if (tracking?.active == true && !notificationVisible) View.VISIBLE else View.GONE
+        // Android can dismiss the notification while the tracking service is still running.
+        stopTracking.visibility = if (tracking?.active == true) View.VISIBLE else View.GONE
     }
 
     private fun showFix(fix: Location, heading: MapHeading?) {

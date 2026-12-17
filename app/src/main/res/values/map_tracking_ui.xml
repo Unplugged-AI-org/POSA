@@ -1,7 +1,7 @@
 <resources>
     <string name="map_recenter">Recenter</string>
     <string name="map_consent_title">Track your location?</string>
-    <string name="map_consent_message">POSA uses your approximate or precise location to show your position and distances to nearby places. Your location stays on this phone.\n\nTracking continues in the background when you leave Map, switch apps or turn off the screen.\n\nTap Stop tracking in the notification or, if notifications are blocked, on the map.</string>
+    <string name="map_consent_message">POSA uses your approximate or precise location to show your position and distances to nearby places. Your location stays on this phone.\n\nTracking continues in the background when you leave Map, switch apps or turn off the screen.\n\nTap Stop tracking on the map or in the tracking notification.</string>
     <string name="map_start_tracking">Start tracking</string>
     <string name="map_without_location">Continue without location</string>
     <string name="map_permission_title">Location access is off</string>
@@ -11,8 +11,7 @@
     <string name="map_location_help">Turn on Location in Android settings, then return to Map and tap My location to start tracking.</string>
     <string name="map_open_settings">Open settings</string>
     <string name="map_tracking_permission_note">If you start tracking, it continues after you leave Map.</string>
-    <string name="map_tracking_notification">Tracking continues when you leave Map. Stop it from the tracking notification.</string>
-    <string name="map_tracking_no_notification">Tracking continues when you leave Map.</string>
+    <string name="map_tracking_active">Tracking continues when you leave Map.</string>
     <string name="map_tracking_stopped">Tracking is off. Tap My location to start.</string>
     <string name="map_facing_true">%1$s · Facing %2$d° true</string>
     <string name="map_facing_magnetic">%1$s · Facing %2$d° magnetic</string>

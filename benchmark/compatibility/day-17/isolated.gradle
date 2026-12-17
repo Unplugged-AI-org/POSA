@@ -1,0 +1,8 @@
+// Keep the sample trip and waypoint separate from existing Play and debug installations.
+allprojects {
+    plugins.withId("com.android.application") {
+        androidComponents.finalizeDsl { config ->
+            config.defaultConfig.applicationId = 'ai.unplugged.posa.day17'
+        }
+    }
+}

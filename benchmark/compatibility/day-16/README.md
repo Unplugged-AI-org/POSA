@@ -4,6 +4,8 @@
 
 Both emulators opened all 879 characters of **Build A Kit** offline, rendered downtown Pittsburgh and kept a shared headlamp linked to two tasks after a restart. The physical phone checks below remain separate.
 
+**December 17 follow-up.** See the [Pixel 7 results and Build 26 tracking fix](../day-17/README.md) for the physical walkthrough and update checks. This page preserves the December 16 baseline.
+
 ## Compatibility matrix
 
 | Device and Android version | Delivery | Open the source | Render and zoom the map | Reopen the saved checklist |
