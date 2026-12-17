@@ -1,0 +1,39 @@
+{
+  "date_utc": "2026-12-16T18:42:29+00:00",
+  "kind": "emulator",
+  "profile": "POSA_Day16_Tablet15",
+  "model": "sdk_gphone64_arm64",
+  "android": "15",
+  "api": 35,
+  "abi": "arm64-v8a",
+  "fingerprint": "google/sdk_gphone64_arm64/emu64a:15/AE3A.240806.043/12960925:userdebug/dev-keys",
+  "display_px": [
+    1280,
+    800
+  ],
+  "dpi": 160,
+  "font_scale": 1.0,
+  "available_kib_before_first_launch": 4807236,
+  "location": "fine and coarse denied",
+  "offline": [
+    "1",
+    "Wifi is disabled",
+    "Active default network: none",
+    "    mDataConnectionState=0"
+  ],
+  "build": "0.1.0-preview.15-debug (25)",
+  "channel": "adb install",
+  "installed_apk_sha256": "8cc2e92f2f8b6b2afd89c0ab790e7559480ac0d250a5ccd9b69201b04d0059eb",
+  "test_apk_sha256": "73fe872a1019e1528b5126fb679dca51736bfee62c3dd4e6ea8bca1693b1e4b0",
+  "case_sha256": "b4b00b7327cc752dfdfe31ffc0587e011a6f9ff3493f4cae37fc743ebff12abf",
+  "expected_map_sha256": "0a7d98acce86d95ec572eb6c704c915e58815f998b6169f51a6fb6e230d45ba9",
+  "scope": "Fresh launch to Welcome after reinstall on same running emulator",
+  "fresh_launch_ms": 901,
+  "open_ask": "Open Ask",
+  "final_offline": [
+    "1",
+    "Wifi is disabled",
+    "Active default network: none",
+    "    mDataConnectionState=0"
+  ]
+}

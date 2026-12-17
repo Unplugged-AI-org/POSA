@@ -1,0 +1,283 @@
+{
+  "automation": "pass",
+  "date_utc": "2026-12-16T18:34:49+00:00",
+  "kind": "emulator",
+  "profile": "POSA_Day16_Small12",
+  "model": "sdk_gphone64_arm64",
+  "android": "12",
+  "api": 31,
+  "abi": "arm64-v8a",
+  "fingerprint": "google/sdk_gphone64_arm64/emulator64_arm64:12/SE1A.220630.001.A1/9056438:userdebug/dev-keys",
+  "display_px": [
+    720,
+    1280
+  ],
+  "dpi": 320,
+  "font_scale": 1.0,
+  "available_kib_before_first_launch": 5134648,
+  "location": "fine and coarse denied",
+  "offline": [
+    "1",
+    "Wifi is disabled",
+    "Active default network: none",
+    "    mDataConnectionState=0"
+  ],
+  "build": "0.1.0-preview.15-debug (25)",
+  "channel": "adb install",
+  "installed_apk_sha256": "8cc2e92f2f8b6b2afd89c0ab790e7559480ac0d250a5ccd9b69201b04d0059eb",
+  "test_apk_sha256": "73fe872a1019e1528b5126fb679dca51736bfee62c3dd4e6ea8bca1693b1e4b0",
+  "case_sha256": "b4b00b7327cc752dfdfe31ffc0587e011a6f9ff3493f4cae37fc743ebff12abf",
+  "expected_map_sha256": "0a7d98acce86d95ec572eb6c704c915e58815f998b6169f51a6fb6e230d45ba9",
+  "fresh_launch_ms": 1128,
+  "first": {
+    "title": "Build A Kit",
+    "matched_characters": 879,
+    "excerpt_sha256": "5d5c17c3c670e3fa45bf48fcae5b1b8255b7de7604878cdd8fccb44ee6167e76"
+  },
+  "cold_ask_launch_ms": [
+    1625,
+    738
+  ],
+  "repeat": {
+    "title": "Build A Kit",
+    "matched_characters": 879,
+    "excerpt_sha256": "5d5c17c3c670e3fa45bf48fcae5b1b8255b7de7604878cdd8fccb44ee6167e76"
+  },
+  "map": {
+    "title": "Pennsylvania map",
+    "location_status": "Tap My location to allow access and see your position.",
+    "zoom_in_taps": 1
+  },
+  "field_kit": {
+    "trip": "Pittsburgh overnight",
+    "summary": "2 unfinished tasks · 1 missing item",
+    "gear": "Headlamp · Missing",
+    "links": 2
+  },
+  "final_location": "fine and coarse denied",
+  "final_offline": [
+    "1",
+    "Wifi is disabled",
+    "Active default network: none",
+    "    mDataConnectionState=0"
+  ],
+  "first_use_layout_test": "pass",
+  "taps": [
+    {
+      "control": "open_ask",
+      "bounds_px": [
+        48,
+        655,
+        224,
+        751
+      ]
+    },
+    {
+      "control": "example",
+      "bounds_px": [
+        48,
+        609,
+        444,
+        705
+      ]
+    },
+    {
+      "control": "answer",
+      "bounds_px": [
+        48,
+        750,
+        672,
+        846
+      ]
+    },
+    {
+      "control": "toggle_sources",
+      "bounds_px": [
+        48,
+        1040,
+        316,
+        1136
+      ]
+    },
+    {
+      "control": "example",
+      "bounds_px": [
+        48,
+        609,
+        444,
+        705
+      ]
+    },
+    {
+      "control": "answer",
+      "bounds_px": [
+        48,
+        750,
+        672,
+        846
+      ]
+    },
+    {
+      "control": "toggle_sources",
+      "bounds_px": [
+        48,
+        1040,
+        316,
+        1136
+      ]
+    },
+    {
+      "control": "open_map",
+      "bounds_px": [
+        48,
+        192,
+        360,
+        288
+      ]
+    },
+    {
+      "control": "Continue without location",
+      "bounds_px": [
+        192,
+        918,
+        646,
+        1014
+      ]
+    },
+    {
+      "control": "Zoom in",
+      "bounds_px": [
+        555,
+        743,
+        715,
+        840
+      ]
+    },
+    {
+      "control": "back",
+      "bounds_px": [
+        24,
+        53,
+        200,
+        149
+      ]
+    },
+    {
+      "control": "open_field_kit",
+      "bounds_px": [
+        360,
+        192,
+        672,
+        288
+      ]
+    },
+    {
+      "control": "kit_new_trip",
+      "bounds_px": [
+        40,
+        370,
+        216,
+        466
+      ]
+    },
+    {
+      "control": "Save",
+      "bounds_px": [
+        518,
+        670,
+        646,
+        766
+      ]
+    },
+    {
+      "control": "kit_add_gear",
+      "bounds_px": [
+        504,
+        737,
+        680,
+        833
+      ]
+    },
+    {
+      "control": "Mark as missing",
+      "bounds_px": [
+        98,
+        614,
+        622,
+        710
+      ]
+    },
+    {
+      "control": "Save",
+      "bounds_px": [
+        518,
+        718,
+        646,
+        814
+      ]
+    },
+    {
+      "control": "kit_add_task",
+      "bounds_px": [
+        504,
+        574,
+        680,
+        670
+      ]
+    },
+    {
+      "control": "Headlamp",
+      "bounds_px": [
+        98,
+        648,
+        622,
+        744
+      ]
+    },
+    {
+      "control": "Save",
+      "bounds_px": [
+        518,
+        752,
+        646,
+        848
+      ]
+    },
+    {
+      "control": "kit_add_task",
+      "bounds_px": [
+        504,
+        574,
+        680,
+        670
+      ]
+    },
+    {
+      "control": "Headlamp",
+      "bounds_px": [
+        98,
+        648,
+        622,
+        744
+      ]
+    },
+    {
+      "control": "Save",
+      "bounds_px": [
+        518,
+        752,
+        646,
+        848
+      ]
+    },
+    {
+      "control": "open_field_kit",
+      "bounds_px": [
+        360,
+        192,
+        672,
+        288
+      ]
+    }
+  ]
+}

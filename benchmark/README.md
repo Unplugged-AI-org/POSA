@@ -6,6 +6,8 @@ The Android UI benchmark records the cards and missing-evidence messages shown o
 
 The Day 11 walkthrough follows an unsent Ask draft through Map and Field Kit on preview.10. [Offline navigation results](navigation/day-11/README.md)
 
+The [Day 16 Android compatibility benchmark](compatibility/day-16/README.md) tests offline source reading, map rendering and checklist persistence on a small Android 12 phone emulator and an Android 15 tablet emulator.
+
 ## Run a baseline
 
 Sign in to Colab or open the notebook in local Jupyter. Choose **Run all** to compare Snowflake, GTE, BGE, E5 and Granite on the same 105 queries. Each model downloads its weights on first use. The notebook scores the returned cards and checks their order against each model’s published run. To run one method, change `METHOD = "all"` in the first code cell to a model name, `"custom"` for a recipe, or `"keyword"`. [Open in Colab](https://colab.research.google.com/#fileId=https://huggingface.co/datasets/UnpluggedAI/posa-retrieval-bench/blob/main/benchmark/retrieval/run.ipynb) · [Notebook in this checkout](retrieval/run.ipynb)
