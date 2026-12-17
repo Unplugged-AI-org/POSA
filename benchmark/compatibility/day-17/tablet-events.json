@@ -1,0 +1,66 @@
+{
+  "build": 26,
+  "api": 35,
+  "screen": "Welcome",
+  "source": "Android event log, milliseconds relative to am_proc_start. TotalTime is reported separately by am start -W.",
+  "startup_trial": {
+    "total_ms": 3805,
+    "event_offsets_ms_from_process_start": {
+      "am_proc_start": 0,
+      "am_proc_bound": 929,
+      "wm_on_create_called": 2748,
+      "wm_on_resume_called": 2759,
+      "wm_activity_launch_time": 3324
+    },
+    "perform_create_ms": 126,
+    "process_binding_to_create_event_ms": 1819
+  },
+  "full_regression": {
+    "total_ms": 8493,
+    "event_offsets_ms_from_process_start": {
+      "am_proc_start": 0,
+      "am_proc_bound": 1285,
+      "wm_on_create_called": 6712,
+      "wm_on_resume_called": 6718,
+      "wm_activity_launch_time": 7451
+    },
+    "perform_create_ms": 144,
+    "process_binding_to_create_event_ms": 5427
+  },
+  "waited_for_idle": {
+    "total_ms": 1099,
+    "event_offsets_ms_from_process_start": {
+      "am_proc_start": 0,
+      "am_proc_bound": 285,
+      "wm_on_create_called": 767,
+      "wm_on_resume_called": 779,
+      "wm_activity_launch_time": 993
+    },
+    "perform_create_ms": 125,
+    "process_binding_to_create_event_ms": 482,
+    "method": {
+      "settled": true,
+      "wait_s": 15.282,
+      "threshold_pct": 30,
+      "consecutive_required": 2,
+      "target_seconds": 5,
+      "timeout_s": 150
+    },
+    "samples_before_launch": [
+      {
+        "seconds": 5.11,
+        "busy_pct": 45.522
+      },
+      {
+        "seconds": 5.1,
+        "busy_pct": 9.086
+      },
+      {
+        "seconds": 5.09,
+        "busy_pct": 19.297
+      }
+    ],
+    "settings_total_ms": 1056,
+    "cold_repeat_total_ms": 815
+  }
+}

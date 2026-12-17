@@ -1,0 +1,248 @@
+{
+  "date": "2026-12-17",
+  "device": "Android 15 tablet emulator",
+  "api": 35,
+  "abi": "arm64-v8a",
+  "image": "Google APIs revision 9",
+  "emulator": "36.6.11.0",
+  "gpu": "SwiftShader",
+  "display_px": [
+    1280,
+    800
+  ],
+  "dpi": 160,
+  "cores": 4,
+  "ram_allocated_mib": 2560,
+  "app": "ai.unplugged.posa.debug",
+  "delivery": "adb push + pm install",
+  "location_granted": false,
+  "network": "Airplane mode on, Wi-Fi disabled, no default network",
+  "timing": "am start -W TotalTime at first display, all launches COLD",
+  "day16": {
+    "build": 25,
+    "welcome_first_install_ms": 19666,
+    "welcome_after_reinstall_ms": 901,
+    "slow_start_log_lines_during_first_display_interval": 25,
+    "max_start_process_warning_ms": 5893
+  },
+  "test_apk_sha256": {
+    "25": "73fe872a1019e1528b5126fb679dca51736bfee62c3dd4e6ea8bca1693b1e4b0",
+    "26": "16558c9828940cd3040a55ee9a7172aa182b0f9d098058c70b85abeb73b82d33"
+  },
+  "apk_sha256": {
+    "25": "8cc2e92f2f8b6b2afd89c0ab790e7559480ac0d250a5ccd9b69201b04d0059eb",
+    "26": "497135354198be5636d71d6379b5a1437c0124691e4f7f2a3af40f5f4caef2a3"
+  },
+  "trials": [
+    {
+      "build": 25,
+      "boot_completed_s": 40.816,
+      "launcher_ready_s": 44.619,
+      "observations": [
+        {
+          "condition": "fresh",
+          "target": "Welcome",
+          "total_ms": 2790,
+          "wait_ms": 2812,
+          "uptime_before_s": 77.59,
+          "load1_before": 22.67,
+          "other_process_starts": 0,
+          "slow_start_log_lines": 9,
+          "max_start_process_warning_ms": 317,
+          "cpu_busy_pct": 96.7,
+          "created_to_launch_ms": 901,
+          "perform_create_ms": 177
+        },
+        {
+          "condition": "control1",
+          "target": "Settings",
+          "total_ms": 1766,
+          "wait_ms": 1789,
+          "uptime_before_s": 86.07,
+          "load1_before": 22.33,
+          "other_process_starts": 0,
+          "slow_start_log_lines": 5,
+          "max_start_process_warning_ms": 231,
+          "cpu_busy_pct": 81.9,
+          "created_to_launch_ms": 875,
+          "perform_create_ms": 101
+        },
+        {
+          "condition": "repeat1",
+          "target": "Welcome",
+          "total_ms": 1115,
+          "wait_ms": 1160,
+          "uptime_before_s": 89.6,
+          "load1_before": 22.33,
+          "other_process_starts": 0,
+          "slow_start_log_lines": 5,
+          "max_start_process_warning_ms": 86,
+          "cpu_busy_pct": 79.7,
+          "created_to_launch_ms": 343,
+          "perform_create_ms": 98
+        },
+        {
+          "condition": "repeat2",
+          "target": "Welcome",
+          "total_ms": 1202,
+          "wait_ms": 1205,
+          "uptime_before_s": 94.58,
+          "load1_before": 20.94,
+          "other_process_starts": 0,
+          "slow_start_log_lines": 5,
+          "max_start_process_warning_ms": 190,
+          "cpu_busy_pct": 93.7,
+          "created_to_launch_ms": 350,
+          "perform_create_ms": 66
+        },
+        {
+          "condition": "reinstall",
+          "target": "Welcome",
+          "total_ms": 861,
+          "wait_ms": 863,
+          "uptime_before_s": 116.3,
+          "load1_before": 16.75,
+          "other_process_starts": 0,
+          "slow_start_log_lines": 5,
+          "max_start_process_warning_ms": 78,
+          "cpu_busy_pct": 69.8,
+          "created_to_launch_ms": 303,
+          "perform_create_ms": 92
+        },
+        {
+          "condition": "control2",
+          "target": "Settings",
+          "total_ms": 926,
+          "wait_ms": 937,
+          "uptime_before_s": 120.74,
+          "load1_before": 15.49,
+          "other_process_starts": 0,
+          "slow_start_log_lines": 0,
+          "max_start_process_warning_ms": 0,
+          "cpu_busy_pct": 62.6,
+          "created_to_launch_ms": 360,
+          "perform_create_ms": 64
+        },
+        {
+          "condition": "repeat3",
+          "target": "Welcome",
+          "total_ms": 783,
+          "wait_ms": 790,
+          "uptime_before_s": 122.75,
+          "load1_before": 15.49,
+          "other_process_starts": 0,
+          "slow_start_log_lines": 0,
+          "max_start_process_warning_ms": 0,
+          "cpu_busy_pct": 75.1,
+          "created_to_launch_ms": 368,
+          "perform_create_ms": 62
+        }
+      ]
+    },
+    {
+      "build": 26,
+      "boot_completed_s": 27.153,
+      "launcher_ready_s": 33.151,
+      "observations": [
+        {
+          "condition": "fresh",
+          "target": "Welcome",
+          "total_ms": 3805,
+          "wait_ms": 3821,
+          "uptime_before_s": 63.37,
+          "load1_before": 23.02,
+          "other_process_starts": 0,
+          "slow_start_log_lines": 5,
+          "max_start_process_warning_ms": 155,
+          "cpu_busy_pct": 97.3,
+          "created_to_launch_ms": 576,
+          "perform_create_ms": 126
+        },
+        {
+          "condition": "control1",
+          "target": "Settings",
+          "total_ms": 1274,
+          "wait_ms": 1306,
+          "uptime_before_s": 72.76,
+          "load1_before": 26.63,
+          "other_process_starts": 0,
+          "slow_start_log_lines": 5,
+          "max_start_process_warning_ms": 59,
+          "cpu_busy_pct": 75.6,
+          "created_to_launch_ms": 699,
+          "perform_create_ms": 106
+        },
+        {
+          "condition": "repeat1",
+          "target": "Welcome",
+          "total_ms": 844,
+          "wait_ms": 848,
+          "uptime_before_s": 75.66,
+          "load1_before": 24.9,
+          "other_process_starts": 0,
+          "slow_start_log_lines": 5,
+          "max_start_process_warning_ms": 53,
+          "cpu_busy_pct": 79.5,
+          "created_to_launch_ms": 325,
+          "perform_create_ms": 93
+        },
+        {
+          "condition": "repeat2",
+          "target": "Welcome",
+          "total_ms": 1087,
+          "wait_ms": 1097,
+          "uptime_before_s": 79.84,
+          "load1_before": 24.9,
+          "other_process_starts": 0,
+          "slow_start_log_lines": 5,
+          "max_start_process_warning_ms": 108,
+          "cpu_busy_pct": 89.2,
+          "created_to_launch_ms": 324,
+          "perform_create_ms": 235
+        },
+        {
+          "condition": "reinstall",
+          "target": "Welcome",
+          "total_ms": 991,
+          "wait_ms": 995,
+          "uptime_before_s": 94.71,
+          "load1_before": 24.63,
+          "other_process_starts": 0,
+          "slow_start_log_lines": 5,
+          "max_start_process_warning_ms": 65,
+          "cpu_busy_pct": 79.2,
+          "created_to_launch_ms": 276,
+          "perform_create_ms": 96
+        },
+        {
+          "condition": "control2",
+          "target": "Settings",
+          "total_ms": 900,
+          "wait_ms": 901,
+          "uptime_before_s": 99.39,
+          "load1_before": 24.18,
+          "other_process_starts": 0,
+          "slow_start_log_lines": 5,
+          "max_start_process_warning_ms": 52,
+          "cpu_busy_pct": 56.6,
+          "created_to_launch_ms": 417,
+          "perform_create_ms": 81
+        },
+        {
+          "condition": "repeat3",
+          "target": "Welcome",
+          "total_ms": 773,
+          "wait_ms": 776,
+          "uptime_before_s": 101.36,
+          "load1_before": 22.64,
+          "other_process_starts": 0,
+          "slow_start_log_lines": 0,
+          "max_start_process_warning_ms": 0,
+          "cpu_busy_pct": 74.9,
+          "created_to_launch_ms": 289,
+          "perform_create_ms": 54
+        }
+      ]
+    }
+  ]
+}

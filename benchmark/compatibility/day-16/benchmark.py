@@ -15,6 +15,7 @@ import mapcheck
 ROOT = Path(__file__).resolve().parents[3]
 CASE = ROOT / "benchmark/offline-source.json"
 ASSETS = ROOT / "app/src/main/assets"
+VERSIONS = {25: "0.1.0-preview.15-debug", 26: "0.1.0-preview.17-debug"}
 
 
 def sha(data):
@@ -40,11 +41,12 @@ def verify_apk(ui, package, apk):
     return installed
 
 
-def profile(ui, build_root):
+def profile(ui, build_root, build):
     package = ui.shell("dumpsys package " + APP)
     require("notLaunched=true" in package, "Use an unopened app on a fresh emulator")
-    require("versionCode=25 " in package and "versionName=0.1.0-preview.15-debug" in package,
-            "Expected build 25 debug")
+    version = VERSIONS[build]
+    require(f"versionCode={build} " in package and f"versionName={version}" in package.split(),
+            f"Expected build {build} debug")
     config = ui.shell("dumpsys activity | grep mGlobalConfiguration | head -1")
     apks = build_root / "app/build/outputs/apk"
     return {
@@ -59,7 +61,7 @@ def profile(ui, build_root):
         "font_scale": float(re.search(r"\{([0-9.]+) ", config)[1]),
         "available_kib_before_first_launch": int(ui.shell("df -k /data | tail -1").split()[3]),
         "location": location_check(ui), "offline": ui.offline(),
-        "build": "0.1.0-preview.15-debug (25)", "channel": "adb install",
+        "build": f"{version} ({build})", "channel": "sideloaded debug APK",
         "installed_apk_sha256": verify_apk(ui, APP, apks / "debug/app-debug.apk"),
         "test_apk_sha256": verify_apk(ui, APP + ".test", apks / "androidTest/debug/app-debug-androidTest.apk"),
         "case_sha256": sha(CASE.read_bytes()),
@@ -92,8 +94,8 @@ def ask(ui, label):
     return {"title": title, "matched_characters": len(text), "excerpt_sha256": sha(text.encode())}
 
 
-def run(ui, results, build_root):
-    results.update(profile(ui, build_root))
+def run(ui, results, build_root, build):
+    results.update(profile(ui, build_root, build))
     results["fresh_launch_ms"] = ui.launch()
     ui.capture("welcome")
     ui.tap("open_ask")
@@ -118,12 +120,14 @@ if __name__ == "__main__":
     parser.add_argument("serial")
     parser.add_argument("output", type=Path)
     parser.add_argument("--build-root", type=Path, default=ROOT)
+    parser.add_argument("--build", type=int, choices=VERSIONS, default=25,
+                        help="Expected installed debug build (default: 25)")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=False)
     device = UI(args.serial, args.output)
     result = {"automation": "incomplete"}
     try:
-        run(device, result, args.build_root)
+        run(device, result, args.build_root, args.build)
     finally:
         result["taps"] = device.taps
         (args.output / "run.json").write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n")

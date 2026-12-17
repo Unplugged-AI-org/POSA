@@ -1,0 +1,122 @@
+{
+  "date": "2026-12-17",
+  "model": "Pixel 7",
+  "android": 17,
+  "api": 37,
+  "play_26": {
+    "source": "25b17b7380bd8abe96b1a2125a4b99c5d99013f9",
+    "channel": "Google Play closed Alpha",
+    "package": "ai.unplugged.posa",
+    "version": "0.1.0-preview.17",
+    "installer": "com.android.vending",
+    "google_play_signing_cert_sha256": "57415dfb9b670760178f0dc13ad918853281498c78fe12f73cfc876bfef8637b",
+    "split_sha256": {
+      "base.apk": "f2a1dcc13634ac1d9cbc4f913d60e60593272625e473610fe92d796102a040ba",
+      "split_config.arm64_v8a.apk": "ed237e144e1a9e420e6c2847c1f14fd1ddef943563a1f61836f4f02f0a722abe"
+    }
+  },
+  "upgrade": {
+    "from_build": 25,
+    "to_build": 26,
+    "in_place": true,
+    "location_and_notification_grants_retained": true
+  },
+  "tracking_location_permission": "precise",
+  "notification_id": 921,
+  "tracking_columns": [
+    "event",
+    "service_active",
+    "notification_present",
+    "map_stop_visible",
+    "location_requests_present"
+  ],
+  "tracking_checks": [
+    {
+      "build": 26,
+      "action": "dismiss",
+      "observations": [
+        ["before", false, false, false, false],
+        ["running", true, true, true, true],
+        ["after shade", true, false, true, true],
+        ["return during session", true, false, true, true],
+        ["after map stop", false, false, false, false],
+        ["reopened", false, false, false, false]
+      ],
+      "outcome": "pass"
+    },
+    {
+      "build": 26,
+      "action": "map",
+      "observations": [
+        ["before", false, false, false, false],
+        ["running", true, true, true, true],
+        ["after map stop", false, false, false, false],
+        ["reopened", false, false, false, false]
+      ],
+      "outcome": "pass"
+    },
+    {
+      "build": 26,
+      "action": "notification",
+      "observations": [
+        ["before", false, false, false, false],
+        ["running", true, true, true, true],
+        ["after shade", false, false, false, false],
+        ["reopened", false, false, false, false]
+      ],
+      "outcome": "pass"
+    },
+    {
+      "build": 26,
+      "action": "blocked",
+      "observations": [
+        ["before", false, false, false, false],
+        ["running", true, false, true, true],
+        ["after map stop", false, false, false, false],
+        ["reopened", false, false, false, false]
+      ],
+      "outcome": "pass"
+    }
+  ],
+  "notification_permission_restored": true,
+  "offline": {
+    "airplane_mode": true,
+    "wifi": false,
+    "default_network": false,
+    "tracking": false,
+    "source_case_sha256": "b4b00b7327cc752dfdfe31ffc0587e011a6f9ff3493f4cae37fc743ebff12abf",
+    "excerpt_sha256": "5d5c17c3c670e3fa45bf48fcae5b1b8255b7de7604878cdd8fccb44ee6167e76",
+    "upgraded_installation": {
+      "matched_characters": [
+        879,
+        879
+      ],
+      "cold_restart_between_reads": true,
+      "map": "Offline map",
+      "scale_km": [
+        100,
+        50
+      ]
+    },
+    "fresh_data_same_play_apks": {
+      "matched_characters": [
+        879
+      ],
+      "location_permission": false,
+      "map": "Pennsylvania map",
+      "scale_m": [
+        200,
+        100
+      ],
+      "after_cold_restart": {
+        "trip": "Pittsburgh overnight",
+        "unfinished_tasks": 2,
+        "headlamp_links": 2,
+        "missing_items": 1,
+        "waypoint": "Pittsburgh sample",
+        "matches_public_default": true
+      }
+    },
+    "sample_retention_across_play_update_tested": false
+  }
+}
