@@ -36,6 +36,10 @@ For the Play 26 saved-data check, we used the same Play-signed APKs in a separat
 
 The local copies used a [separate application ID](isolated.gradle) and the same debug signing key. We verified the original installation time and data directory through the local update. Only this isolated installation had sample records before the 25 → 26 upgrade.
 
+## Tablet startup
+
+The [Android 15 tablet investigation](tablet-startup.md) repeated the original Welcome launch on fresh emulators. The earlier 19.7-second delay did not recur in ten cold starts. First launches took 2.79 seconds on Build 25 and 3.81 seconds on Build 26. Both took under a second after reinstalling on the running emulators. The cause remains open.
+
 ## Repeat the tracking check
 
 To install a separate copy of Build 26, run these commands from the repository root with one test device connected. Use the same application ID and signing key as the sample Build 25 installation for an upgrade. Leave your Google Play installation in place.
