@@ -1,0 +1,297 @@
+{
+  "date": "2026-12-17",
+  "model": "Pixel 7",
+  "android": 17,
+  "api": 37,
+  "display_px": [
+    1080,
+    2400
+  ],
+  "density_dpi": 420,
+  "font_scale": 1.0,
+  "free_storage_before_testing": "80 GiB (rounded)",
+  "public_sample": "2026-12-14.1",
+  "source_case_sha256": "b4b00b7327cc752dfdfe31ffc0587e011a6f9ff3493f4cae37fc743ebff12abf",
+  "excerpt_sha256": "5d5c17c3c670e3fa45bf48fcae5b1b8255b7de7604878cdd8fccb44ee6167e76",
+  "play_25": {
+    "source": "aa00d35e56afa231f400c9eb7cf6ff8348811f91",
+    "split_sha256": {
+      "base.apk": "2aa758331cb3bfe150669d22f761d3620dce3cf71ad06cc9d3d80be9ca46f4e0",
+      "split_config.arm64_v8a.apk": "4bcfea530b8df6fae331887fc620b25d16fc156274184503466e947140bde493"
+    }
+  },
+  "local_25_source": "b4b59c72159ea6a622db3537ad731ae7813bcec3",
+  "local_26_changed_file_sha256": {
+    "app/build.gradle.kts": "e8630d1d75cf11b3552e9b298622f31e3c5f288fd135bd5e200492acfe35decb",
+    "app/src/main/posa/MapLocation.kt": "2244b0a540cc647ff2dfb5fc515e4f22eb4e505dc4f6af263e93954a11a70e1f",
+    "app/src/main/posa/MapTrackingService.kt": "36750336ce24d5b29768445e0d20a5442976c2947ec6703203ff4673ffba7b9b",
+    "app/src/main/res/values/map_tracking_ui.xml": "fae84f8d114976cc33e195394c95d23cdd86189eec5f0eabd6a19256585141bd",
+    "app/src/main/res/values/privacy.xml": "d00fdf8371b49ac35d2f644c840db35e8d191c550447450dc2759382b8cce3ed",
+    "app/src/androidTest/java/ai/unplugged/posa/MapTrackingTest.kt": "6a246fd840b5d35225268549772e1b116daa10c450bcea2f2d4b51609dce3058"
+  },
+  "isolated_apk_sha256": {
+    "isolated-25.apk": "5cd119218149ff7dd9b56ce7be1f243bd9fbb25f5bb8ed2aaaca45def1508475",
+    "isolated-26.apk": "a0ff3fb501f1d6a42854cfb81f719e5304c03f5bb3472a8dcb2b5a54e2c828aa"
+  },
+  "offline_walkthroughs": [
+    {
+      "version": "0.1.0-preview.15",
+      "channel": "Play",
+      "package": "ai.unplugged.posa",
+      "location_grants": {
+        "FINE": "true",
+        "COARSE": "true"
+      },
+      "source_runs_utc": [
+        "2026-12-17T18:02:47+00:00",
+        "2026-12-17T18:02:58+00:00"
+      ],
+      "passage_length": [
+        879,
+        879
+      ],
+      "map_scale_m": [
+        100000,
+        50000
+      ],
+      "saved_trip_and_waypoint": "unrun"
+    },
+    {
+      "version": "0.1.0-preview.15-debug",
+      "channel": "isolated debug",
+      "package": "ai.unplugged.posa.day17.debug",
+      "location_grants": {
+        "FINE": "false",
+        "COARSE": "false"
+      },
+      "source_runs_utc": [
+        "2026-12-17T17:54:42+00:00",
+        "2026-12-17T17:54:52+00:00"
+      ],
+      "passage_length": [
+        879,
+        879
+      ],
+      "map_scale_m": [
+        200,
+        100
+      ],
+      "saved_trip_and_waypoint": "pass after restart"
+    },
+    {
+      "version": "0.1.0-preview.17-debug",
+      "channel": "isolated debug",
+      "package": "ai.unplugged.posa.day17.debug",
+      "location_grants": {
+        "FINE": "false",
+        "COARSE": "false"
+      },
+      "source_runs_utc": [
+        "2026-12-17T17:59:03+00:00",
+        "2026-12-17T17:59:13+00:00"
+      ],
+      "passage_length": [
+        879,
+        879
+      ],
+      "map_scale_m": [
+        200,
+        100
+      ],
+      "saved_trip_and_waypoint": "pass after in-place upgrade"
+    }
+  ],
+  "tracking_location_permission": "precise",
+  "notification_id": 921,
+  "tracking_columns": [
+    "utc",
+    "event",
+    "service_active",
+    "notification_present",
+    "map_stop_visible"
+  ],
+  "tracking_checks": [
+    {
+      "build": 25,
+      "action": "dismiss",
+      "observations": [
+        [
+          "2026-12-17T17:53:11+00:00",
+          "before",
+          false,
+          false,
+          false
+        ],
+        [
+          "2026-12-17T17:53:15+00:00",
+          "running",
+          true,
+          true,
+          false
+        ],
+        [
+          "2026-12-17T17:53:23+00:00",
+          "after shade",
+          true,
+          false,
+          false
+        ]
+      ],
+      "outcome": "No visible stop action. Android stopped the test app."
+    },
+    {
+      "build": 26,
+      "action": "dismiss",
+      "observations": [
+        [
+          "2026-12-17T18:00:51+00:00",
+          "before",
+          false,
+          false,
+          false
+        ],
+        [
+          "2026-12-17T18:00:57+00:00",
+          "running",
+          true,
+          true,
+          true
+        ],
+        [
+          "2026-12-17T18:01:05+00:00",
+          "after shade",
+          true,
+          false,
+          true
+        ],
+        [
+          "2026-12-17T18:01:12+00:00",
+          "return during session",
+          true,
+          false,
+          true
+        ],
+        [
+          "2026-12-17T18:01:15+00:00",
+          "after map stop",
+          false,
+          false,
+          false
+        ],
+        [
+          "2026-12-17T18:01:21+00:00",
+          "reopened",
+          false,
+          false,
+          false
+        ]
+      ],
+      "outcome": "Stopped, no provider requests for the test package, stayed off on reopen."
+    },
+    {
+      "build": 26,
+      "action": "map",
+      "observations": [
+        [
+          "2026-12-17T18:01:25+00:00",
+          "before",
+          false,
+          false,
+          false
+        ],
+        [
+          "2026-12-17T18:01:28+00:00",
+          "running",
+          true,
+          true,
+          true
+        ],
+        [
+          "2026-12-17T18:01:31+00:00",
+          "after map stop",
+          false,
+          false,
+          false
+        ],
+        [
+          "2026-12-17T18:01:37+00:00",
+          "reopened",
+          false,
+          false,
+          false
+        ]
+      ],
+      "outcome": "Stopped, no provider requests for the test package, stayed off on reopen."
+    },
+    {
+      "build": 26,
+      "action": "notification",
+      "observations": [
+        [
+          "2026-12-17T18:01:40+00:00",
+          "before",
+          false,
+          false,
+          false
+        ],
+        [
+          "2026-12-17T18:01:43+00:00",
+          "running",
+          true,
+          true,
+          true
+        ],
+        [
+          "2026-12-17T18:01:53+00:00",
+          "after shade",
+          false,
+          false,
+          false
+        ],
+        [
+          "2026-12-17T18:01:59+00:00",
+          "reopened",
+          false,
+          false,
+          false
+        ]
+      ],
+      "outcome": "Stopped, no provider requests for the test package, stayed off on reopen."
+    },
+    {
+      "build": 26,
+      "action": "blocked",
+      "observations": [
+        [
+          "2026-12-17T18:02:20+00:00",
+          "before",
+          false,
+          false,
+          false
+        ],
+        [
+          "2026-12-17T18:02:24+00:00",
+          "running",
+          true,
+          false,
+          true
+        ],
+        [
+          "2026-12-17T18:02:27+00:00",
+          "after map stop",
+          false,
+          false,
+          false
+        ],
+        [
+          "2026-12-17T18:02:33+00:00",
+          "reopened",
+          false,
+          false,
+          false
+        ]
+      ],
+      "outcome": "Stopped, no provider requests for the test package, stayed off on reopen."
+    }
+  ]
+}

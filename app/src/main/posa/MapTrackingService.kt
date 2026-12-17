@@ -254,7 +254,7 @@ class MapTrackingService : Service() {
     }
 
     companion object {
-        internal const val CHANNEL = "map_tracking"
+        private const val CHANNEL = "map_tracking"
         private const val STOP = "ai.unplugged.posa.STOP_MAP_TRACKING"
         private const val NOTIFICATION_ID = 921
         internal var starting = false
