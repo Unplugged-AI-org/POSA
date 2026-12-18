@@ -8,6 +8,8 @@ Portable Offline Survival Assistant (POSA) is a free, open-source Android app fr
 
 Google Play released **Build 26** (`0.1.0-preview.17`) to eligible U.S. testers on December 17, 2026. You can check your installed version in Android’s **App info** for POSA.
 
+[**Day 18 accessibility checks**](benchmark/accessibility/day-18/README.md) cover the Build 27 source button, large text and Field Kit input changes. Check the Play version above before comparing results.
+
 **Build 26 keeps Stop tracking on the map** throughout an active session, even if you dismiss the notification or start with notifications turned off. If you're still on Build 25 and the stop control is missing, open Android’s **App info → POSA → Force stop** to end the session, then update POSA.
 
 On your Android phone, use the **same Google account** in your browser and the Play Store. Already a group member? Start at step 2.
@@ -86,7 +88,7 @@ On a Pixel 7, we switched off Wi-Fi after the Pittsburgh map arrived and before 
 
 Use JDK 17 or 21, Python 3.9+, and the Android SDK with platform 36, Build Tools 35.0.0, and Platform Tools. Set `JAVA_HOME` and `ANDROID_HOME`.
 
-The [current source](app/build.gradle.kts) builds `0.1.0-preview.17` (code 26), which keeps **Stop tracking** available on the map. To reproduce an earlier build, select its revision after cloning.
+The [current source](app/build.gradle.kts) builds `0.1.0-preview.18` (code 27). It keeps **Hide sources** visible when the passage opens and wraps long Field Kit names. To reproduce an earlier build, select its revision after cloning.
 
 ```sh
 git clone https://github.com/Unplugged-AI-org/POSA.git
@@ -95,6 +97,7 @@ cd POSA
 
 | Build | Checkout command |
 | --- | --- |
+| Build 27 · `0.1.0-preview.18` | `git switch --detach cc88753` |
 | Build 26 · `0.1.0-preview.17` | `git switch --detach 25b17b7` |
 | Build 25 · `0.1.0-preview.15` | `git switch --detach aa00d35` |
 | Build 24 · `0.1.0-preview.14.3` | `git switch --detach 7800df5` |

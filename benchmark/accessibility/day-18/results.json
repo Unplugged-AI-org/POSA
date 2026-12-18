@@ -1,0 +1,347 @@
+{
+  "date": "2026-12-18",
+  "source": "cc88753b93addb0f0e226270d9132fe72e41cddc",
+  "baseline": "68c28bb4a330476ce65b16d8d44478370d7678f2",
+  "case_sha256": "b4b00b7327cc752dfdfe31ffc0587e011a6f9ff3493f4cae37fc743ebff12abf",
+  "excerpt_sha256": "5d5c17c3c670e3fa45bf48fcae5b1b8255b7de7604878cdd8fccb44ee6167e76",
+  "pixel": {
+    "model": "Pixel 7",
+    "android": 17,
+    "api": 37,
+    "display_px": [
+      1080,
+      2400
+    ],
+    "dpi": 420,
+    "channel": "isolated debug APK",
+    "package": "ai.unplugged.posa.day18.debug",
+    "baseline_sha256": "3ff9d18d54c9f5be3809f85807b02bd040971617af096d583fbbbf1cccc300a2",
+    "debug_sha256": "50158002ce240ad760dfc950039a9c2ef8cd62629064f146ef6b36ddaa41d615",
+    "instrumentation_sha256": "3ea3f4b33174509fdea0a41c855d63cc520b1c3ccf468856a7b66e4762c38b7c",
+    "runs": [
+      {
+        "build": 26,
+        "font_scale": 1.0,
+        "offline": true,
+        "show_before_px": [
+          63,
+          2066,
+          413,
+          2192
+        ],
+        "hide_at_open_px": null,
+        "source_title": "Build A Kit",
+        "matching_characters": 879,
+        "attribution_reached": true,
+        "show_after_collapse_px": [
+          63,
+          2066,
+          413,
+          2192
+        ],
+        "question_preserved": true
+      },
+      {
+        "build": 26,
+        "font_scale": 2.0,
+        "offline": true,
+        "show_before_px": [
+          63,
+          2133,
+          657,
+          2274
+        ],
+        "hide_at_open_px": null,
+        "source_title": "Build A Kit",
+        "matching_characters": 879,
+        "attribution_reached": true,
+        "show_after_collapse_px": [
+          63,
+          2133,
+          657,
+          2274
+        ],
+        "question_preserved": true
+      },
+      {
+        "build": 27,
+        "font_scale": 1.0,
+        "offline": true,
+        "show_before_px": [
+          63,
+          2066,
+          413,
+          2192
+        ],
+        "hide_at_open_px": [
+          63,
+          136,
+          342,
+          262
+        ],
+        "source_title": "Build A Kit",
+        "matching_characters": 879,
+        "attribution_reached": true,
+        "show_after_collapse_px": [
+          63,
+          2066,
+          413,
+          2192
+        ],
+        "question_preserved": true,
+        "instrumentation_passed": 3
+      },
+      {
+        "build": 27,
+        "font_scale": 2.0,
+        "offline": true,
+        "show_before_px": [
+          63,
+          2133,
+          657,
+          2274
+        ],
+        "hide_at_open_px": [
+          63,
+          136,
+          524,
+          277
+        ],
+        "source_title": "Build A Kit",
+        "matching_characters": 879,
+        "attribution_reached": true,
+        "show_after_collapse_px": [
+          63,
+          2133,
+          657,
+          2274
+        ],
+        "question_preserved": true,
+        "instrumentation_passed": 3
+      }
+    ],
+    "field_kit": {
+      "trip_retained": true,
+      "name_field_height_px_at_default": {
+        "26": 118,
+        "27": 126
+      },
+      "max_text_draft_lines": 4,
+      "cancel_retained_original": true
+    },
+    "talkback": {
+      "version": "17.2",
+      "font_scale": 1.0,
+      "offline": true,
+      "keyboard_focus": [
+        "Hide sources",
+        "Show sources (1)",
+        "Hide sources",
+        "Passage",
+        "Hide sources",
+        "Show sources (1)"
+      ],
+      "spoken_words_verified": false,
+      "touch_gestures_verified": false
+    }
+  },
+  "emulators": [
+    {
+      "android": "12",
+      "api": 31,
+      "profile": "POSA_Day16_day18_small12",
+      "display_px": [
+        720,
+        1280
+      ],
+      "dpi": 320,
+      "abi": "arm64-v8a",
+      "build": "0.1.0-preview.18-debug (27)",
+      "channel": "sideloaded debug APK",
+      "setup_utc": "2026-12-18T16:14:00+00:00",
+      "model": "sdk_gphone64_arm64",
+      "virtual_cores": 4,
+      "memtotal_kib": 2013212,
+      "location": "fine and coarse denied",
+      "case_sha256": "b4b00b7327cc752dfdfe31ffc0587e011a6f9ff3493f4cae37fc743ebff12abf",
+      "debug_sha256": "5c9821b3e3ad478dccb6fde5ea3e41aae70fa911d5d100567aed3018e282359c",
+      "instrumentation_sha256": "4d521efd81770c7ff37453a1314e62da388be6083164481d8b9694875b177934",
+      "font_options": [
+        0.85,
+        1.0,
+        1.15,
+        1.3
+      ],
+      "runs": {
+        "default": {
+          "font_scale": 1.0,
+          "offline": "airplane mode, Wi-Fi disabled, no default network",
+          "instrumentation_passed": 3
+        },
+        "max": {
+          "font_scale": 1.3,
+          "offline": "airplane mode, Wi-Fi disabled, no default network",
+          "instrumentation_passed": 3
+        }
+      }
+    },
+    {
+      "android": "15",
+      "api": 35,
+      "profile": "POSA_Day16_day18_tablet15",
+      "display_px": [
+        1280,
+        800
+      ],
+      "dpi": 160,
+      "abi": "arm64-v8a",
+      "build": "0.1.0-preview.18-debug (27)",
+      "channel": "sideloaded debug APK",
+      "setup_utc": "2026-12-18T16:15:48+00:00",
+      "model": "sdk_gphone64_arm64",
+      "virtual_cores": 4,
+      "memtotal_kib": 2531992,
+      "location": "fine and coarse denied",
+      "case_sha256": "b4b00b7327cc752dfdfe31ffc0587e011a6f9ff3493f4cae37fc743ebff12abf",
+      "debug_sha256": "5c9821b3e3ad478dccb6fde5ea3e41aae70fa911d5d100567aed3018e282359c",
+      "instrumentation_sha256": "4d521efd81770c7ff37453a1314e62da388be6083164481d8b9694875b177934",
+      "font_options": [
+        0.85,
+        1.0,
+        1.15,
+        1.3,
+        1.5,
+        1.8,
+        2.0
+      ],
+      "runs": {
+        "default": {
+          "font_scale": 1.0,
+          "offline": "airplane mode, Wi-Fi disabled, no default network",
+          "instrumentation_passed": 3
+        },
+        "max": {
+          "font_scale": 2.0,
+          "offline": "airplane mode, Wi-Fi disabled, no default network",
+          "instrumentation_passed": 3
+        }
+      }
+    },
+    {
+      "android": "16",
+      "api": 36,
+      "profile": "POSA_Day16_day18_fresh16",
+      "display_px": [
+        1080,
+        2400
+      ],
+      "dpi": 420,
+      "abi": "arm64-v8a",
+      "build": "0.1.0-preview.18-debug (27)",
+      "channel": "sideloaded debug APK",
+      "setup_utc": "2026-12-18T16:10:24+00:00",
+      "model": "sdk_gphone64_arm64",
+      "virtual_cores": 2,
+      "memtotal_kib": 2532116,
+      "location": "fine and coarse denied",
+      "case_sha256": "b4b00b7327cc752dfdfe31ffc0587e011a6f9ff3493f4cae37fc743ebff12abf",
+      "debug_sha256": "5c9821b3e3ad478dccb6fde5ea3e41aae70fa911d5d100567aed3018e282359c",
+      "instrumentation_sha256": "4d521efd81770c7ff37453a1314e62da388be6083164481d8b9694875b177934",
+      "font_options": [
+        0.85,
+        1.0,
+        1.15,
+        1.3,
+        1.5,
+        1.8,
+        2.0
+      ],
+      "runs": {
+        "default": {
+          "font_scale": 1.0,
+          "started_utc": "2026-12-18T16:11:14.072092+00:00",
+          "offline": "airplane mode, Wi-Fi disabled, no default network",
+          "steps": [
+            "example",
+            "reviewed",
+            "show",
+            "source_title",
+            "excerpt",
+            "credit",
+            "hide",
+            "return"
+          ],
+          "characters": 879,
+          "excerpt_sha256": "5d5c17c3c670e3fa45bf48fcae5b1b8255b7de7604878cdd8fccb44ee6167e76",
+          "toggle_at_open": {
+            "label": "Hide sources",
+            "bounds": [
+              63,
+              63,
+              342,
+              189
+            ],
+            "height_dp": 48.0,
+            "width_dp": 106.28571428571429
+          },
+          "toggle_after_hide": {
+            "label": "Show sources (1)",
+            "bounds": [
+              63,
+              1993,
+              413,
+              2119
+            ],
+            "height_dp": 48.0,
+            "width_dp": 133.33333333333334
+          },
+          "instrumentation_passed": 3,
+          "opened_png_sha256": "66d8a243e92e7eb799b45eb405693d1be32ab280d18df268b5de8d8f977b91ee",
+          "closed_png_sha256": "12955fe7ffd975804bc07f6c7edbed8025c12d15c87b322e198a396c91f1b73a"
+        },
+        "max": {
+          "font_scale": 2.0,
+          "started_utc": "2026-12-18T16:12:16.229967+00:00",
+          "offline": "airplane mode, Wi-Fi disabled, no default network",
+          "steps": [
+            "example",
+            "reviewed",
+            "show",
+            "source_title",
+            "excerpt",
+            "credit",
+            "hide",
+            "return"
+          ],
+          "characters": 879,
+          "excerpt_sha256": "5d5c17c3c670e3fa45bf48fcae5b1b8255b7de7604878cdd8fccb44ee6167e76",
+          "toggle_at_open": {
+            "label": "Hide sources",
+            "bounds": [
+              63,
+              63,
+              524,
+              204
+            ],
+            "height_dp": 53.714285714285715,
+            "width_dp": 175.61904761904762
+          },
+          "toggle_after_hide": {
+            "label": "Show sources (1)",
+            "bounds": [
+              63,
+              2133,
+              657,
+              2274
+            ],
+            "height_dp": 53.714285714285715,
+            "width_dp": 226.28571428571428
+          },
+          "instrumentation_passed": 3,
+          "opened_png_sha256": "eb1eaa58a48e55764e4b3388757b106ed2881d753ac595e6b1e0d87cc4be46fd",
+          "closed_png_sha256": "daf39f348ecfef0d3294062337f9fedb315224f0ebe3269e8b847b52ce900cf7"
+        }
+      }
+    }
+  ]
+}
