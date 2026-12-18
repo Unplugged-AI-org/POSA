@@ -143,7 +143,7 @@ class MainActivity : PosaActivity() {
         val question = header.findViewById<EditText>(R.id.question)
         // Wrap the example without switching the keyboard's Search action to a newline.
         question.setHorizontallyScrolling(false)
-        question.maxLines = 4
+        question.maxLines = 6
         val answer = header.findViewById<Button>(R.id.answer)
         val status = header.findViewById<TextView>(R.id.status)
         val evidenceNotice = header.findViewById<TextView>(R.id.evidence_notice)
@@ -162,12 +162,22 @@ class MainActivity : PosaActivity() {
         }
 
         fun restorePosition(saved: Bundle) {
-            page.setSelectionFromTop(saved.getInt("first_result_row"), saved.getInt("first_result_offset"))
+            // ListView adds its top padding to the offset. Wait for the system bar
+            // insets on recreation or the saved row can end up behind the status bar.
+            val revision = searchRevision
+            page.post {
+                if (page.isAttachedToWindow && searchRevision == revision) {
+                    page.setSelectionFromTop(saved.getInt("first_result_row"), saved.getInt("first_result_offset"))
+                }
+            }
         }
 
         fun showSource(expanded: Boolean) {
             source.visibility = if (expanded) View.VISIBLE else View.GONE
             toggle.setText(if (expanded) R.string.hide_sources else R.string.show_sources)
+            toggle.stateDescription = getString(
+                if (expanded) R.string.sources_expanded else R.string.sources_collapsed
+            )
         }
 
         fun clearAnswer() {
@@ -254,7 +264,8 @@ class MainActivity : PosaActivity() {
         toggle.setOnClickListener {
             val expand = source.visibility != View.VISIBLE
             showSource(expand)
-            if (expand) scrollToHeading(source)
+            // Keep the control above the excerpt in view for the return trip.
+            if (expand) scrollToHeading(toggle)
         }
         question.setText(state?.getString("question").orEmpty())
         if (state?.getBoolean("submitted") == true) showAnswer(state)
