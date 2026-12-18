@@ -41,6 +41,8 @@
     <string name="steps_format">%1$d. %2$s</string>
     <string name="show_sources">Show sources (1)</string>
     <string name="hide_sources">Hide sources</string>
+    <string name="sources_expanded">Expanded</string>
+    <string name="sources_collapsed">Collapsed</string>
     <string name="sources_heading">Source excerpts and citations</string>
     <string name="source_id">[S1]</string>
     <string name="source_attribution">%1$s\n%2$s</string>

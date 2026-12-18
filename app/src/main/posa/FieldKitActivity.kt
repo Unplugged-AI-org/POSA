@@ -257,6 +257,12 @@ class FieldKitActivity : PosaActivity() {
             setSingleLine(!note)
             inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES or
                 (if (note) InputType.TYPE_TEXT_FLAG_MULTI_LINE else 0)
+            // Keep the keyboard's single-line action for names. Let the dialog scroll long drafts.
+            if (!note) {
+                setHorizontallyScrolling(false)
+                maxLines = Int.MAX_VALUE
+            }
+            minimumHeight = dp(48)
             minLines = if (note) 3 else 1
             gravity = Gravity.TOP or Gravity.START
             filters = arrayOf(InputFilter.LengthFilter(if (note) 2000 else 120))
