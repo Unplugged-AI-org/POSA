@@ -4,7 +4,7 @@ You can check how Ask ranks cards on your computer. To try the actual questions,
 
 ## Run the focused test
 
-Follow [Build and install](README.md#build-and-install) for the Android toolchain and clone commands. From the repository root, run this before the full build. Stay online the first time so Gradle can fetch its dependencies. This command skips the map, model and search index. Building the APK later prepares about 390 MB of [map and search assets](release/public-sample.json).
+Follow [Build and install](README.md#build-and-install) for the Android toolchain and clone commands. From the repository root, run this before the full build. To reproduce the [tested Build 28 revision](benchmark/contributors/day-21/README.md#replay-on-build-28), use `git switch --detach aad5b99` after cloning. Stay online the first time so Gradle can fetch its dependencies. This command skips the map, model and search index. Building the APK later prepares about 390 MB of [map and search assets](release/public-sample.json).
 
 ```sh
 ./gradlew :app:testDebugUnitTest --tests 'ai.unplugged.posa.SnowflakeResultsTest'
@@ -34,7 +34,7 @@ The sample lacks instructions for sizing and fitting the slider. This is a **cov
 
 ## Report a problem
 
-Send one question to the **POSA maintainers** through the [Ask retrieval or coverage issue form](https://github.com/Unplugged-AI-org/POSA/issues/new?template=ask-retrieval.yml). If you can’t verify whether the pack contains an answer, choose **Unsure**. A notice alone cannot establish coverage.
+Send one question to the **POSA maintainers** through the [Ask retrieval or coverage issue form](https://github.com/Unplugged-AI-org/POSA/issues/new?template=ask-retrieval.yml). If the form is unavailable, open a [new issue](https://github.com/Unplugged-AI-org/POSA/issues/new) with the headings in the [worked report](benchmark/contributors/day-21/README.md). If you can’t verify whether the pack contains an answer, choose **Unsure**. A notice alone cannot establish coverage.
 
 Include the question and constraints, app and pack versions, device and Android version, connectivity, expected passage if known and what appeared. Use a reproducible public example and omit personal locations, trip notes, account details and device identifiers.
 

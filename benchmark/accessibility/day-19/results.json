@@ -1,0 +1,103 @@
+{
+  "checked_on": "2026-12-20",
+  "source_commit": "aad5b9947dc016b39ab71b9c5d9b492475c44bbb",
+  "build": 28,
+  "app_version": "0.1.0-preview.20-debug",
+  "sample": "posa-offline-ask@2026-12-14.1",
+  "instrumentation_classes": [
+    "ai.unplugged.posa.SourceAccessibilityTest",
+    "ai.unplugged.posa.FirstUseTest",
+    "ai.unplugged.posa.FieldKitInputTest"
+  ],
+  "pixel_7": {
+    "os": "Android 17",
+    "package": "ai.unplugged.posa.day20.debug",
+    "apk_sha256": "e8f94f4633b33cac596fce13451942957beedf5e86d5342f884e821710fed8b4",
+    "test_apk_sha256": "5d7647fd92c20bfafb0f0a6c6f2a2efc1870e27176e9eda3fa848c740afee025",
+    "orientation": "portrait",
+    "offline": true,
+    "instrumentation": [
+      {
+        "font_scale": 1.0,
+        "passed": 3,
+        "seconds": 2.343
+      },
+      {
+        "font_scale": 2.0,
+        "passed": 3,
+        "seconds": 2.619
+      }
+    ],
+    "talkback": {
+      "version": "17.2",
+      "input": "simulated touchscreen swipes and double-taps",
+      "observation": "device audio and focus screenshots",
+      "forward": [
+        "Build A Kit heading",
+        "To assemble your kit…",
+        "Ready.gov"
+      ],
+      "reverse": [
+        "To assemble your kit…",
+        "Build A Kit heading",
+        "Hide sources"
+      ],
+      "on_collapse": "Collapsed, focus on Show sources (1)",
+      "runs": [
+        {
+          "question": "What basic items belong in an emergency supply kit?",
+          "font_scale": 1.0,
+          "forward_passed": true,
+          "reverse_passed": true,
+          "collapse_passed": true
+        },
+        {
+          "question": "What basic items belong in an emergency supply kit?",
+          "font_scale": 2.0,
+          "forward_passed": true,
+          "reverse_passed": true,
+          "collapse_passed": true
+        },
+        {
+          "question": "What should a basic emergency kit include?",
+          "font_scale": 1.0,
+          "forward_passed": true,
+          "reverse_passed": true,
+          "collapse_passed": true
+        },
+        {
+          "question": "What should a basic emergency kit include?",
+          "font_scale": 2.0,
+          "forward_passed": true,
+          "reverse_passed": true,
+          "collapse_passed": true
+        }
+      ]
+    }
+  },
+  "emulator": {
+    "android_api": 36,
+    "abi": "arm64-v8a",
+    "screen": "1080x2400",
+    "density_dpi": 420,
+    "package": "ai.unplugged.posa.debug",
+    "installed_apk_sha256": "f413691e4fd0a9348f6d33be7a9b2fb9d3ad625ce2b0d7010173bf69b19763d9",
+    "installed_test_apk_sha256": "bc67ca282eb9e59292c34a24a2c02e5d4fa4b6f28e92aee0f18b019f1318dfa4",
+    "runs": [
+      {
+        "font_scale": 1.0,
+        "offline_before_and_after": true,
+        "passed": true,
+        "elapsed_seconds": 15.998,
+        "runner_seconds": 13.396
+      },
+      {
+        "font_scale": 2.0,
+        "offline_before_and_after": true,
+        "passed": true,
+        "elapsed_seconds": 14.948,
+        "runner_seconds": 12.782
+      }
+    ]
+  }
+}

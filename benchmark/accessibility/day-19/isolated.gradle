@@ -1,0 +1,8 @@
+// Exercise the first-run UI without touching the user's downloads.
+allprojects {
+    plugins.withId("com.android.application") {
+        androidComponents.finalizeDsl { config ->
+            config.defaultConfig.applicationId = 'ai.unplugged.posa.day20'
+        }
+    }
+}

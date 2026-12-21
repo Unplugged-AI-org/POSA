@@ -36,7 +36,7 @@ The emergency kit example comes with the app. You can skip map downloads and loc
 3. Tap **Show sources (1)** below the answer. Can you read **Build A Kit**? Scroll down if needed.
 4. Reconnect and [email the team](mailto:Software@unpluggedai.io) with your phone model, Android version, POSA version from App info, how you installed it and the first step that made you pause. If everything worked, tell us what you saw and whether you knew what to download before going offline.
 
-Google Play updated our Pixel 7 from Build 25 to **Build 26**. We opened the complete source offline twice, including after restarting POSA. All four tracking checks passed. Our account already belonged to the group. We’d like to hear how signup goes for new members. [Day 17 results](benchmark/compatibility/day-17/README.md) · [Build from source](#build-and-install)
+Our Pixel 7 updated from Build 26 to **Build 27** through Play. The source opened offline and we returned to the question at default and maximum text sizes. [Earlier tracking checks on Build 26](benchmark/compatibility/day-17/README.md) all passed. Our account already belonged to the group. We’d like to hear how signup goes for new members. [Build from source](#build-and-install)
 
 **Day 14 · Offline Maps.** Download any combination of the 50 U.S. states and D.C. Browse them together and search all downloads by name or distance. [Pixel 7 walkthrough](benchmark/offline-map-pixel-7/day-14/layout/README.md)
 
@@ -90,7 +90,7 @@ On a Pixel 7, we switched off Wi-Fi after the Pittsburgh map arrived and before 
 
 Use JDK 17 or 21, Python 3.9+, and the Android SDK with platform 36, Build Tools 35.0.0, and Platform Tools. Set `JAVA_HOME` and `ANDROID_HOME`.
 
-The [current source](app/build.gradle.kts) builds **Build 28** (`0.1.0-preview.20`). It gives the citation heading its own TalkBack stop. The focused JVM test can run before you build the APK. To reproduce an earlier build, select its revision after cloning.
+The [current source](app/build.gradle.kts) is **Build 28** (`0.1.0-preview.20`). It gives the citation heading [its own TalkBack stop](benchmark/accessibility/day-19/README.md). The [focused JVM test](CONTRIBUTING.md) can run before you build the APK. To reproduce an earlier build, select its revision after cloning.
 
 ```sh
 git clone https://github.com/Unplugged-AI-org/POSA.git
@@ -99,6 +99,7 @@ cd POSA
 
 | Build | Checkout command |
 | --- | --- |
+| Build 28 · `0.1.0-preview.20` | `git switch --detach aad5b99` |
 | Build 27 · `0.1.0-preview.18` | `git switch --detach cc88753` |
 | Build 26 · `0.1.0-preview.17` | `git switch --detach 25b17b7` |
 | Build 25 · `0.1.0-preview.15` | `git switch --detach aa00d35` |
@@ -116,7 +117,7 @@ python3 -B -m unittest discover -s scripts
 python3 scripts/verify_sample.py app/build/outputs/apk/debug/app-debug.apk
 ```
 
-The first build fetches the Pennsylvania map and about 119 MB of Snowflake search assets. Gradle verifies their checksums before packaging them. Debug builds use the application ID `ai.unplugged.posa.debug`. [Bundled asset versions, sizes, and checksums](release/public-sample.json)
+The first APK build or lint run prepares the 271 MB Pennsylvania map and about 119 MB of Snowflake search assets. Gradle verifies their checksums before packaging them. Debug builds use the application ID `ai.unplugged.posa.debug`. [Bundled asset versions, sizes, and checksums](release/public-sample.json)
 
 Install your build on a test device or emulator. If you use the published Day 10 APK directly on your phone, Android may ask you to allow installation from the browser or file manager that opened it. You can turn that permission off afterward. Android allows an in-place update when the installed APK and the replacement share a signing certificate. A local debug key normally differs from the one used for the published APK.
 

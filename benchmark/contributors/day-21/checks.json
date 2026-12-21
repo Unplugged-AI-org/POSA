@@ -1,0 +1,82 @@
+{
+  "revision": "aad5b9947dc016b39ab71b9c5d9b492475c44bbb",
+  "timings_seconds": {
+    "clone": 2.342,
+    "focused": 6.533,
+    "full": 77.146,
+    "scripts": 0.205,
+    "sample": 0.584,
+    "install": 11.792,
+    "search": 23.796,
+    "androidtest": 9.333
+  },
+  "clone_start_to_focus_result_seconds": 9.005,
+  "focused": {
+    "tests": 5,
+    "skipped": 0,
+    "errors": 0,
+    "failures": 0,
+    "suites": 1,
+    "generated_assets": false,
+    "asset_tasks": []
+  },
+  "full": {
+    "tests": 57,
+    "skipped": 0,
+    "errors": 0,
+    "failures": 0,
+    "suites": 12,
+    "generated_assets": true,
+    "asset_tasks": [
+      "> Task :app:prepareMapAsset",
+      "> Task :app:prepareSemanticAssets",
+      "> Task :app:verifyPublicSample",
+      "> Task :app:mergeDebugAssets"
+    ],
+    "readme_combined_build_succeeded": true
+  },
+  "lint": {
+    "Warning": 4,
+    "Error": 0
+  },
+  "python_tests": 17,
+  "verified_sample": true,
+  "installed_apk_sha256": "f413691e4fd0a9348f6d33be7a9b2fb9d3ad625ce2b0d7010173bf69b19763d9",
+  "matched_build_27_for_both_prompts": true,
+  "instrumentation": {
+    "source_commit": "aad5b9947dc016b39ab71b9c5d9b492475c44bbb",
+    "package": "ai.unplugged.posa.debug",
+    "version_code": 28,
+    "kind": "emulator",
+    "android_api": 36,
+    "abi": "arm64-v8a",
+    "screen": "1080x2400",
+    "density_dpi": 420,
+    "installed_apk_sha256": "f413691e4fd0a9348f6d33be7a9b2fb9d3ad625ce2b0d7010173bf69b19763d9",
+    "installed_test_apk_sha256": "bc67ca282eb9e59292c34a24a2c02e5d4fa4b6f28e92aee0f18b019f1318dfa4",
+    "test_apk_install_seconds": 0.328,
+    "classes": [
+      "ai.unplugged.posa.SourceAccessibilityTest",
+      "ai.unplugged.posa.FirstUseTest",
+      "ai.unplugged.posa.FieldKitInputTest"
+    ],
+    "runner": "androidx.test.runner.AndroidJUnitRunner",
+    "runs": [
+      {
+        "font_scale": 1.0,
+        "offline_before_and_after": true,
+        "passed": true,
+        "elapsed_seconds": 15.998,
+        "runner_seconds": 13.396
+      },
+      {
+        "font_scale": 2.0,
+        "offline_before_and_after": true,
+        "passed": true,
+        "elapsed_seconds": 14.948,
+        "runner_seconds": 12.782
+      }
+    ],
+    "restored_font_scale": 1.0
+  }
+}
