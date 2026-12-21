@@ -1,6 +1,6 @@
 # Build 28 on Android 11
 
-[Build 28 source](https://github.com/Unplugged-AI-org/POSA/commit/f140a3abaa2a0ab23af2e33b2cc9c7ece302ca41) supports Android 11 (API 30) and keeps target SDK 36. Google Play Build 27 requires Android 12. We tested local debug APKs on arm64 emulators. A physical Android 11 phone and Play delivery still need separate checks.
+The [tested Build 28 revision](https://github.com/Unplugged-AI-org/POSA/commit/f140a3abaa2a0ab23af2e33b2cc9c7ece302ca41) supports Android 11 (API 30) and keeps target SDK 36. The [Google Play submission](https://github.com/Unplugged-AI-org/POSA/commit/14939564f2747e12b78a50462ea1ef087feed063) uses the same app code. These results cover local debug APKs on arm64 emulators. We haven’t verified installation through Play or GPS reception on a physical Android 11 phone.
 
 ## Offline checks on December 20, 2026
 

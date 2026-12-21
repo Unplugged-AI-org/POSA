@@ -4,7 +4,7 @@ You can check how Ask ranks cards on your computer. To try the actual questions 
 
 ## Run the focused test
 
-Follow [Build and install](README.md#build-and-install) for the Android toolchain and clone commands. To reproduce the [Android 11 checks](benchmark/compatibility/android-11/README.md), use `git switch --detach f140a3a` after cloning. Stay online the first time so Gradle can fetch its dependencies.
+Follow [Build and install](README.md#build-and-install) for the Android toolchain and clone commands. Start on `main` and stay online the first time so Gradle can fetch its dependencies. The [Android 11 checks](benchmark/compatibility/android-11/README.md) include a separate test for GPS tracking.
 
 Run this from the repository root before the full build. It skips the map, model and search index. Building the APK later prepares about 390 MB of [map and search assets](release/public-sample.json).
 
