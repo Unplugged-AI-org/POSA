@@ -27,6 +27,7 @@ class MapActivity : PosaActivity() {
     private var mapView: MapView? = null
     private var waypoints: MapWaypoints? = null
     private var location: MapLocation? = null
+    private var trail: MapTrail? = null
     private var started = false
     private var stopWatchingPack: (() -> Unit)? = null
     private val states by lazy { StatePackStore.get(this) }
@@ -214,6 +215,10 @@ class MapActivity : PosaActivity() {
         }
         findViewById<TextView>(R.id.map_status).visibility = View.GONE
         container.addView(map, 0)
+        trail = MapTrail(
+            this, map, offline::covers, savedInstanceState?.getBoolean("retracing") == true,
+            browse = { location?.browseMap() }, follow = { location?.recenter() },
+        )
         waypoints = MapWaypoints(this, map, mapWorker, { offline.covers(it.latitude, it.longitude) }) {
             location?.browseMap()
         }.also {
@@ -236,7 +241,10 @@ class MapActivity : PosaActivity() {
         location = MapLocation(this, map, followCamera, covers = offline::covers) {
             waypoints?.selecting != true
         }
-        if (started) location?.start()
+        if (started) {
+            location?.start()
+            trail?.start()
+        }
     }
 
     private fun askAboutPlace(place: Waypoint) {
@@ -277,6 +285,7 @@ class MapActivity : PosaActivity() {
             }
         }
         location?.start()
+        trail?.start()
     }
 
     override fun onResume() {
@@ -288,6 +297,7 @@ class MapActivity : PosaActivity() {
         started = false
         stopWatchingStates?.invoke()
         stopWatchingStates = null
+        trail?.stop()
         location?.stop()
         super.onStop()
     }
@@ -295,6 +305,7 @@ class MapActivity : PosaActivity() {
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         waypoints?.saveState(outState)
+        trail?.let { outState.putBoolean("retracing", it.retracing) }
         location?.let { outState.putBoolean("follow_camera", it.followCamera) }
         val position = mapView?.model?.mapViewPosition?.mapPosition ?: return
         val mapCenter = position.latLong

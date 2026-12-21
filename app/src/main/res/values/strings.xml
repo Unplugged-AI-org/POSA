@@ -20,7 +20,7 @@
     <string name="location_unavailable">Location is unavailable. Tap My location to retry.</string>
     <string name="location_fix">Location at %1$s</string>
     <string name="location_approximate_fix">Approximate location at %1$s</string>
-    <string name="location_accuracy">%1$s · ±%2$d m</string>
+    <string name="location_accuracy">%1$s · ±%2$s</string>
     <string name="location_outside">%1$s · %2$s is outside this map.</string>
     <string name="zoom_in">Zoom in</string>
     <string name="zoom_out">Zoom out</string>
