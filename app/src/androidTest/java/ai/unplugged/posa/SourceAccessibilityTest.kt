@@ -42,23 +42,63 @@ class SourceAccessibilityTest {
                 list.offsetDescendantRectToMyCoords(toggle, bounds)
                 assertTrue("Clipped toggle: $bounds, top inset ${list.paddingTop}",
                     bounds.top >= list.paddingTop && bounds.bottom <= list.height - list.paddingBottom)
-                val title = activity.findViewById<TextView>(R.id.source_title)
-                assertTrue(title.isShown && title.isAccessibilityHeading)
-                assertEquals("Build A Kit", title.text.toString())
+                checkSourceOrder(list)
             }
             step(::checkOpen)
             screen.recreate()
             instrumentation.waitForIdleSync()
             step(::checkOpen)
             step { it.findViewById<Button>(R.id.toggle_sources).performClick() }
-            step { activity ->
+            fun checkClosed(activity: MainActivity, prompt: String) {
                 assertFalse(activity.findViewById<View>(R.id.source).isShown)
                 val toggle = activity.findViewById<Button>(R.id.toggle_sources)
                 assertEquals("Show sources (1)", toggle.text.toString())
                 assertEquals("Collapsed", toggle.createAccessibilityNodeInfo().stateDescription)
                 val question = activity.findViewById<EditText>(R.id.question)
-                assertEquals("What basic items belong in an emergency supply kit?", question.text.toString())
+                assertEquals(prompt, question.text.toString())
+                val children = arrayListOf<View>()
+                activity.findViewById<ListView>(android.R.id.list).addChildrenForAccessibility(children)
+                assertTrue(toggle in children)
+                assertFalse(children.any { it.id in sourceStops })
             }
+            step { checkClosed(it, "What basic items belong in an emergency supply kit?") }
+
+            val second = "What should a basic emergency kit include?"
+            step { it.findViewById<EditText>(R.id.question).setText(second) }
+            step { it.findViewById<Button>(R.id.answer).performClick() }
+            step { checkClosed(it, second) }
+            step { it.findViewById<Button>(R.id.toggle_sources).performClick() }
+            step(::checkOpen)
+            step { it.findViewById<Button>(R.id.toggle_sources).performClick() }
+            step { checkClosed(it, second) }
         }
+    }
+
+    private val sourceStops = listOf(R.id.source_heading, R.id.source_excerpt, R.id.source_attribution)
+
+    // Check the actual accessibility children in reading order. TalkBack speech and
+    // auto-scrolling across a long passage still need a device swipe walkthrough.
+    private fun checkSourceOrder(list: ListView) {
+        val children = arrayListOf<View>()
+        list.addChildrenForAccessibility(children)
+        val order = children.map { it.id }.dropWhile { it != R.id.toggle_sources }
+        assertEquals(listOf(R.id.toggle_sources) + sourceStops, order)
+        val heading = list.findViewById<View>(R.id.source_heading)
+        val node = heading.createAccessibilityNodeInfo()
+        assertTrue(node.isScreenReaderFocusable && node.isHeading)
+        assertEquals(
+            "Source excerpts and citations. [S1]. Build A Kit. Basic emergency supply kit.",
+            node.contentDescription
+        )
+        val title = heading.findViewById<TextView>(R.id.source_title)
+        assertTrue(title.isShown && title.isImportantForAccessibility)
+        assertEquals("Build A Kit", title.text.toString())
+        val catalog = ReviewedCatalog.load(list.resources.assets.open(ReviewedCatalog.ASSET_PATH))
+        val question = list.findViewById<EditText>(R.id.question).text.toString()
+        val source = requireNotNull(catalog.match(question)).source
+        val passage = list.findViewById<TextView>(R.id.source_excerpt)
+        assertEquals(source.excerpt, passage.text.toString())
+        val credit = list.findViewById<TextView>(R.id.source_attribution)
+        assertEquals("Ready.gov\nhttps://www.ready.gov/kit", credit.text.toString())
     }
 }

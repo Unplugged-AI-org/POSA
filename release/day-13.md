@@ -1,12 +1,12 @@
 # Day 13 · POSA Android release candidate
 
-> **December 17, 2026 update.** Google Play released **Build 26** (`0.1.0-preview.17`) to selected U.S. testers. [Join the closed test and try Ask offline](../README.md#join-the-closed-test). This page records the earlier build 20 rehearsal.
+> This page records the December 13 rehearsal for Build 20. See the [current Google Play test and signup instructions](../README.md#join-the-closed-test) for the latest build and supported Android versions.
 
 **December 13, 2026 · Google Play closed testing is on hold.** We signed version `0.1.0-preview.12` (20) and tested a fresh local install on a Pixel 7. Developer registration is still in progress. We have yet to upload the bundle or submit it for review. The latest public APK is the [Day 10 debug preview](https://github.com/Unplugged-AI-org/POSA/releases/tag/v0.1.0-preview.10).
 
 ## Closed-test instructions
 
-**For the current test, use the [Day 15 signup steps](../README.md#join-the-closed-test).** The instructions below were drafted before the track opened on December 14.
+The instructions below were drafted before the closed test opened on December 14.
 
 1. While online, open the invitation with the Google account that received it. Join the test, follow the Google Play link and install POSA. Record the version shown in Android’s app info.
 2. Open POSA and tap **Open Ask** if the welcome screen appears. The emergency kit example comes with the app. You can skip the Pittsburgh map download for this test.

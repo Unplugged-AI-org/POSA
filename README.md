@@ -2,15 +2,17 @@
 
 Portable Offline Survival Assistant (POSA) is a free, open-source Android app from Unplugged AI for hikers and campers. Save a trip checklist in Field Kit, find your location, mark waypoints and search 808 field-guide cards offline. Pennsylvania comes with the app.
 
-**Join the Android closed test.** We're looking for at least 12 people in the U.S. aged 18 or older with Android 12 or newer who can stay opted in on Google Play for 14 consecutive days.
+**[Join the Android closed test](#join-the-closed-test).** We’re looking for at least 12 U.S. testers aged 18 or older who can stay opted in on Google Play for 14 consecutive days. Android 11 support starts with Build 28.
+
+**Contribute from source.** [Run five search tests](CONTRIBUTING.md#run-the-focused-test) without downloading the map or model. [Try two offline questions](CONTRIBUTING.md#try-the-two-questions-offline) or [report a search problem](CONTRIBUTING.md#report-a-problem).
 
 ## Join the closed test
 
-Google Play released **Build 26** (`0.1.0-preview.17`) to eligible U.S. testers on December 17, 2026. You can check your installed version in Android’s **App info** for POSA.
+We submitted **Build 28** (`0.1.0-preview.20`) to Google Play for closed testing on December 20, 2026. It adds [Android 11 support](benchmark/compatibility/android-11/README.md) and lets [TalkBack read the source title](benchmark/accessibility/day-19/README.md) as a separate step in Ask.
 
-[**Day 18 accessibility checks**](benchmark/accessibility/day-18/README.md) cover the Build 27 source button, large text and Field Kit input changes. Check the Play version above before comparing results.
+**Using Android 11?** You’ll need Build 28 or later. If Google Play still offers Build 27 (`0.1.0-preview.18`), it requires Android 12 or newer. Check your installed version in Android’s **App info** for POSA.
 
-**Build 26 keeps Stop tracking on the map** throughout an active session, even if you dismiss the notification or start with notifications turned off. If you're still on Build 25 and the stop control is missing, open Android’s **App info → POSA → Force stop** to end the session, then update POSA.
+**Build 26 and later keep Stop tracking on the map** throughout an active session, even if you dismiss the notification or start with notifications turned off. If you're still on Build 25 and the stop control is missing, open Android’s **App info → POSA → Force stop** to end the session, then update POSA.
 
 On your Android phone, use the **same Google account** in your browser and the Play Store. Already a group member? Start at step 2.
 
@@ -34,7 +36,9 @@ The emergency kit example comes with the app. You can skip map downloads and loc
 3. Tap **Show sources (1)** below the answer. Can you read **Build A Kit**? Scroll down if needed.
 4. Reconnect and [email the team](mailto:Software@unpluggedai.io) with your phone model, Android version, POSA version from App info, how you installed it and the first step that made you pause. If everything worked, tell us what you saw and whether you knew what to download before going offline.
 
-Google Play updated our Pixel 7 from Build 25 to **Build 26**. We opened the complete source offline twice, including after restarting POSA. All four tracking checks passed. Our account already belonged to the group. We’d like to hear how signup goes for new members. [Day 17 results](benchmark/compatibility/day-17/README.md) · [Build from source](#build-and-install)
+**Using TalkBack on Build 28?** Swipe right once from **Hide sources**. You should hear “Build A Kit” before the passage. [See the Pixel 7 walkthrough](benchmark/accessibility/day-19/README.md#repeat-with-talkback).
+
+Our Pixel 7 updated from Build 26 to [Build 27 through Play](benchmark/accessibility/day-18/README.md). The source opened offline and we returned to the question at default and maximum text sizes. [Earlier tracking checks on Build 26](benchmark/compatibility/day-17/README.md) all passed. Our account already belonged to the group. We’d like to hear how signup goes for new members. [Build from source](#build-and-install)
 
 **Day 14 · Offline Maps.** Download any combination of the 50 U.S. states and D.C. Browse them together and search all downloads by name or distance. [Pixel 7 walkthrough](benchmark/offline-map-pixel-7/day-14/layout/README.md)
 
@@ -67,7 +71,7 @@ When Map asks about location, choose **Start tracking** or **Continue without lo
 
 After choosing **Start tracking**, allow Android location access if prompted. The blue marker follows your position. Swipe to explore, then tap **Recenter** to move the camera back to the current fix and resume following. With the phone flat, the compass arrow points along the top of the screen. With it upright, the arrow points where the rear camera faces. [Phone orientation checks](benchmark/offline-map-pixel-7/day-10/README.md) · [Day 12 compass check](benchmark/offline-map-pixel-7/day-12/README.md)
 
-Tracking continues when you leave Map, switch apps or turn off the screen. Tap **Stop tracking** on the map or in the Android notification to end the session. Dismissing the notification leaves tracking on. On Build 26, return to Map at any time to stop it. Turning off Android Location also ends tracking. Opening Map again or restoring location access leaves tracking off until you tap **My location**. POSA keeps the latest position and heading in memory during a session. [Tracking and stop controls](benchmark/offline-map-pixel-7/day-9/README.md) · [Day 17 Pixel 7 checks](benchmark/compatibility/day-17/README.md)
+Tracking continues when you leave Map, switch apps or turn off the screen. Tap **Stop tracking** on the map or in the Android notification to end the session. Dismissing the notification leaves tracking on. On Build 26 or later, return to Map at any time to stop it. Turning off Android Location also ends tracking. Opening Map again or restoring location access leaves tracking off until you tap **My location**. POSA keeps the latest position and heading in memory during a session. [Tracking and stop controls](benchmark/offline-map-pixel-7/day-9/README.md) · [Day 17 Pixel 7 checks](benchmark/compatibility/day-17/README.md)
 
 ## Field Kit
 
@@ -88,15 +92,18 @@ On a Pixel 7, we switched off Wi-Fi after the Pittsburgh map arrived and before 
 
 Use JDK 17 or 21, Python 3.9+, and the Android SDK with platform 36, Build Tools 35.0.0, and Platform Tools. Set `JAVA_HOME` and `ANDROID_HOME`.
 
-The [current source](app/build.gradle.kts) builds `0.1.0-preview.18` (code 27). It keeps **Hide sources** visible when the passage opens and wraps long Field Kit names. To reproduce an earlier build, select its revision after cloning.
+The [current source](app/build.gradle.kts) is **Build 28** (`0.1.0-preview.20`) for Android 11 or newer. Stay on `main` to [run the five focused tests](CONTRIBUTING.md#run-the-focused-test) or contribute a change.
 
 ```sh
 git clone https://github.com/Unplugged-AI-org/POSA.git
 cd POSA
 ```
 
+To reproduce a specific build, select its revision after cloning. [Commit `1493956`](https://github.com/Unplugged-AI-org/POSA/commit/14939564f2747e12b78a50462ea1ef087feed063) is the source used for the Build 28 bundle submitted to Google Play.
+
 | Build | Checkout command |
 | --- | --- |
+| Build 28 · `0.1.0-preview.20` · Android 11 support | `git switch --detach 1493956` |
 | Build 27 · `0.1.0-preview.18` | `git switch --detach cc88753` |
 | Build 26 · `0.1.0-preview.17` | `git switch --detach 25b17b7` |
 | Build 25 · `0.1.0-preview.15` | `git switch --detach aa00d35` |
@@ -106,7 +113,7 @@ cd POSA
 | Day 10 preview with Ask evidence notices and Map recentering | `git switch --detach v0.1.0-preview.10` |
 | Published Day 8 preview with one-tap location | `git switch --detach v0.1.0-preview.8.1` |
 
-Build and check a debug APK from that source. For a signed bundle, see [Release signing](#release-signing).
+For the current source, start with [one focused Gradle command](CONTRIBUTING.md#run-the-focused-test). To try Ask on a phone or emulator, build and check a debug APK from your chosen revision. For a signed bundle, see [Release signing](#release-signing).
 
 ```sh
 ./gradlew :app:assembleDebug :app:testDebugUnitTest :app:lintDebug
@@ -114,7 +121,7 @@ python3 -B -m unittest discover -s scripts
 python3 scripts/verify_sample.py app/build/outputs/apk/debug/app-debug.apk
 ```
 
-The first build fetches the Pennsylvania map and about 119 MB of Snowflake search assets. Gradle verifies their checksums before packaging them. Debug builds use the application ID `ai.unplugged.posa.debug`. [Bundled asset versions, sizes, and checksums](release/public-sample.json)
+The first APK build or lint run prepares the 271 MB Pennsylvania map and about 119 MB of Snowflake search assets. Gradle verifies their checksums before packaging them. Debug builds use the application ID `ai.unplugged.posa.debug`. [Bundled asset versions, sizes, and checksums](release/public-sample.json)
 
 Install your build on a test device or emulator. If you use the published Day 10 APK directly on your phone, Android may ask you to allow installation from the browser or file manager that opened it. You can turn that permission off afterward. Android allows an in-place update when the installed APK and the replacement share a signing certificate. A local debug key normally differs from the one used for the published APK.
 
@@ -128,7 +135,7 @@ On the offline Pixel 7, the Day 12 build ranked an accepted card first for **97 
 
 For the sleeping-bag storage question, **Store a sleeping bag** ranked third and opened the expected passage. For the tent-zipper replacement question, Ask showed the evidence notice above three related cards. [Exact questions and on-screen results](benchmark/ask/day-12/pixel-7-follow-ups.json)
 
-The benchmark compares five embedding models and keyword search across the same 808 cards. [Compare models](benchmark/retrieval/device-results/README.md#physical-google-pixel-7) · [Run the benchmark](benchmark/README.md) · [Contribute a result](benchmark/CONTRIBUTING.md) · [Public dataset](https://huggingface.co/datasets/UnpluggedAI/posa-retrieval-bench)
+The benchmark compares five embedding models and keyword search across the same 808 cards. [Compare models](benchmark/retrieval/device-results/README.md#physical-google-pixel-7) · [Run the benchmark](benchmark/README.md) · [Contribute a model or benchmark result](benchmark/CONTRIBUTING.md) · [Public dataset](https://huggingface.co/datasets/UnpluggedAI/posa-retrieval-bench)
 
 ## Release signing
 

@@ -1,0 +1,53 @@
+name: Ask retrieval or coverage
+description: Report one offline search that missed a passage or needs more source material.
+title: "[Ask] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The POSA maintainers can replay a public example using the [contributor guide](https://github.com/Unplugged-AI-org/POSA/blob/main/CONTRIBUTING.md). Leave out personal locations, trip notes, accounts and device identifiers.
+  - type: textarea
+    id: question
+    attributes:
+      label: Exact question and constraints
+      description: Paste one question as entered in Ask. Describe any conditions the answer needs to address.
+    validations:
+      required: true
+  - type: dropdown
+    id: coverage
+    attributes:
+      label: Does the installed pack contain a passage that answers the question?
+      options:
+        - Retrieval miss — the pack contains the passage and search missed it
+        - Coverage gap — the pack lacks the passage
+        - Unsure
+    validations:
+      required: true
+  - type: textarea
+    id: build
+    attributes:
+      label: App and pack versions
+      description: Give the POSA version from Android App info and how you installed it. For a source build, include the commit and the id and version in release/public-sample.json. If the pack version is unknown, say so.
+    validations:
+      required: true
+  - type: textarea
+    id: device
+    attributes:
+      label: Device and test conditions
+      description: Give the phone model or emulator profile, Android version, network state and any steps needed to reproduce the search.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected passage or missing information
+      description: Include the card ID, title and relevant words if known. For missing or uncertain coverage, describe what you hoped to find.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What appeared in Ask?
+      description: Record the status, any notice, result titles in order and what you saw when opening a card. If there were no results, include the message you saw.
+    validations:
+      required: true

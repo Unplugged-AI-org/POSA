@@ -25,7 +25,9 @@ class UI:
         self.screen = None
         self.taps = []
         self.avd = self.adb("emu", "avd", "name").splitlines()[0]
-        require(self.avd.startswith("POSA_Day16_") and self.shell("getprop ro.boot.qemu") == "1",
+        # Android 11 Google APIs images expose ro.kernel.qemu instead of ro.boot.qemu.
+        require(self.avd.startswith("POSA_Day16_") and
+                any(self.shell("getprop " + key) == "1" for key in ("ro.boot.qemu", "ro.kernel.qemu")),
                 "Use a new disposable POSA_Day16_ emulator")
         self.dpi = int(self.shell("wm density").split()[-1])
         self.width, self.height = map(int, self.shell("wm size").split()[-1].split("x"))

@@ -1,0 +1,164 @@
+{
+  "source": "f140a3abaa2a0ab23af2e33b2cc9c7ece302ca41",
+  "date_local": "2026-12-20",
+  "instrumentation": [
+    {
+      "android": 11,
+      "api": 30,
+      "kind": "emulator",
+      "screen": "720x1560",
+      "dpi": 320,
+      "abi": "arm64-v8a",
+      "package": "ai.unplugged.posa.debug",
+      "offline_start": true,
+      "apk_sha256": "3a54de4859f3a99b57a35fe52f006d837902cc917cf86c55d018a06e8dcae88c",
+      "test_apk_sha256": "200e2c434f3a0c29de0485d0d99fdbaf32a784a8b599842740782f121260aa15",
+      "version": [
+        "versionCode=28 minSdk=30 targetSdk=36",
+        "    versionName=0.1.0-preview.20-debug"
+      ],
+      "ui": {
+        "tests": [
+          "SourceAccessibilityTest",
+          "FirstUseTest",
+          "FieldKitInputTest"
+        ],
+        "passed": 3
+      },
+      "location_enabled": true,
+      "tracking_notifications": "allowed",
+      "location_source": "GPS test provider (elapsedRealtimeNanos)",
+      "tracking": {
+        "tests": [
+          "MapTrackingTest"
+        ],
+        "passed": 1
+      },
+      "active_tracking_service_after_stop": false,
+      "active_location_requests_after_stop": 0,
+      "offline_end": true
+    },
+    {
+      "android": 12,
+      "api": 31,
+      "kind": "emulator",
+      "screen": "720x1280",
+      "dpi": 320,
+      "abi": "arm64-v8a",
+      "package": "ai.unplugged.posa.debug",
+      "offline_start": true,
+      "apk_sha256": "3a54de4859f3a99b57a35fe52f006d837902cc917cf86c55d018a06e8dcae88c",
+      "test_apk_sha256": "200e2c434f3a0c29de0485d0d99fdbaf32a784a8b599842740782f121260aa15",
+      "version": [
+        "versionCode=28 minSdk=30 targetSdk=36",
+        "    versionName=0.1.0-preview.20-debug"
+      ],
+      "ui": {
+        "tests": [
+          "SourceAccessibilityTest",
+          "FirstUseTest",
+          "FieldKitInputTest"
+        ],
+        "passed": 3
+      },
+      "location_enabled": true,
+      "tracking_notifications": "allowed",
+      "tracking": {
+        "tests": [
+          "MapTrackingTest"
+        ],
+        "passed": 1
+      },
+      "synthetic_fixes_sent": 25,
+      "active_tracking_service_after_stop": false,
+      "active_location_requests_after_stop": 0,
+      "offline_end": true,
+      "location_source": "emulator geo fix"
+    }
+  ],
+  "api30_offline_walkthrough": {
+    "location": "fine and coarse denied",
+    "case_sha256": "b4b00b7327cc752dfdfe31ffc0587e011a6f9ff3493f4cae37fc743ebff12abf",
+    "first": {
+      "title": "Build A Kit",
+      "matched_characters": 879,
+      "excerpt_sha256": "5d5c17c3c670e3fa45bf48fcae5b1b8255b7de7604878cdd8fccb44ee6167e76"
+    },
+    "repeat": {
+      "title": "Build A Kit",
+      "matched_characters": 879,
+      "excerpt_sha256": "5d5c17c3c670e3fa45bf48fcae5b1b8255b7de7604878cdd8fccb44ee6167e76"
+    },
+    "map": {
+      "title": "Pennsylvania map",
+      "location_status": "Tap My location to allow access and see your position.",
+      "zoom_in_taps": 1
+    },
+    "field_kit": {
+      "trip": "Pittsburgh overnight",
+      "summary": "2 unfinished tasks · 1 missing item",
+      "gear": "Headlamp · Missing",
+      "links": 2
+    },
+    "first_use_layout_test": "pass"
+  },
+  "api30_search": {
+    "pack": "posa-offline-ask@2026-12-14.1",
+    "reference": "benchmark/ask/day-12/pixel-7-follow-ups.json",
+    "runs": [
+      {
+        "id": "bag-storage",
+        "prompt": "After our trip, should I keep my sleeping bag tightly stuffed all summer?",
+        "action": "Search",
+        "status": "Top 3 related cards",
+        "evidence_notice": null,
+        "result_titles": [
+          "Air your sleeping bag after use",
+          "Keep warm water in your sleeping bag overnight",
+          "Store a sleeping bag"
+        ],
+        "opened_rank": 3,
+        "opened_card_title": "Store a sleeping bag",
+        "ranked_card_ids": [
+          "0415",
+          "0785",
+          "0118"
+        ],
+        "ordered_titles_match_day_12": true,
+        "notice_matches_day_12": true,
+        "opened_card_id": "0118",
+        "full_card_matches_asset": true,
+        "displayed_card_body_sha256": "b486d97016b9cd2f0f361616d7602582604a977c5aaf94e3846bb40d0268b3b5",
+        "passage_id": "0118/body/Goal",
+        "expected_passage_matches": true,
+        "passed": true
+      },
+      {
+        "id": "n02",
+        "prompt": "My tent door zipper teeth look fine, but its slider has split. How can I identify the correct replacement slider size and fit it to the zipper?",
+        "action": "Search",
+        "status": "Top 3 related cards",
+        "evidence_notice": "The offline guide couldn’t find a passage that answers this question.",
+        "result_titles": [
+          "Choose gear zippers for wet, cold conditions",
+          "Inspect wooden snowshoes before purchase",
+          "Choose and assess a cold-weather tent"
+        ],
+        "opened_rank": 1,
+        "opened_card_title": "Choose gear zippers for wet, cold conditions",
+        "ranked_card_ids": [
+          "0047",
+          "0754",
+          "0428"
+        ],
+        "ordered_titles_match_day_12": true,
+        "notice_matches_day_12": true,
+        "opened_card_id": "0047",
+        "full_card_matches_asset": true,
+        "displayed_card_body_sha256": "35b287bf68dfe575b2b676d113025f192b4c0abc2e125628087ce1e0c139e433",
+        "passed": true
+      }
+    ],
+    "passed": true
+  }
+}

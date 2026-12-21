@@ -15,7 +15,7 @@ import mapcheck
 ROOT = Path(__file__).resolve().parents[3]
 CASE = ROOT / "benchmark/offline-source.json"
 ASSETS = ROOT / "app/src/main/assets"
-VERSIONS = {25: "0.1.0-preview.15-debug", 26: "0.1.0-preview.17-debug"}
+VERSIONS = {25: "0.1.0-preview.15-debug", 26: "0.1.0-preview.17-debug", 28: "0.1.0-preview.20-debug"}
 
 
 def sha(data):

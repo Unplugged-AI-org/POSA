@@ -50,10 +50,10 @@ android {
 
     defaultConfig {
         applicationId = "ai.unplugged.posa"
-        minSdk = 31
+        minSdk = 30
         targetSdk = 36
-        versionCode = 27
-        versionName = "0.1.0-preview.18"
+        versionCode = 28
+        versionName = "0.1.0-preview.20"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -138,6 +138,10 @@ val verifyPublicSample by tasks.registering(Exec::class) {
     )
     inputs.dir("src/main/assets")
 }
-tasks.matching { it.name == "preBuild" }.configureEach {
+// Packaging and lint read the generated assets. Local JVM tests use only fixtures
+// in src/main/assets, so avoid fetching the model and map during preBuild.
+tasks.matching {
+    (it.name.startsWith("merge") && it.name.endsWith("Assets")) || it.name.contains("lint", ignoreCase = true)
+}.configureEach {
     dependsOn(verifyPublicSample)
 }

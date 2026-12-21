@@ -1,0 +1,79 @@
+{
+  "source_commit": "aad5b9947dc016b39ab71b9c5d9b492475c44bbb",
+  "kind": "emulator",
+  "android_release": "16",
+  "android_api": 36,
+  "package": "ai.unplugged.posa.debug",
+  "app_version": "0.1.0-preview.20-debug",
+  "version_code": 28,
+  "installed_apk_sha256": "f413691e4fd0a9348f6d33be7a9b2fb9d3ad625ce2b0d7010173bf69b19763d9",
+  "pack": "posa-offline-ask@2026-12-14.1",
+  "catalog_version": "2026-11-14.1",
+  "field_guide_sha256": "3f33916bfb4e6bd3c6530dacfd2c5592a909b047edb2e76c2d6c104801695c4c",
+  "search_assets_matched_day_12_and_manifest": 6,
+  "reference": "benchmark/ask/day-12/pixel-7-follow-ups.json",
+  "reference_sha256": "05541623f123a0cbd5cfe77efc6a97edf251554d2717d3fe3c6297306537a5ce",
+  "conditions_before_and_after_each": {
+    "airplane_mode": true,
+    "wifi_enabled": false,
+    "default_network": "none",
+    "font_scale": 1.0
+  },
+  "runs": [
+    {
+      "id": "bag-storage",
+      "prompt": "After our trip, should I keep my sleeping bag tightly stuffed all summer?",
+      "action": "Search",
+      "status": "Top 3 related cards",
+      "evidence_notice": null,
+      "result_titles": [
+        "Air your sleeping bag after use",
+        "Keep warm water in your sleeping bag overnight",
+        "Store a sleeping bag"
+      ],
+      "opened_rank": 3,
+      "opened_card_title": "Store a sleeping bag",
+      "ranked_card_ids": [
+        "0415",
+        "0785",
+        "0118"
+      ],
+      "ordered_titles_match_day_12": true,
+      "notice_matches_day_12": true,
+      "opened_card_id": "0118",
+      "full_card_matches_asset": true,
+      "displayed_card_body_sha256": "b486d97016b9cd2f0f361616d7602582604a977c5aaf94e3846bb40d0268b3b5",
+      "passage_id": "0118/body/Goal",
+      "expected_passage_matches": true,
+      "passed": true
+    },
+    {
+      "id": "n02",
+      "prompt": "My tent door zipper teeth look fine, but its slider has split. How can I identify the correct replacement slider size and fit it to the zipper?",
+      "action": "Search",
+      "status": "Top 3 related cards",
+      "evidence_notice": "The offline guide couldn’t find a passage that answers this question.",
+      "result_titles": [
+        "Choose gear zippers for wet, cold conditions",
+        "Inspect wooden snowshoes before purchase",
+        "Choose and assess a cold-weather tent"
+      ],
+      "opened_rank": 1,
+      "opened_card_title": "Choose gear zippers for wet, cold conditions",
+      "ranked_card_ids": [
+        "0047",
+        "0754",
+        "0428"
+      ],
+      "ordered_titles_match_day_12": true,
+      "notice_matches_day_12": true,
+      "opened_card_id": "0047",
+      "full_card_matches_asset": true,
+      "displayed_card_body_sha256": "35b287bf68dfe575b2b676d113025f192b4c0abc2e125628087ce1e0c139e433",
+      "passed": true
+    }
+  ],
+  "run_started_utc": "2026-12-21T01:38:54+00:00",
+  "run_finished_utc": "2026-12-21T01:39:13+00:00",
+  "passed": true
+}
