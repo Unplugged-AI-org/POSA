@@ -1,0 +1,12 @@
+// Opt in with -I release/github/standalone.gradle when building the GitHub APK.
+// Separate IDs allow both stores' signing certificates to coexist on one phone.
+allprojects {
+    plugins.withId("com.android.application") {
+        androidComponents.finalizeDsl { config ->
+            config.buildTypes.release.applicationIdSuffix = '.github'
+            config.sourceSets.getByName('release').res.srcDir(
+                rootProject.file('release/github/res')
+            )
+        }
+    }
+}
