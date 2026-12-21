@@ -1,0 +1,31 @@
+<resources>
+    <string name="trail_record">Record trail</string>
+    <string name="trail_stop">Stop recording</string>
+    <string name="trail_saved">Saved trail</string>
+    <string name="trail_start">Start</string>
+    <string name="trail_show">Show start</string>
+    <string name="trail_clear">Clear trail</string>
+    <string name="trail_confirm">Delete the saved trail from this phone? This cannot be undone.</string>
+    <string name="trail_disclosure">POSA saves one trail on this phone until you clear it. Recording continues when you leave Map or lock the screen. The first reliable GPS position marks the start. Tap Stop recording, then Saved trail → Retrace trail to follow it back.</string>
+    <string name="trail_permission">Enable Android Location and allow precise location for POSA in Android settings. Return to Map and tap My location if tracking is off.</string>
+    <string name="trail_notification">POSA is recording your trail</string>
+    <string name="trail_wait">Waiting for GPS</string>
+    <string name="trail_gap">GPS gap</string>
+    <string name="trail_distance">%1$s recorded</string>
+    <string name="trail_origin">Start · %1$s</string>
+    <string name="trail_distance_off">Choose Retrace trail for live distance to Start.</string>
+    <string name="trail_duration">Recording time · %1$s</string>
+    <string name="trail_min_duration">At least %1$s</string>
+    <string name="trail_to_start">%1$s to Start · straight line</string>
+    <string name="trail_need_fix">Waiting for a reliable position</string>
+    <string name="trail_need_tracking">Tap My location to resume tracking</string>
+    <string name="trail_retrace_action">Retrace trail</string>
+    <string name="trail_end">End retrace</string>
+    <string name="trail_ended">Retracing ended. Location tracking is still on.</string>
+    <string name="trail_total">%1$s · %2$s</string>
+    <string name="trail_gaps">Gaps: %1$d</string>
+    <string name="trail_failed">Trail storage error. Recording is off. The saved trail may be incomplete.</string>
+    <string name="trail_retrace">Retrace trail uses live tracking to follow your blue marker without changing the saved trail. Follow the purple line back. Open circles mark gaps where the path is unknown.</string>
+    <string name="trail_outside">The start is outside this map. Open a map covering the starting point.</string>
+    <string name="trail_empty">No GPS points recorded.</string>
+</resources>

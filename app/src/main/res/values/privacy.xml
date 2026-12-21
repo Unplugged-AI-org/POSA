@@ -11,14 +11,14 @@
     </style>
 
     <string name="privacy_policy">Privacy policy</string>
-    <string name="privacy_intro">POSA by Unplugged AI\nUpdated December 17, 2026\n\nYou can use POSA without an account. The app has no ads or analytics services.</string>
+    <string name="privacy_intro">POSA by Unplugged AI\nUpdated December 21, 2026\n\nYou can use POSA without an account. The app has no ads or analytics services.</string>
 
     <string name="privacy_device_title">What stays on your phone</string>
     <string name="privacy_device">POSA searches the field guide and downloaded maps on your phone. It stores trips, checklists, gear, notes, saved waypoints, preferences and downloaded maps in app storage. Android may keep a draft, search text or map center to restore a screen. POSA does not send this information to Unplugged AI.</string>
 
     <string name="privacy_location_title">Location and compass</string>
-    <string name="privacy_location">You can browse and search maps without location permission. Choose <b>Start tracking</b> to use your approximate or precise location and compass readings to show your position, direction and distances to places. POSA does not record a route or send your coordinates to Unplugged AI or the map download service.</string>
-    <string name="privacy_stop"><b>Tracking can continue when you switch apps or turn off the screen.</b> Tap <b>Stop tracking</b> on the map or in the tracking notification. This clears recent readings from the tracking service. To start again, tap <b>My location</b>. You can change location permission in Android settings.</string>
+    <string name="privacy_location">You can browse and search maps without location permission. Choose <b>Start tracking</b> to use your approximate or precise location and compass readings to show your position, direction and distances to places. Tracking alone keeps the latest readings in memory. If you choose <b>Record trail</b>, POSA saves one trail of GPS coordinates and elapsed times on this phone, even when you leave Map. Stop recording keeps the trail for offline use. Choose <b>Saved trail</b> then <b>Clear trail</b> to delete it. POSA does not send coordinates to Unplugged AI or the map download service.</string>
+    <string name="privacy_stop"><b>Tracking can continue when you switch apps or turn off the screen.</b> Tap <b>Stop tracking</b> on the map or in the tracking notification. This also stops recording and clears recent readings from the tracking service. To start again, tap <b>My location</b>. You can change location permission in Android settings.</string>
 
     <string name="privacy_downloads_title">Optional map downloads</string>
     <string name="privacy_downloads">When you download or resume a map, POSA requests files over HTTPS from GitHub and its delivery services. They receive your IP address, the requested area and file version, and standard connection details. Requests exclude your searches and saved locations.</string>

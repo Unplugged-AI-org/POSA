@@ -40,6 +40,9 @@ class MapTrackingService : Service() {
     private val listeners = mutableMapOf<String, LocationListener>()
     private val handler = Handler(Looper.getMainLooper())
     private val compass by lazy { MapCompass(this, ::onHeading) }
+    private val trail by lazy { TrailStore.get(this) }
+    private var stopWatchingTrail: (() -> Unit)? = null
+    private var recording = false
     private var running = false
     private var precise = false
     private var locationEnabled = false
@@ -64,6 +67,7 @@ class MapTrackingService : Service() {
 
     override fun onBind(intent: Intent?): IBinder? = null
 
+    @SuppressLint("MissingPermission") // Updates the existing foreground notification, including when hidden.
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         starting = false
         if (intent?.action == STOP) {
@@ -88,6 +92,13 @@ class MapTrackingService : Service() {
                 return START_NOT_STICKY
             }
             running = true
+            stopWatchingTrail = trail.observe {
+                val active = trail.recorder != null
+                if (active != recording) {
+                    recording = active
+                    getSystemService(NotificationManager::class.java)?.notify(NOTIFICATION_ID, notification())
+                }
+            }
             val changes = IntentFilter(LocationManager.MODE_CHANGED_ACTION).apply {
                 addAction(LocationManager.PROVIDERS_CHANGED_ACTION)
             }
@@ -111,7 +122,7 @@ class MapTrackingService : Service() {
         val stop = PendingIntent.getService(this, 1, Intent(this, MapTrackingService::class.java).setAction(STOP), PendingIntent.FLAG_IMMUTABLE)
         return Notification.Builder(this, CHANNEL)
             .setSmallIcon(R.drawable.ic_tracking)
-            .setContentTitle(getString(R.string.tracking_title))
+            .setContentTitle(getString(if (recording) R.string.trail_notification else R.string.tracking_title))
             .setContentText(getString(R.string.tracking_notification))
             .setContentIntent(openMap)
             .setOngoing(true)
@@ -149,6 +160,7 @@ class MapTrackingService : Service() {
         if (listeners.keys != providers || fine != precise) {
             removeLocationUpdates()
             precise = fine
+            if (!fine) trail.stop()
             val started = SystemClock.elapsedRealtimeNanos()
             if (locationManager != null) providers.forEach { subscribe(locationManager, it, started) }
         }
@@ -167,8 +179,10 @@ class MapTrackingService : Service() {
                 }
                 val now = SystemClock.elapsedRealtimeNanos()
                 val timestamp = fix.elapsedRealtimeNanos
-                if (!isNextFollowFix(timestamp, started, lastFixNanos, now)) return
                 if (fix.latitude !in -90.0..90.0 || fix.longitude !in -180.0..180.0) return
+                // A fused update can share a timestamp with GPS. Record GPS independently.
+                if (provider == LocationManager.GPS_PROVIDER && timestamp >= started) trail.accept(fix, now)
+                if (!isNextFollowFix(timestamp, started, lastFixNanos, now)) return
                 currentFix = fix
                 lastFixNanos = timestamp
                 fixes++
@@ -240,6 +254,10 @@ class MapTrackingService : Service() {
 
     private fun releaseTracking() {
         if (!running) return
+        stopWatchingTrail?.invoke()
+        stopWatchingTrail = null
+        trail.stop()
+        recording = false
         running = false
         unregisterReceiver(providerChanges)
         removeLocationUpdates()
@@ -306,6 +324,16 @@ class MapTrackingService : Service() {
                 starting = false
                 false
             }
+        }
+
+        internal fun recordTrail(context: Context): Boolean {
+            if (!state.active || state.unavailable ||
+                context.checkSelfPermission(ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED ||
+                context.getSystemService(LocationManager::class.java)?.isProviderEnabled(LocationManager.GPS_PROVIDER) != true
+            ) return false
+            val trail = TrailStore.get(context)
+            trail.start()
+            return trail.recorder != null
         }
 
         internal fun stop(context: Context) {

@@ -113,11 +113,13 @@ internal class MapLocation(
         })
         stopTracking.setOnClickListener { MapTrackingService.stop(activity) }
         locationHelp.setOnClickListener { offerSettings(LocationAction.OFFER_APP_SETTINGS) }
-        locationButton.setOnClickListener {
-            followCamera = true
-            pendingRecenter = true
-            refresh(LocationEvent.TAP)
-        }
+        locationButton.setOnClickListener { recenter() }
+    }
+
+    fun recenter() {
+        followCamera = true
+        pendingRecenter = true
+        refresh(LocationEvent.TAP)
     }
 
     fun browseMap() {
@@ -279,7 +281,7 @@ internal class MapLocation(
         val label = if (precise) R.string.location_fix else R.string.location_approximate_fix
         var description = activity.getString(label, clock)
         if (fix.hasAccuracy() && fix.accuracy.isFinite() && fix.accuracy >= 0f) {
-            description = activity.getString(R.string.location_accuracy, description, fix.accuracy.roundToInt())
+            description = activity.getString(R.string.location_accuracy, description, trailDistance(fix.accuracy.toDouble()))
         }
         val direction = heading?.degrees?.takeIf(Float::isFinite)?.roundToInt()?.mod(360)
         if (direction != null) {

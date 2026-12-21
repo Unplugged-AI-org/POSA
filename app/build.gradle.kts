@@ -52,8 +52,8 @@ android {
         applicationId = "ai.unplugged.posa"
         minSdk = 30
         targetSdk = 36
-        versionCode = 28
-        versionName = "0.1.0-preview.20"
+        versionCode = 29
+        versionName = "0.1.0-preview.21"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
