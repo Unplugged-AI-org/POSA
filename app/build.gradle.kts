@@ -138,6 +138,7 @@ val verifyPublicSample by tasks.registering(Exec::class) {
     )
     inputs.dir("src/main/assets")
 }
-tasks.matching { it.name == "preBuild" }.configureEach {
+// Only packaging needs the generated model and map. JVM tests use local fixtures.
+tasks.matching { it.name.startsWith("merge") && it.name.endsWith("Assets") }.configureEach {
     dependsOn(verifyPublicSample)
 }
