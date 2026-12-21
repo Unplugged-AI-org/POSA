@@ -2,17 +2,22 @@
 
 Portable Offline Survival Assistant (POSA) is a free, open-source Android app from Unplugged AI for hikers and campers. Save a trip checklist in Field Kit, find your location, mark waypoints and search 808 field-guide cards offline. Pennsylvania comes with the app.
 
-**[Join the Android closed test](#join-the-closed-test).** We’re looking for at least 12 U.S. testers aged 18 or older who can stay opted in on Google Play for 14 consecutive days. Android 11 support starts with Build 28.
+## Get POSA for Android
+
+**Build 28** (`0.1.0-preview.20`) runs on [Android 11 or newer](benchmark/compatibility/android-11/README.md). In Ask, [TalkBack reads the source title](benchmark/accessibility/day-19/README.md) before the passage.
+
+| Install from | How to get Build 28 |
+| --- | --- |
+| Google Play | [Join the U.S. closed test](#join-the-closed-test) or [install with your enrolled account](https://play.google.com/store/apps/details?id=ai.unplugged.posa). |
+| GitHub | [Download the signed APK](https://github.com/Unplugged-AI-org/POSA/releases/download/v0.1.0-preview.20/posa-0.1.0-preview.20-github.apk) or [check the release notes and SHA-256](https://github.com/Unplugged-AI-org/POSA/releases/tag/v0.1.0-preview.20). No enrollment is required. |
+
+Both editions include the same features and offline content. **POSA (GitHub)** installs separately from the Play app and the Day 10 debug preview. Each copy keeps its own checklists, waypoints and maps. Update through the same channel to keep using your saved data. Uninstalling a copy erases its data.
 
 **Contribute from source.** [Run five search tests](CONTRIBUTING.md#run-the-focused-test) without downloading the map or model. [Try two offline questions](CONTRIBUTING.md#try-the-two-questions-offline) or [report a search problem](CONTRIBUTING.md#report-a-problem).
 
 ## Join the closed test
 
-We submitted **Build 28** (`0.1.0-preview.20`) to Google Play for closed testing on December 20, 2026. It adds [Android 11 support](benchmark/compatibility/android-11/README.md) and lets [TalkBack read the source title](benchmark/accessibility/day-19/README.md) as a separate step in Ask.
-
-**Using Android 11?** You’ll need Build 28 or later. If Google Play still offers Build 27 (`0.1.0-preview.18`), it requires Android 12 or newer. Check your installed version in Android’s **App info** for POSA.
-
-**Build 26 and later keep Stop tracking on the map** throughout an active session, even if you dismiss the notification or start with notifications turned off. If you're still on Build 25 and the stop control is missing, open Android’s **App info → POSA → Force stop** to end the session, then update POSA.
+Google Play released **Build 28** to eligible U.S. testers on December 20, 2026. We’re looking for at least 12 U.S. testers aged 18 or older who can stay opted in for 14 consecutive days. Installing the GitHub APK alone won’t enroll you in the Play test.
 
 On your Android phone, use the **same Google account** in your browser and the Play Store. Already a group member? Start at step 2.
 
@@ -25,7 +30,7 @@ On your Android phone, use the **same Google account** in your browser and the P
 
 **“App not available” on Play?** Check that you joined the group with the same account selected in the Play Store, then reopen the invitation in step 2.
 
-**Already installed POSA outside Play?** Uninstalling erases that copy’s saved data. If you need to keep it, use another device or [contact us](mailto:Software@unpluggedai.io) before removing it.
+Check your installed version in Android’s **App info** for POSA. If you need help, [contact us](mailto:Software@unpluggedai.io).
 
 ## Try Ask offline
 
@@ -42,7 +47,7 @@ Our Pixel 7 updated from Build 26 to [Build 27 through Play](benchmark/accessibi
 
 **Day 14 · Offline Maps.** Download any combination of the 50 U.S. states and D.C. Browse them together and search all downloads by name or distance. [Pixel 7 walkthrough](benchmark/offline-map-pixel-7/day-14/layout/README.md)
 
-The [Day 13 signed candidate](release/day-13.md) and [Day 10 public APK](https://github.com/Unplugged-AI-org/POSA/releases/download/v0.1.0-preview.10/posa-0.1.0-preview.10-debug.apk) predate state downloads. [Day 10 notes and checksum](https://github.com/Unplugged-AI-org/POSA/releases/tag/v0.1.0-preview.10). Use Google Play for the closed test.
+The [Day 13 signed candidate](release/day-13.md) and [Day 10 preview](https://github.com/Unplugged-AI-org/POSA/releases/tag/v0.1.0-preview.10) predate state downloads. [Get the current version](#get-posa-for-android) to use offline map packs.
 
 ## Download a state map
 
@@ -72,6 +77,8 @@ When Map asks about location, choose **Start tracking** or **Continue without lo
 After choosing **Start tracking**, allow Android location access if prompted. The blue marker follows your position. Swipe to explore, then tap **Recenter** to move the camera back to the current fix and resume following. With the phone flat, the compass arrow points along the top of the screen. With it upright, the arrow points where the rear camera faces. [Phone orientation checks](benchmark/offline-map-pixel-7/day-10/README.md) · [Day 12 compass check](benchmark/offline-map-pixel-7/day-12/README.md)
 
 Tracking continues when you leave Map, switch apps or turn off the screen. Tap **Stop tracking** on the map or in the Android notification to end the session. Dismissing the notification leaves tracking on. On Build 26 or later, return to Map at any time to stop it. Turning off Android Location also ends tracking. Opening Map again or restoring location access leaves tracking off until you tap **My location**. POSA keeps the latest position and heading in memory during a session. [Tracking and stop controls](benchmark/offline-map-pixel-7/day-9/README.md) · [Day 17 Pixel 7 checks](benchmark/compatibility/day-17/README.md)
+
+If you're still on Build 25 and the stop control is missing, open Android’s **App info → POSA → Force stop** to end the session, then update POSA.
 
 ## Field Kit
 
@@ -123,7 +130,7 @@ python3 scripts/verify_sample.py app/build/outputs/apk/debug/app-debug.apk
 
 The first APK build or lint run prepares the 271 MB Pennsylvania map and about 119 MB of Snowflake search assets. Gradle verifies their checksums before packaging them. Debug builds use the application ID `ai.unplugged.posa.debug`. [Bundled asset versions, sizes, and checksums](release/public-sample.json)
 
-Install your build on a test device or emulator. If you use the published Day 10 APK directly on your phone, Android may ask you to allow installation from the browser or file manager that opened it. You can turn that permission off afterward. Android allows an in-place update when the installed APK and the replacement share a signing certificate. A local debug key normally differs from the one used for the published APK.
+Install your build on a test device or emulator. If you open a [GitHub release APK](#get-posa-for-android) on your phone, Android may ask you to allow installation from the browser or file manager that opened it. You can turn that permission off afterward.
 
 ```sh
 "$ANDROID_HOME/platform-tools/adb" install -r app/build/outputs/apk/debug/app-debug.apk
@@ -150,6 +157,13 @@ keytool -printcert -jarfile "$bundle"
 ```
 
 Check the reported SHA-256 certificate fingerprint against the upload certificate and record the bundle checksum separately.
+
+For the standalone GitHub APK, use the same source and the [GitHub packaging script](release/github/standalone.gradle). It sets the application ID to `ai.unplugged.posa.github` and the app label to **POSA (GitHub)** for this invocation. Use the same signing certificate for future GitHub updates.
+
+```sh
+./gradlew -I release/github/standalone.gradle :app:assembleRelease
+python3 scripts/verify_sample.py app/build/outputs/apk/release/app-release.apk
+```
 
 ## Licenses
 
