@@ -138,7 +138,10 @@ val verifyPublicSample by tasks.registering(Exec::class) {
     )
     inputs.dir("src/main/assets")
 }
-// Only packaging needs the generated model and map. JVM tests use local fixtures.
-tasks.matching { it.name.startsWith("merge") && it.name.endsWith("Assets") }.configureEach {
+// Packaging and lint read the generated assets. Local JVM tests use only fixtures
+// in src/main/assets, so avoid fetching the model and map during preBuild.
+tasks.matching {
+    (it.name.startsWith("merge") && it.name.endsWith("Assets")) || it.name.contains("lint", ignoreCase = true)
+}.configureEach {
     dependsOn(verifyPublicSample)
 }
