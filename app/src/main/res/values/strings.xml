@@ -45,6 +45,7 @@
     <string name="sources_collapsed">Collapsed</string>
     <string name="sources_heading">Source excerpts and citations</string>
     <string name="source_id">[S1]</string>
+    <string name="source_heading_description">%1$s. %2$s. %3$s. %4$s.</string>
     <string name="source_attribution">%1$s\n%2$s</string>
     <string name="add_waypoint">Add waypoint</string>
     <string name="use_map_center">Use map center</string>

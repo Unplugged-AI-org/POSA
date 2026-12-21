@@ -326,6 +326,12 @@ class MainActivity : PosaActivity() {
         val source = card.source
         header.findViewById<TextView>(R.id.source_title).text = source.title
         header.findViewById<TextView>(R.id.source_section).text = source.section
+        // On a reverse swipe at large text sizes, only the section may be on screen.
+        // Give the heading one complete label independent of which children are visible.
+        header.findViewById<View>(R.id.source_heading).contentDescription = getString(
+            R.string.source_heading_description, getString(R.string.sources_heading),
+            getString(R.string.source_id), source.title, source.section
+        )
         header.findViewById<TextView>(R.id.source_excerpt).text = source.excerpt
         header.findViewById<TextView>(R.id.source_attribution).text =
             getString(R.string.source_attribution, source.publisher, source.url)

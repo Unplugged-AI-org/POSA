@@ -86,6 +86,10 @@ class SourceAccessibilityTest {
         val heading = list.findViewById<View>(R.id.source_heading)
         val node = heading.createAccessibilityNodeInfo()
         assertTrue(node.isScreenReaderFocusable && node.isHeading)
+        assertEquals(
+            "Source excerpts and citations. [S1]. Build A Kit. Basic emergency supply kit.",
+            node.contentDescription
+        )
         val title = heading.findViewById<TextView>(R.id.source_title)
         assertTrue(title.isShown && title.isImportantForAccessibility)
         assertEquals("Build A Kit", title.text.toString())
