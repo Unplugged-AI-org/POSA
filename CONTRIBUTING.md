@@ -1,10 +1,12 @@
 # Test offline search in POSA
 
-You can check how Ask ranks cards on your computer. To try the actual questions, use an Android 12 or newer phone or emulator. Both examples use the public sample that ships with POSA.
+You can check how Ask ranks cards on your computer. To try the actual questions with Build 28, use an Android 11 or newer phone or emulator. Both examples use the public sample that ships with POSA.
 
 ## Run the focused test
 
-Follow [Build and install](README.md#build-and-install) for the Android toolchain and clone commands. From the repository root, run this before the full build. To reproduce the [tested Build 28 revision](benchmark/contributors/day-21/README.md#replay-on-build-28), use `git switch --detach aad5b99` after cloning. Stay online the first time so Gradle can fetch its dependencies. This command skips the map, model and search index. Building the APK later prepares about 390 MB of [map and search assets](release/public-sample.json).
+Follow [Build and install](README.md#build-and-install) for the Android toolchain and clone commands. To reproduce the [Android 11 checks](benchmark/compatibility/android-11/README.md), use `git switch --detach f140a3a` after cloning. Stay online the first time so Gradle can fetch its dependencies.
+
+Run this from the repository root before the full build. It skips the map, model and search index. Building the APK later prepares about 390 MB of [map and search assets](release/public-sample.json).
 
 ```sh
 ./gradlew :app:testDebugUnitTest --tests 'ai.unplugged.posa.SnowflakeResultsTest'
