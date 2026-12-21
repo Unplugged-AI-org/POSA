@@ -19,6 +19,7 @@ import android.location.Location
 import android.location.LocationListener
 import android.location.LocationManager
 import android.location.LocationRequest
+import android.os.Build
 import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
@@ -74,13 +75,15 @@ class MapTrackingService : Service() {
             return START_NOT_STICKY
         }
         if (!running) {
+            val notification = notification()
             try {
-                startForeground(NOTIFICATION_ID, notification(), ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION)
+                startForeground(NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION)
             } catch (_: SecurityException) {
                 // A while-in-use grant can change between the visible Map and foreground promotion.
                 finishTracking(unavailable = true)
                 return START_NOT_STICKY
-            } catch (_: android.app.ForegroundServiceStartNotAllowedException) {
+            } catch (_: IllegalStateException) {
+                // Also covers ForegroundServiceStartNotAllowedException on Android 12 and later.
                 finishTracking(unavailable = true)
                 return START_NOT_STICKY
             }
@@ -113,7 +116,11 @@ class MapTrackingService : Service() {
             .setContentIntent(openMap)
             .setOngoing(true)
             .setOnlyAlertOnce(true)
-            .setForegroundServiceBehavior(Notification.FOREGROUND_SERVICE_IMMEDIATE)
+            .apply {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                    setForegroundServiceBehavior(Notification.FOREGROUND_SERVICE_IMMEDIATE)
+                }
+            }
             .addAction(Notification.Action.Builder(null, getString(R.string.tracking_stop), stop).build())
             .build()
     }
@@ -130,8 +137,12 @@ class MapTrackingService : Service() {
         val fine = checkSelfPermission(ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
         val providers = buildSet {
             if (locationManager != null) {
-                if (locationManager.isProviderEnabled(LocationManager.FUSED_PROVIDER)) add(LocationManager.FUSED_PROVIDER)
-                else if (locationManager.isProviderEnabled(LocationManager.NETWORK_PROVIDER)) add(LocationManager.NETWORK_PROVIDER)
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
+                    locationManager.isProviderEnabled(LocationManager.FUSED_PROVIDER)) {
+                    add(LocationManager.FUSED_PROVIDER)
+                } else if (locationManager.isProviderEnabled(LocationManager.NETWORK_PROVIDER)) {
+                    add(LocationManager.NETWORK_PROVIDER)
+                }
                 if (fine && locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER)) add(LocationManager.GPS_PROVIDER)
             }
         }
@@ -167,9 +178,14 @@ class MapTrackingService : Service() {
                 publishState()
             }
         }
-        val request = LocationRequest.Builder(2_000L).setQuality(LocationRequest.QUALITY_HIGH_ACCURACY).build()
         try {
-            locationManager.requestLocationUpdates(provider, request, mainExecutor, listener)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                val request = LocationRequest.Builder(UPDATE_INTERVAL_MS)
+                    .setQuality(LocationRequest.QUALITY_HIGH_ACCURACY).build()
+                locationManager.requestLocationUpdates(provider, request, mainExecutor, listener)
+            } else {
+                locationManager.requestLocationUpdates(provider, UPDATE_INTERVAL_MS, 0f, mainExecutor, listener)
+            }
             listeners[provider] = listener
         } catch (_: SecurityException) {
             // The permission changed while registering.
@@ -257,6 +273,7 @@ class MapTrackingService : Service() {
         private const val CHANNEL = "map_tracking"
         private const val STOP = "ai.unplugged.posa.STOP_MAP_TRACKING"
         private const val NOTIFICATION_ID = 921
+        private const val UPDATE_INTERVAL_MS = 2_000L
         internal var starting = false
             private set
         private var state = MapTrackingState()
@@ -285,7 +302,7 @@ class MapTrackingService : Service() {
             } catch (_: SecurityException) {
                 starting = false
                 false
-            } catch (_: android.app.ForegroundServiceStartNotAllowedException) {
+            } catch (_: IllegalStateException) {
                 starting = false
                 false
             }
