@@ -1,10 +1,12 @@
 # Test offline search in POSA
 
-You can check how Ask ranks cards on your computer. To try the actual questions with Build 28, use an Android 11 or newer phone or emulator. Both examples use the public sample that ships with POSA.
+You can check how Ask ranks cards on your computer. To try the questions with the current source, use a phone or emulator running Android 11 or newer. Both examples use the public sample that ships with POSA.
 
 ## Run the focused test
 
-Follow [Build and install](README.md#build-and-install) for the Android toolchain and clone commands. Start on `main` and stay online the first time so Gradle can fetch its dependencies. The [Android 11 checks](benchmark/compatibility/android-11/README.md) include a separate test for GPS tracking.
+Follow [Build and install](README.md#build-and-install) for the Android toolchain and clone commands. Start on `main` and stay online the first time so Gradle can fetch its dependencies.
+
+For map changes, see the [Android 11 tracking checks](benchmark/compatibility/android-11/README.md) and the [Build 30 trail tests](benchmark/compatibility/build-30/README.md). The latter cover simulated routes, drift at rest, camera movement and offline recording.
 
 Run this from the repository root before the full build. It skips the map, model and search index. Building the APK later prepares about 390 MB of [map and search assets](release/public-sample.json).
 

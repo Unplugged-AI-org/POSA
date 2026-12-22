@@ -17,6 +17,40 @@ internal data class MapHeading(val degrees: Float, val trueNorth: Boolean, val e
 
 internal fun normalizedDegrees(angle: Float): Float = ((angle % 360f) + 360f) % 360f
 
+/** Smooth the shortest turn across north and suppress small changes in the displayed bearing. */
+internal class MapHeadingFilter {
+    private var filtered = 0f
+    private var shown = 0f
+    private var lastPublished = 0L
+    private var lastSample = 0L
+    private var rotation = 0
+
+    fun reset() {
+        lastSample = 0L
+    }
+
+    private fun turn(from: Float, to: Float) = normalizedDegrees(to - from + 180f) - 180f
+
+    fun update(degrees: Float, timestamp: Long, screenRotation: Int): MapHeading? {
+        if (timestamp <= lastSample || !degrees.isFinite()) return null
+        val first = !freshHeading(lastSample, timestamp) || screenRotation != rotation
+        rotation = screenRotation
+        lastSample = timestamp
+        filtered = if (first) degrees else normalizedDegrees(filtered + 0.32f * turn(filtered, degrees))
+
+        val elapsed = timestamp - lastPublished
+        if (first || abs(turn(shown, filtered)) >= 1.5f) {
+            if (!first && elapsed < 50_000_000L) return null
+            shown = filtered
+        } else if (elapsed < 1_000_000_000L) {
+            // Fresh, steady samples still need to renew the service's five-second expiry.
+            return null
+        }
+        lastPublished = timestamp
+        return MapHeading(shown, false, timestamp)
+    }
+}
+
 /** Use the screen top when level, or the back-facing camera direction when held upright. */
 internal fun displayHeading(matrix: FloatArray, rotation: Int): Float? {
     val (topEast, topNorth) = when (rotation) {
@@ -41,7 +75,7 @@ internal class MapCompass(context: Context, private val onMagneticHeading: (MapH
     private val field = FloatArray(3)
     private var gravityTime = 0L
     private var fieldTime = 0L
-    private var lastDelivered = 0L
+    private val headingFilter = MapHeadingFilter()
     private var running = false
 
     fun start() {
@@ -55,7 +89,7 @@ internal class MapCompass(context: Context, private val onMagneticHeading: (MapH
 
     private fun register(manager: SensorManager, type: Int): Boolean {
         val sensor = manager.getDefaultSensor(type, true) ?: manager.getDefaultSensor(type) ?: return false
-        return manager.registerListener(this, sensor, SensorManager.SENSOR_DELAY_NORMAL)
+        return manager.registerListener(this, sensor, SensorManager.SENSOR_DELAY_UI)
     }
 
     fun stop() {
@@ -63,14 +97,19 @@ internal class MapCompass(context: Context, private val onMagneticHeading: (MapH
         sensors?.unregisterListener(this)
         gravityTime = 0L
         fieldTime = 0L
-        lastDelivered = 0L
+        headingFilter.reset()
+    }
+
+    private fun clearHeading() {
+        headingFilter.reset()
+        onMagneticHeading(null)
     }
 
     override fun onAccuracyChanged(sensor: Sensor, accuracy: Int) {
         if (running && accuracy <= SensorManager.SENSOR_STATUS_UNRELIABLE) {
             if (sensor.type == Sensor.TYPE_MAGNETIC_FIELD) fieldTime = 0L
             if (sensor.type == Sensor.TYPE_ACCELEROMETER) gravityTime = 0L
-            onMagneticHeading(null)
+            clearHeading()
         }
     }
 
@@ -97,17 +136,16 @@ internal class MapCompass(context: Context, private val onMagneticHeading: (MapH
                 }
                 val pairedTime = compassPairTime(gravityTime, fieldTime, now) ?: return
                 if (!SensorManager.getRotationMatrix(matrix, null, gravity, field)) {
-                    onMagneticHeading(null)
+                    clearHeading()
                     return
                 }
                 pairedTime
             }
             else -> return
         }
-        if (sampleTime - lastDelivered < 200_000_000L) return
-        lastDelivered = sampleTime
-        val azimuth = displayHeading(matrix, screen?.rotation ?: Surface.ROTATION_0)
-        onMagneticHeading(azimuth?.let { MapHeading(it, false, sampleTime) })
+        val rotation = screen?.rotation ?: Surface.ROTATION_0
+        val azimuth = displayHeading(matrix, rotation) ?: return clearHeading()
+        headingFilter.update(azimuth, sampleTime, rotation)?.let(onMagneticHeading)
     }
 }
 

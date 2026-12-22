@@ -84,16 +84,23 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal">
-            <Button
-                android:id="@+id/my_location"
+            <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:maxWidth="132dp"
                 android:layout_margin="8dp"
-                android:minHeight="48dp"
-                android:textAllCaps="false"
-                android:text="@string/my_location"
-                android:visibility="gone" />
+                android:orientation="vertical">
+                <Button
+                    android:id="@+id/my_location"
+                    style="@style/MapLocationButton"
+                    android:drawableStart="@drawable/ic_recenter"
+                    android:text="@string/my_location" />
+                <Button
+                    android:id="@+id/follow_location"
+                    style="@style/MapLocationButton"
+                    android:layout_marginTop="6dp"
+                    android:drawableStart="@drawable/ic_follow"
+                    android:text="@string/map_follow" />
+            </LinearLayout>
             <Space
                 android:layout_width="0dp"
                 android:layout_height="1dp"

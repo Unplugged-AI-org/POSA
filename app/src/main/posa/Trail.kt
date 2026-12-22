@@ -11,64 +11,11 @@ import kotlin.math.roundToInt
 
 internal data class TrailPoint(val position: LatLong, val elapsedMs: Long, val gapBefore: Boolean)
 
-internal class TrailRecorder(val started: Long) {
-    private var last: TrailPoint? = null
-    private var lastGood = 0L
-    private var pendingGap = false
-    private var candidate: LatLong? = null
-
-    fun waiting(now: Long) = last == null || now - lastGood >= GAP_NS
-
-    fun sample(
-        position: LatLong, accuracy: Float, timestamp: Long, now: Long,
-        moving: Boolean?, speed: Float? = null,
-    ): TrailPoint? {
-        if (!isNextFollowFix(timestamp, started, lastGood, now) ||
-            now - timestamp >= GAP_NS || accuracy !in 0f..25f) return null
-        val previous = last
-        if (previous != null && waiting(timestamp)) {
-            pendingGap = true
-            candidate = null
-        }
-        val intervalSeconds = (timestamp - lastGood) / 1e9
-        lastGood = timestamp
-        val elapsed = (timestamp - started) / 1_000_000
-        var gap = pendingGap
-        if (previous != null) {
-            val meters = previous.position.sphericalDistance(position)
-            if (moving == false || meters < maxOf(4.0, accuracy * 0.6)) {
-                candidate = null
-                return null
-            }
-            if (moving == null) {
-                // Without sensor readings require two fixes progressing away from the
-                // anchor. An explicit low GPS speed vetoes an apparent displacement.
-                val prior = candidate
-                candidate = position
-                if (speed != null && speed < 0.4f) {
-                    candidate = null
-                    return null
-                }
-                if (prior == null || meters <= previous.position.sphericalDistance(prior) ||
-                    prior.sphericalDistance(position) > meters) return null
-            }
-            gap = gap || meters > 30 + intervalSeconds * 8
-        }
-        pendingGap = false
-        candidate = null
-        return TrailPoint(position, elapsed, gap).also { last = it }
-    }
-
-    private companion object {
-        const val GAP_NS = 15_000_000_000L
-    }
-}
-
 internal fun trailDistance(meters: Double): String =
     if (meters < 160.9344) "${(meters / 0.3048).roundToInt()} ft"
     else String.format(Locale.US, "%.2f mi", meters / 1609.344)
 
-internal data class SavedTrail(val points: List<TrailPoint>, val durationMs: Long?)
+internal data class SavedTrail(val points: List<TrailPoint>, val durationMs: Long?, val movingMs: Long? = null)
 
 // One append-only file per walk. A process exit can leave an incomplete final record.
 // A restored trail is always read-only until explicitly cleared.
@@ -84,13 +31,15 @@ internal class TrailFile(private val file: File) {
 
     // A short tagged footer keeps older 25-byte point records intact. If the process
     // dies before Stop, the last complete point still gives a lower bound on elapsed time.
-    fun finish(durationMs: Long) {
+    fun finish(durationMs: Long, movingMs: Long? = null) {
         // A failed last append must not turn a partial point into a complete one.
         val size = file.length()
         if (size == 0L || size % POINT_BYTES != 0L) throw IOException("Incomplete trail")
+        require(movingMs == null || movingMs in 0..durationMs)
         DataOutputStream(FileOutputStream(file, true).buffered()).use {
-            it.writeInt(END_TAG)
+            it.writeInt(if (movingMs == null) END_TAG else MOTION_TAG)
             it.writeLong(durationMs)
+            if (movingMs != null) it.writeLong(movingMs)
         }
     }
 
@@ -109,15 +58,20 @@ internal class TrailFile(private val file: File) {
                 points.add(TrailPoint(LatLong(lat, lon), elapsed, gap))
                 remaining -= POINT_BYTES
             }
-            val duration = if (points.isNotEmpty() && remaining == 12L && it.readInt() == END_TAG) {
-                it.readLong().takeIf { ms -> ms >= points.last().elapsedMs }
-            } else null
-            return SavedTrail(points, duration)
+            if (points.isEmpty() || remaining !in listOf(12L, 20L)) return SavedTrail(points, null)
+            val tag = it.readInt()
+            val withMotion = tag == MOTION_TAG && remaining == 20L
+            if (!withMotion && !(tag == END_TAG && remaining == 12L)) return SavedTrail(points, null)
+            val duration = it.readLong()
+            if (duration < points.last().elapsedMs) return SavedTrail(points, null)
+            val moving = if (withMotion) it.readLong().takeIf { ms -> ms in 0..duration } else null
+            return SavedTrail(points, duration, moving)
         }
     }
 
     private companion object {
         const val POINT_BYTES = 25
+        const val MOTION_TAG = 0x4D4F5645 // MOVE
         const val END_TAG = 0x454E4421 // END!
     }
 

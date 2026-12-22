@@ -116,6 +116,9 @@ internal class MapTrail(
             if (origin != null) {
                 add(activity.getString(R.string.trail_distance, trailDistance(store.meters)))
                 add(activity.getString(R.string.trail_duration, duration()))
+                store.movingMs?.let {
+                    add(activity.getString(R.string.trail_moving, DateUtils.formatElapsedTime(it / 1000)))
+                }
                 add(activity.getString(R.string.trail_gaps, store.gaps))
                 val coordinates = activity.getString(R.string.waypoint_coordinates, origin.latitude, origin.longitude)
                 add(activity.getString(R.string.trail_origin, coordinates))
@@ -183,6 +186,9 @@ internal class MapTrail(
             } else if (recording != null) {
                 val seconds = (now - recording.started) / 1_000_000_000
                 add(activity.getString(R.string.trail_total, distance, DateUtils.formatElapsedTime(seconds)))
+                add(recording.speedAt(now)?.let {
+                    activity.getString(R.string.trail_speed, it * 2.236936)
+                } ?: activity.getString(R.string.trail_speed_unavailable))
             } else if (last != null) {
                 add(activity.getString(R.string.trail_total, distance, duration()))
             }
@@ -190,7 +196,8 @@ internal class MapTrail(
                 add(activity.getString(if (last == null) R.string.trail_wait else R.string.trail_gap))
             } else if (store.gaps > 0) add(activity.getString(R.string.trail_gaps, store.gaps))
         }
-        status.text = lines.joinToString("\n")
+        val text = lines.joinToString("\n")
+        if (status.text != text) status.text = text
         status.visibility = if (lines.isEmpty()) View.GONE else View.VISIBLE
         if (recording != null) status.postDelayed(tick, 1000)
     }
