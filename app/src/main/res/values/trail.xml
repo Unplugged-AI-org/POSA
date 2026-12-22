@@ -14,6 +14,9 @@
     <string name="trail_distance">%1$s recorded</string>
     <string name="trail_origin">Start · %1$s</string>
     <string name="trail_distance_off">Choose Retrace trail for live distance to Start.</string>
+    <string name="trail_speed_unavailable">— mph</string>
+    <string name="trail_speed">%1$.1f mph</string>
+    <string name="trail_moving">Estimated moving time · %1$s</string>
     <string name="trail_duration">Recording time · %1$s</string>
     <string name="trail_min_duration">At least %1$s</string>
     <string name="trail_to_start">%1$s to Start · straight line</string>

@@ -1,17 +1,19 @@
 # POSA
 
-Portable Offline Survival Assistant (POSA) is a free, open-source Android app from Unplugged AI for hikers and campers. Save a trip checklist in Field Kit, find your location, mark waypoints and search 808 field-guide cards offline. Pennsylvania comes with the app.
+Portable Offline Survival Assistant (POSA) is a free, open-source Android app from Unplugged AI for hikers and campers. Save a trip checklist in Field Kit, mark waypoints, record and retrace a trail, and search 808 field-guide cards offline. Pennsylvania comes with the app.
 
 ## Get POSA for Android
 
-**Build 29** adds [offline trail recording and retracing](#record-and-retrace-a-trail-offline-build-29). Check the version in Android app info before trying it.
+**Build 30** (`0.1.0-preview.22`) is available [from source](#build-and-install). The map centers once and lets you turn on [Follow](#live-location). Trail recording adapts to walking, cycling and driving, filters out more GPS drift at rest and shows speed in mph and estimated moving time. [See the route and Pixel 7 checks](benchmark/compatibility/build-30/README.md).
+
+**Build 29** introduced [offline trail recording and retracing](#record-and-retrace-a-trail-offline). Check Android’s **App info** for your installed version.
 
 **Build 28** (`0.1.0-preview.20`) runs on [Android 11 or newer](benchmark/compatibility/android-11/README.md). In Ask, [TalkBack reads the source title](benchmark/accessibility/day-19/README.md) before the passage.
 
 | Install from | How to install |
 | --- | --- |
 | Google Play | [Join the U.S. closed test](#join-the-closed-test) or [install with your enrolled account](https://play.google.com/store/apps/details?id=ai.unplugged.posa). |
-| GitHub | [Download the signed APK](https://github.com/Unplugged-AI-org/POSA/releases/download/v0.1.0-preview.20/posa-0.1.0-preview.20-github.apk) or [check the release notes and SHA-256](https://github.com/Unplugged-AI-org/POSA/releases/tag/v0.1.0-preview.20). No enrollment is required. |
+| GitHub | [Download the signed Build 28 APK](https://github.com/Unplugged-AI-org/POSA/releases/download/v0.1.0-preview.20/posa-0.1.0-preview.20-github.apk) or [check the release notes and SHA-256](https://github.com/Unplugged-AI-org/POSA/releases/tag/v0.1.0-preview.20). No enrollment is required. |
 
 The two editions can be on different builds. **POSA (GitHub)** installs separately from the Play app and the Day 10 debug preview. Each copy keeps its own checklists, waypoints and maps. Update through the same channel to keep using your saved data. Uninstalling a copy erases its data.
 
@@ -76,22 +78,26 @@ These steps use the Day 12 features included in the signed candidate. [Build fro
 
 When Map asks about location, choose **Start tracking** or **Continue without location**. You can still browse, download maps and search around the map center without tracking. To change your mind later, tap **My location**. Read the **Privacy policy** offline from the welcome screen or Ask.
 
-After choosing **Start tracking**, allow Android location access if prompted. The blue marker follows your position. Swipe to explore, then tap **Recenter** to move the camera back to the current fix and resume following. With the phone flat, the compass arrow points along the top of the screen. With it upright, the arrow points where the rear camera faces. [Phone orientation checks](benchmark/offline-map-pixel-7/day-10/README.md) · [Day 12 compass check](benchmark/offline-map-pixel-7/day-12/README.md)
+After choosing **Start tracking**, allow Android location access if prompted. The map normally centers once and stays where you leave it. The blue dot shows your position, and the translucent circle indicates reported accuracy. Small GPS fluctuations are filtered for display. Tap **Recenter** to center once or **Follow** to keep the camera with you. Swipe to explore or tap **Following** to turn off camera movement. Tracking and recording continue in either view. With the phone flat, the blue cone points along the top of the screen. With it upright, the cone points where the rear camera faces. [Phone orientation checks](benchmark/offline-map-pixel-7/day-10/README.md) · [Day 12 compass check](benchmark/offline-map-pixel-7/day-12/README.md)
 
 Tracking continues when you leave Map, switch apps or turn off the screen. Tap **Stop tracking** on the map or in the Android notification to end the session. Dismissing the notification leaves tracking on. On Build 26 or later, return to Map at any time to stop it. Turning off Android Location also ends tracking. Opening Map again or restoring location access leaves tracking off until you tap **My location**. POSA keeps the latest position and heading in memory during a session. [Tracking and stop controls](benchmark/offline-map-pixel-7/day-9/README.md) · [Day 17 Pixel 7 checks](benchmark/compatibility/day-17/README.md)
 
 If you're still on Build 25 and the stop control is missing, open Android’s **App info → POSA → Force stop** to end the session, then update POSA.
 
-## Record and retrace a trail offline (Build 29)
+<a id="record-and-retrace-a-trail-offline-build-29"></a>
+
+## Record and retrace a trail offline
 
 1. Open a map covering your walk. Choose **Start tracking** or tap **My location** and allow precise location. Tracking alone saves no trail.
-2. Tap **Record trail** and confirm. Wait for **Start** before setting out. POSA draws a purple line, shows approximate distance and elapsed time, and keeps recording when you leave Map or lock the phone.
-3. Tap **Stop recording** at the turnaround. Open **Saved trail** for the recorded distance, elapsed time including pauses, and gap count. Distances under 0.10 mile appear in feet. Older or interrupted recordings show “At least” and the time of the last saved point.
-4. Choose **Retrace trail** to follow your blue marker along the purple line. Allow location access if prompted. The live distance to Start is a straight-line estimate. It can be much shorter than the walk back. Wait for a reliable fix if no distance appears. Swipe to explore and tap **Recenter** to follow again.
+2. Tap **Record trail** and confirm. Wait for **Start** before setting out. POSA draws a purple line, shows approximate distance, elapsed time and current speed when reliable (— mph otherwise), and keeps recording when you leave Map or lock the phone.
+3. To retrace your outbound route, tap **Stop recording** at the turnaround. To record the whole round trip, keep recording until you get back. **Saved trail** shows the distance, elapsed time including pauses, estimated moving time for recordings made on Build 30, and gap count. Distances under 0.10 mile appear in feet. Older or interrupted recordings can show “At least” and the time of the last saved point.
+4. Choose **Retrace trail** to follow your blue marker along the purple line. Allow location access if prompted. The live distance to Start is a straight-line estimate. It can be much shorter than the walk back. Wait for a reliable fix if no distance appears. Swipe to explore. Tap **Recenter** to center once or **Follow** to resume camera movement.
 5. **End retrace** returns to the saved summary and leaves live tracking on. **Stop tracking** ends location updates and any active recording or retrace. Retracing leaves the saved points, distance and time unchanged.
 6. After reopening POSA, **Saved trail → Show start** centers the map on the first point. The trail stays in private storage on this phone until you confirm **Saved trail → Clear trail**. Clear it before recording a new one.
 
-While recording, POSA uses the phone’s accelerometer to filter out GPS drift when the phone is still. Motion readings stay in memory. If those readings are unavailable, POSA checks successive GPS positions and any reported speed. Short movements may be missed.
+Tracking adapts automatically to walking, cycling and driving. When the accelerometer is quiet, POSA checks for sustained GPS speed and consistent movement. Two speed readings can confirm a long, fast step. Slower travel generally takes three readings. If speed information is missing or uncertain, POSA checks successive positions and the phone’s motion. Motion readings stay in memory. A few fixes may be needed before the line grows. Short movements can be missed, especially with weak reception or a stationary phone mount.
+
+Estimated moving time covers intervals of detected travel. Gaps and stops can make this estimate conservative. See the [simulated routes and Pixel 7 field checks](benchmark/compatibility/build-30/README.md).
 
 Open circles mark a break in GPS coverage or an abrupt position jump. The missing stretch is unknown and excluded from distance. Check your surroundings and use an independent navigation aid. The line shows past readings and provides no turn-by-turn directions.
 
@@ -114,7 +120,7 @@ On a Pixel 7, we switched off Wi-Fi after the Pittsburgh map arrived and before 
 
 Use JDK 17 or 21, Python 3.9+, and the Android SDK with platform 36, Build Tools 35.0.0, and Platform Tools. Set `JAVA_HOME` and `ANDROID_HOME`.
 
-The [current source](app/build.gradle.kts) is **Build 29** (`0.1.0-preview.21`) for Android 11 or newer. Stay on `main` to [run the five focused tests](CONTRIBUTING.md#run-the-focused-test) or contribute a change.
+The [current source](app/build.gradle.kts) is **Build 30** (`0.1.0-preview.22`) for Android 11 or newer. Stay on `main` to [run the five focused tests](CONTRIBUTING.md#run-the-focused-test) or contribute a change.
 
 ```sh
 git clone https://github.com/Unplugged-AI-org/POSA.git
@@ -125,6 +131,7 @@ To reproduce a specific build, select its revision after cloning. [Commit `14939
 
 | Build | Checkout command |
 | --- | --- |
+| Build 29 · `0.1.0-preview.21` · Offline trail recording and retracing | `git switch --detach 9e56e37` |
 | Build 28 · `0.1.0-preview.20` · Android 11 support | `git switch --detach 1493956` |
 | Build 27 · `0.1.0-preview.18` | `git switch --detach cc88753` |
 | Build 26 · `0.1.0-preview.17` | `git switch --detach 25b17b7` |

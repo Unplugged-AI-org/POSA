@@ -3,6 +3,7 @@ package ai.unplugged.posa
 import android.Manifest.permission.ACCESS_COARSE_LOCATION
 import android.Manifest.permission.ACCESS_FINE_LOCATION
 import android.Manifest.permission.POST_NOTIFICATIONS
+import android.animation.ValueAnimator
 import android.app.AlertDialog
 import android.content.ActivityNotFoundException
 import android.content.BroadcastReceiver
@@ -63,6 +64,7 @@ internal fun locationAction(
 internal class MapLocation(
     private val activity: MapActivity,
     private val map: MapView,
+    centerInitially: Boolean,
     followInitially: Boolean,
     private val covers: (Double, Double) -> Boolean = { lat, lon -> map.model.mapViewPosition.mapLimit.contains(lat, lon) },
     private val canMoveCamera: () -> Boolean,
@@ -70,6 +72,7 @@ internal class MapLocation(
     private val status = activity.findViewById<TextView>(R.id.location_status)
     private val notice = activity.findViewById<TextView>(R.id.tracking_notice)
     private val locationButton = activity.findViewById<Button>(R.id.my_location)
+    private val followButton = activity.findViewById<Button>(R.id.follow_location)
     private val locationHelp = activity.findViewById<Button>(R.id.location_help)
     private val stopTracking = activity.findViewById<Button>(R.id.stop_tracking)
     private val manager = activity.getSystemService(LocationManager::class.java)
@@ -91,7 +94,12 @@ internal class MapLocation(
     private var state: MapTrackingState? = null
     private var unsubscribe: (() -> Unit)? = null
     private var shownFixNanos = 0L
-    private var pendingRecenter = false
+    private var pendingRecenter = centerInitially || followInitially
+    private val filter = MapDisplayFilter()
+    private var displayed: LatLong? = null
+    private var animation: ValueAnimator? = null
+    private var direction: Int? = null
+    private var radius: Float? = null
     private var requestedByTap = false
     private var consentPrompt: AlertDialog? = null
     private var settingsPrompt: AlertDialog? = null
@@ -99,7 +107,8 @@ internal class MapLocation(
     private var previousCenter: LatLong? = null
     var followCamera = followInitially
         private set
-    val canShowInitialWaypoint get() = fixCenter == null && followCamera
+    val canShowInitialWaypoint get() = fixCenter == null && pendingRecenter
+    fun centerOnRestore(center: LatLong) = pendingRecenter || center == fixCenter
 
     private val providerChanges = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) = refresh()
@@ -114,10 +123,15 @@ internal class MapLocation(
         stopTracking.setOnClickListener { MapTrackingService.stop(activity) }
         locationHelp.setOnClickListener { offerSettings(LocationAction.OFFER_APP_SETTINGS) }
         locationButton.setOnClickListener { recenter() }
+        followButton.setOnClickListener {
+            if (followCamera) browseMap() else {
+                followCamera = true
+                recenter()
+            }
+        }
     }
 
     fun recenter() {
-        followCamera = true
         pendingRecenter = true
         refresh(LocationEvent.TAP)
     }
@@ -125,6 +139,13 @@ internal class MapLocation(
     fun browseMap() {
         pendingRecenter = false
         followCamera = false
+        updateFollowButton()
+    }
+
+    private fun updateFollowButton() {
+        val label = activity.getString(if (followCamera) R.string.map_following else R.string.map_follow)
+        if (followButton.text != label) followButton.text = label
+        followButton.isSelected = followCamera
     }
 
     fun start() {
@@ -153,8 +174,7 @@ internal class MapLocation(
         unsubscribe?.invoke()
         unsubscribe = null
         state = null
-        shownFixNanos = 0L
-        marker.show(null, null)
+        clearMarker()
     }
 
     private fun hasPermission(permission: String) =
@@ -258,14 +278,18 @@ internal class MapLocation(
             }
         }
         if (message != null) {
-            shownFixNanos = 0L
-            marker.show(null, null)
+            clearMarker()
+            if (tracking?.active != true && !MapTrackingService.starting) followCamera = false
             status.accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
             setText(status, activity.getString(message))
         }
         // During a healthy session the tap moves the camera using the observed fix.
         val trackingAvailable = permitted && locationEnabled && tracking?.active == true && !tracking.unavailable && fix != null
         setText(locationButton, activity.getString(if (trackingAvailable) R.string.map_recenter else R.string.my_location))
+        followButton.visibility = if (trackingAvailable) View.VISIBLE else View.GONE
+        updateFollowButton()
+        val lines = if (trackingAvailable) 2 else 1
+        if (status.minLines != lines) status.minLines = lines
         val note = when {
             !permitted -> R.string.map_tracking_permission_note
             tracking?.active == true -> R.string.map_tracking_active
@@ -283,30 +307,80 @@ internal class MapLocation(
         if (fix.hasAccuracy() && fix.accuracy.isFinite() && fix.accuracy >= 0f) {
             description = activity.getString(R.string.location_accuracy, description, trailDistance(fix.accuracy.toDouble()))
         }
-        val direction = heading?.degrees?.takeIf(Float::isFinite)?.roundToInt()?.mod(360)
-        if (direction != null) {
-            val format = if (heading.trueNorth) R.string.map_facing_true else R.string.map_facing_magnetic
-            description = activity.getString(format, description, direction)
+        direction = heading?.degrees?.takeIf(Float::isFinite)?.roundToInt()?.mod(360)
+        direction?.let {
+            val format = if (heading?.trueNorth == true) R.string.map_facing_true else R.string.map_facing_magnetic
+            description = activity.getString(format, description, it)
         }
         if (covers(fix.latitude, fix.longitude)) {
-            val point = LatLong(fix.latitude, fix.longitude)
-            marker.show(point, direction)
-            val newFixCanMoveCamera = shownFixNanos != fix.elapsedRealtimeNanos && canMoveCamera()
-            if (followCamera && (pendingRecenter || newFixCanMoveCamera)) {
+            val shown = filter.update(DisplayFix(
+                LatLong(fix.latitude, fix.longitude), fix.elapsedRealtimeNanos,
+                fix.accuracy.takeIf { fix.hasAccuracy() && it.isFinite() && it >= 0f },
+                fix.speed.takeIf { fix.hasSpeed() && it.isFinite() && it >= 0f },
+                fix.provider == LocationManager.GPS_PROVIDER,
+            ))
+            radius = shown.accuracy
+            if (pendingRecenter && canMoveCamera()) {
                 pendingRecenter = false
-                val center = map.model.mapViewPosition.center
-                previousCenter = centerForSavedState(center)
-                fixCenter = point
-                if (center != point) map.setCenter(point)
+                animation?.cancel()
+                drawPosition(shown.point, center = true)
+            } else if (shownFixNanos != fix.elapsedRealtimeNanos) {
+                moveMarker(shown.point, fix.elapsedRealtimeNanos)
+            } else {
+                marker.show(displayed, direction, radius)
             }
         } else {
-            marker.show(null, null)
+            clearMarker()
             val coordinates = activity.getString(R.string.waypoint_coordinates, fix.latitude, fix.longitude)
             description = activity.getString(R.string.location_outside, description, coordinates)
         }
         shownFixNanos = fix.elapsedRealtimeNanos
         status.accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_NONE
         setText(status, description)
+    }
+
+    private fun clearMarker() {
+        animation?.cancel()
+        animation = null
+        displayed = null
+        shownFixNanos = 0L
+        filter.reset()
+        marker.show(null, null)
+    }
+
+    private fun drawPosition(point: LatLong, center: Boolean) {
+        displayed = point
+        marker.show(point, direction, radius)
+        if (!center) return
+        val old = map.model.mapViewPosition.center
+        previousCenter = centerForSavedState(old)
+        fixCenter = point
+        if (old != point) map.setCenter(point)
+    }
+
+    private fun moveMarker(target: LatLong, timestamp: Long) {
+        val from = displayed
+        val follow = followCamera && canMoveCamera() &&
+            map.model.mapViewPosition.center.sphericalDistance(target) >= 4.0
+        animation?.cancel()
+        // Never animate a jump across a signal gap or a large correction.
+        if (from == null || from == target || timestamp - shownFixNanos > 8_000_000_000L ||
+            from.sphericalDistance(target) > 180 || kotlin.math.abs(from.longitude - target.longitude) > 180) {
+            drawPosition(target, follow)
+            return
+        }
+        animation = ValueAnimator.ofFloat(0f, 1f).apply {
+            duration = 450
+            addUpdateListener {
+                val f = it.animatedFraction
+                val point = if (f == 1f) target else LatLong(
+                    from.latitude + (target.latitude - from.latitude) * f,
+                    from.longitude + (target.longitude - from.longitude) * f,
+                )
+                drawPosition(point, follow && followCamera && canMoveCamera())
+            }
+            start()
+        }
     }
 
     private fun setText(view: TextView, value: String) {
