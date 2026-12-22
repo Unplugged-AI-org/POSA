@@ -2,6 +2,8 @@
 
 On December 22, 2026, Build 30 debug and the signed GitHub Build 28 both returned to the attached trip after we opened another list on an offline Android 15 emulator. The edited task survived a cold restart. **Renaming the attached trip exposed a display issue.** Ask kept the old trip name after Back, although its return button opened the renamed trip with the correct task.
 
+[Build 31 fixed the old trip name](../build-31/README.md). The observations below describe the earlier builds.
+
 ## Repeat the baseline
 
 Use two practice trips so opening the most recent trip by mistake would be obvious.

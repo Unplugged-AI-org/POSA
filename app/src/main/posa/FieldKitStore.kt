@@ -5,6 +5,7 @@ import android.content.Context
 import android.database.Cursor
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
+import java.util.concurrent.Executors
 
 internal data class KitTrip(val id: Long, val name: String, val note: String)
 internal data class KitTask(val id: Long, val name: String, val complete: Boolean)
@@ -12,6 +13,11 @@ internal data class KitGear(val id: Long, val name: String, val missing: Boolean
 internal data class KitCounts(val unfinishedTasks: Int, val missingGear: Int)
 
 internal class FieldKitStore(private val context: Context) : SQLiteOpenHelper(context, "field-kit.db", null, 1) {
+    companion object {
+        // Ask and recreated Field Kit screens must read after any pending saves.
+        val databaseWorker = Executors.newSingleThreadExecutor()
+    }
+
     override fun onConfigure(db: SQLiteDatabase) {
         db.setForeignKeyConstraintsEnabled(true)
     }
@@ -31,9 +37,9 @@ internal class FieldKitStore(private val context: Context) : SQLiteOpenHelper(co
         "SELECT id, name, note FROM trips ORDER BY id DESC", null,
     ).use { it.rows(::readTrip) }
 
-    fun trip(id: Long): KitTrip? = readableDatabase.rawQuery(
-        "SELECT id, name, note FROM trips WHERE id = ?", arrayOf(id.toString()),
-    ).use { if (it.moveToFirst()) readTrip(it) else null }
+    fun tripName(id: Long): String? = readableDatabase.rawQuery(
+        "SELECT name FROM trips WHERE id = ?", arrayOf(id.toString()),
+    ).use { if (it.moveToFirst()) it.getString(0) else null }
 
     private fun readTrip(cursor: Cursor) = KitTrip(cursor.getLong(0), cursor.getString(1), cursor.getString(2))
 

@@ -17,7 +17,6 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
-import java.util.concurrent.Executors
 import kotlin.math.roundToInt
 
 class FieldKitActivity : PosaActivity() {
@@ -77,7 +76,6 @@ class FieldKitActivity : PosaActivity() {
         finish()
     }
 
-    // Serialize database work across activity recreation so the next read sees any pending save.
     private fun update(
         taskToggle: Boolean = false,
         exactTripId: Long? = null,
@@ -86,7 +84,7 @@ class FieldKitActivity : PosaActivity() {
     ) {
         if (updatingForm || (!taskToggle && pendingTaskToggles > 0)) return
         if (taskToggle) pendingTaskToggles++ else updatingForm = true
-        databaseWorker.execute {
+        FieldKitStore.databaseWorker.execute {
             val result = try {
                 FieldKitStore(applicationContext).use { store ->
                     val selected = store.operation()
@@ -370,9 +368,5 @@ class FieldKitActivity : PosaActivity() {
     override fun onDestroy() {
         activeDialog?.dismiss()
         super.onDestroy()
-    }
-
-    private companion object {
-        val databaseWorker = Executors.newSingleThreadExecutor()
     }
 }

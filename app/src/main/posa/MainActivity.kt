@@ -2,6 +2,7 @@ package ai.unplugged.posa
 
 import android.app.Dialog
 import android.content.Intent
+import android.database.SQLException
 import android.graphics.Rect
 import android.os.Bundle
 import android.text.Editable
@@ -35,6 +36,7 @@ class MainActivity : PosaActivity() {
     private var searchRevision = 0
     private var askHeader: ViewGroup? = null
     private var attachment: AskHandoff? = null
+    private var checklistRevision = 0
     private var clearSubmittedAnswer: (() -> Unit)? = null
     private var detailDialog: Dialog? = null
     private var detailCardId: String? = null
@@ -55,6 +57,31 @@ class MainActivity : PosaActivity() {
             }
         }
         if (savedInstanceState == null && intent.action == ACTION_OPEN_MAP) openMap()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // Back does not return an attachment result. Read the attached trip, even if
+        // the user has since selected a different one in Field Kit.
+        val attached = attachment as? AskHandoff.Checklist ?: return
+        val revision = ++checklistRevision
+        FieldKitStore.databaseWorker.execute {
+            val name = try {
+                FieldKitStore(applicationContext).use { it.tripName(attached.id) }
+            } catch (error: SQLException) {
+                Log.e("POSA", "Could not refresh the attached trip name", error)
+                null
+            }
+            if (name == null || name == attached.name) return@execute
+            runOnUiThread {
+                if (isDestroyed || isFinishing || revision != checklistRevision || attachment !== attached) {
+                    return@runOnUiThread
+                }
+                // A rename leaves the current question, answer and scroll position intact.
+                attachment = attached.copy(name = name)
+                displayAttachment()
+            }
+        }
     }
 
     override fun onNewIntent(intent: Intent) {

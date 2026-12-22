@@ -10,6 +10,8 @@ The [Day 16 Android compatibility benchmark](compatibility/day-16/README.md) tes
 
 The [Day 17 Pixel 7 walkthrough](compatibility/day-17/README.md) covers the Google Play update from Build 25 to 26, four ways to test Stop tracking, offline Ask and Map, and saved data checks on separate installations.
 
+The [Day 22 checklist walkthrough](navigation/day-22/README.md) found an old trip name in Ask after a rename. The [Build 31 checks](navigation/build-31/README.md) repeat the rename on a Pixel 7 and verify that the answer stays visible on an offline emulator.
+
 ## Run a baseline
 
 Sign in to Colab or open the notebook in local Jupyter. Choose **Run all** to compare Snowflake, GTE, BGE, E5 and Granite on the same 105 queries. Each model downloads its weights on first use. The notebook scores the returned cards and checks their order against each model’s published run. To run one method, change `METHOD = "all"` in the first code cell to a model name, `"custom"` for a recipe, or `"keyword"`. [Open in Colab](https://colab.research.google.com/#fileId=https://huggingface.co/datasets/UnpluggedAI/posa-retrieval-bench/blob/main/benchmark/retrieval/run.ipynb) · [Notebook in this checkout](retrieval/run.ipynb)
