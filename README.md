@@ -4,7 +4,9 @@ Portable Offline Survival Assistant (POSA) is a free, open-source Android app fr
 
 ## Get POSA for Android
 
-**Build 30** (`0.1.0-preview.22`) is available [from source](#build-and-install). The map centers once and lets you turn on [Follow](#live-location). Trail recording adapts to walking, cycling and driving, filters out more GPS drift at rest and shows speed in mph and estimated moving time. [See the route and Pixel 7 checks](benchmark/compatibility/build-30/README.md).
+**Build 31** (`0.1.0-preview.23`) updates the name in Ask when you rename an attached trip in Field Kit and press Back. Your question and answer stay in place. [Build from source](#build-and-install) · [See the Pixel 7 and emulator checks](benchmark/navigation/build-31/README.md)
+
+**Build 30** (`0.1.0-preview.22`) added [Follow](#live-location) and adaptive trail recording for walking, cycling and driving. [See the route and Pixel 7 checks](benchmark/compatibility/build-30/README.md).
 
 **Build 29** introduced [offline trail recording and retracing](#record-and-retrace-a-trail-offline). Check Android’s **App info** for your installed version.
 
@@ -90,7 +92,7 @@ If you're still on Build 25 and the stop control is missing, open Android’s **
 
 1. Open a map covering your walk. Choose **Start tracking** or tap **My location** and allow precise location. Tracking alone saves no trail.
 2. Tap **Record trail** and confirm. Wait for **Start** before setting out. POSA draws a purple line, shows approximate distance, elapsed time and current speed when reliable (— mph otherwise), and keeps recording when you leave Map or lock the phone.
-3. To retrace your outbound route, tap **Stop recording** at the turnaround. To record the whole round trip, keep recording until you get back. **Saved trail** shows the distance, elapsed time including pauses, estimated moving time for recordings made on Build 30, and gap count. Distances under 0.10 mile appear in feet. Older or interrupted recordings can show “At least” and the time of the last saved point.
+3. To retrace your outbound route, tap **Stop recording** at the turnaround. To record the whole round trip, keep recording until you get back. **Saved trail** shows the distance, elapsed time including pauses, estimated moving time for recordings made on Build 30 or later, and gap count. Distances under 0.10 mile appear in feet. Older or interrupted recordings can show “At least” and the time of the last saved point.
 4. Choose **Retrace trail** to follow your blue marker along the purple line. Allow location access if prompted. The live distance to Start is a straight-line estimate. It can be much shorter than the walk back. Wait for a reliable fix if no distance appears. Swipe to explore. Tap **Recenter** to center once or **Follow** to resume camera movement.
 5. **End retrace** returns to the saved summary and leaves live tracking on. **Stop tracking** ends location updates and any active recording or retrace. Retracing leaves the saved points, distance and time unchanged.
 6. After reopening POSA, **Saved trail → Show start** centers the map on the first point. The trail stays in private storage on this phone until you confirm **Saved trail → Clear trail**. Clear it before recording a new one.
@@ -120,7 +122,7 @@ On a Pixel 7, we switched off Wi-Fi after the Pittsburgh map arrived and before 
 
 Use JDK 17 or 21, Python 3.9+, and the Android SDK with platform 36, Build Tools 35.0.0, and Platform Tools. Set `JAVA_HOME` and `ANDROID_HOME`.
 
-The [current source](app/build.gradle.kts) is **Build 30** (`0.1.0-preview.22`) for Android 11 or newer. Stay on `main` to [run the five focused tests](CONTRIBUTING.md#run-the-focused-test) or contribute a change.
+The [current source](app/build.gradle.kts) is **Build 31** (`0.1.0-preview.23`) for Android 11 or newer. Stay on `main` to [run the five focused tests](CONTRIBUTING.md#run-the-focused-test) or contribute a change.
 
 ```sh
 git clone https://github.com/Unplugged-AI-org/POSA.git
@@ -131,6 +133,7 @@ To reproduce a specific build, select its revision after cloning. [Commit `14939
 
 | Build | Checkout command |
 | --- | --- |
+| Build 30 · `0.1.0-preview.22` · Adaptive trail recording | `git switch --detach 0e65be0` |
 | Build 29 · `0.1.0-preview.21` · Offline trail recording and retracing | `git switch --detach 9e56e37` |
 | Build 28 · `0.1.0-preview.20` · Android 11 support | `git switch --detach 1493956` |
 | Build 27 · `0.1.0-preview.18` | `git switch --detach cc88753` |

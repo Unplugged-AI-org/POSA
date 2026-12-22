@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-22",
+  "device_type": "physical",
+  "channel": "local debug",
+  "method": "ADB and Android UI Automator",
+  "previous_build": 30,
+  "model": "Pixel 7",
+  "android": "17",
+  "api": 37,
+  "package": "ai.unplugged.posa.debug",
+  "version": "0.1.0-preview.23-debug",
+  "code": 31,
+  "installed_sha256": "06d32327c51da87e19cde665d5c850e7ef43755291b7115758b76c4fc31e838a",
+  "airplane_mode": false,
+  "wifi_enabled": true,
+  "checklist_database_unchanged_at_upgrade": true,
+  "saved_walk_hashes_unchanged": true,
+  "tracking_active_before_update": true,
+  "tracking_active_after_update": false,
+  "draft_preserved": true,
+  "ordinary_back_kept_attachment_removed": true,
+  "observations": [
+    {
+      "stage": "upgraded",
+      "kit_trip_name": "Pine Ridge",
+      "tasks": [
+        "Pack lamp batteries"
+      ]
+    },
+    {
+      "stage": "prepared",
+      "kit_trip_name": "Pine Loop",
+      "tasks": [
+        "Pack lamp batteries"
+      ]
+    },
+    {
+      "stage": "attached-with-draft",
+      "context_label": "Checklist · Pine Loop",
+      "return_to_context": "Return to checklist",
+      "tasks": []
+    },
+    {
+      "stage": "renamed",
+      "kit_trip_name": "Pine Ridge",
+      "tasks": [
+        "Pack lamp batteries"
+      ]
+    },
+    {
+      "stage": "after-back",
+      "context_label": "Checklist · Pine Ridge",
+      "return_to_context": "Return to checklist",
+      "tasks": []
+    },
+    {
+      "stage": "returned",
+      "kit_trip_name": "Pine Ridge",
+      "tasks": [
+        "Pack lamp batteries"
+      ]
+    },
+    {
+      "stage": "cold-restart",
+      "kit_trip_name": "Pine Ridge",
+      "tasks": [
+        "Pack lamp batteries"
+      ]
+    }
+  ]
+}
