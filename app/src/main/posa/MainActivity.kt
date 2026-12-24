@@ -145,13 +145,17 @@ class MainActivity : PosaActivity() {
         showPage(R.layout.ask_page)
         val page = findViewById<ListView>(android.R.id.list)
         page.setItemsCanFocus(true)
+        val header = layoutInflater.inflate(R.layout.ask, page, false) as ViewGroup
         val shortcuts = findViewById<View>(R.id.ask_shortcuts)
-        // Leave room for the question and results on short screens while typing.
         page.setOnApplyWindowInsetsListener { _, insets ->
-            shortcuts.visibility = if (insets.isVisible(WindowInsets.Type.ime())) View.GONE else View.VISIBLE
+            val typing = insets.isVisible(WindowInsets.Type.ime())
+            // ListView refocuses the header on resize. Prefer the editor only while
+            // typing, so expanding a source cannot pull focus back to the question.
+            header.descendantFocusability = if (typing) ViewGroup.FOCUS_AFTER_DESCENDANTS
+                else ViewGroup.FOCUS_BEFORE_DESCENDANTS
+            shortcuts.visibility = if (typing) View.GONE else View.VISIBLE
             insets
         }
-        val header = layoutInflater.inflate(R.layout.ask, page, false) as ViewGroup
         header.findViewById<Button>(R.id.open_privacy).setOnClickListener { openPrivacy() }
         findViewById<Button>(R.id.find_on_map).setOnClickListener {
             openForAsk(Intent(this, MapAreasActivity::class.java))
