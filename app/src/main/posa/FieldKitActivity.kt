@@ -147,11 +147,14 @@ class FieldKitActivity : PosaActivity() {
         if (checklist.gear.isEmpty()) gear.addView(label(getString(R.string.kit_no_gear)))
         for (item in checklist.gear) {
             val state = getString(if (item.missing) R.string.kit_missing else R.string.kit_available)
-            gear.addView(action(getString(R.string.kit_gear_state, item.name, state)) {
+            gear.addView(action(getString(R.string.kit_gear_state, item.name, state), R.style.GuideLink) {
                 chooseAvailability(trip.id, item)
-            }.apply { gravity = Gravity.START or Gravity.CENTER_VERTICAL })
+            })
         }
-        findViewById<TextView>(R.id.kit_note).text = trip.note.ifBlank { getString(R.string.kit_empty_note) }
+        findViewById<TextView>(R.id.kit_note).apply {
+            text = trip.note.ifBlank { getString(R.string.kit_empty_note) }
+            setTextColor(getColor(if (trip.note.isBlank()) R.color.muted_ink else R.color.ink))
+        }
         findViewById<Button>(R.id.kit_edit_note).setText(
             if (trip.note.isBlank()) R.string.kit_add_note else R.string.kit_edit_note,
         )
@@ -173,7 +176,8 @@ class FieldKitActivity : PosaActivity() {
         val row = LinearLayout(this).apply { gravity = Gravity.CENTER_VERTICAL }
         val check = CheckBox(this).apply {
             text = task.name
-            textSize = 16f
+            textSize = 17f
+            setTextColor(getColor(R.color.ink))
             minHeight = dp(48)
             setOnClickListener {
                 if (updatingForm || !isAttachedToWindow) {
@@ -339,17 +343,13 @@ class FieldKitActivity : PosaActivity() {
         }
     }
 
-    private fun label(value: String) = TextView(this).apply {
+    private fun label(value: String) = TextView(this, null, 0, R.style.KitDetail).apply {
         text = value
-        textSize = 16f
     }
 
-    private fun action(value: String, onClick: () -> Unit) =
-        Button(this, null, android.R.attr.borderlessButtonStyle).apply {
+    private fun action(value: String, style: Int = R.style.KitAction, onClick: () -> Unit) =
+        Button(this, null, 0, style).apply {
             text = value
-            isAllCaps = false
-            minHeight = dp(48)
-            setTextColor(getColor(R.color.forest))
             setOnClickListener { onClick() }
         }
 

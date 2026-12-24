@@ -1,0 +1,9 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:width="32dp" android:height="32dp">
+        <shape>
+            <solid android:color="@color/forest" />
+            <corners android:radius="9dp" />
+        </shape>
+    </item>
+    <item android:width="32dp" android:height="32dp" android:drawable="@drawable/posa_mark" />
+</layer-list>

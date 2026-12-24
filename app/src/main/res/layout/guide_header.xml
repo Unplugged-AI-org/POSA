@@ -1,0 +1,33 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:drawableStart="@drawable/guide_mark"
+        android:drawablePadding="10dp"
+        android:gravity="start|center_vertical"
+        android:letterSpacing="0.1"
+        android:text="@string/app_name"
+        android:textColor="@color/forest"
+        android:textSize="18sp"
+        android:textStyle="bold" />
+    <FrameLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1">
+        <Button
+            android:id="@+id/open_privacy"
+            style="@style/TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end"
+            android:paddingStart="6dp"
+            android:paddingEnd="0dp"
+            android:drawableStart="@drawable/ic_privacy"
+            android:drawablePadding="6dp"
+            android:text="@string/privacy_policy" />
+    </FrameLayout>
+</LinearLayout>

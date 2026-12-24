@@ -1,8 +1,10 @@
 package ai.unplugged.posa
 
+import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.widget.Button
 import android.widget.EditText
+import android.widget.ListView
 import android.widget.TextView
 import androidx.test.core.app.ActivityScenario
 import androidx.test.platform.app.InstrumentationRegistry
@@ -39,6 +41,14 @@ class FirstUseTest {
 
                 val answer = activity.findViewById<Button>(R.id.answer)
                 assertEquals("Answer", answer.text.toString())
+                // Filling the example must leave the question identified and Answer next in reading order.
+                assertEquals(activity.getString(R.string.question_hint),
+                    field.createAccessibilityNodeInfo().hintText?.toString())
+                val controls = arrayListOf<View>()
+                activity.findViewById<ListView>(android.R.id.list).addChildrenForAccessibility(controls)
+                val exampleIndex = controls.indexOf(activity.findViewById(R.id.example))
+                assertTrue(exampleIndex >= 0)
+                assertEquals(answer, controls.getOrNull(exampleIndex + 1))
                 answer.performClick()
                 assertEquals("Reviewed", activity.findViewById<TextView>(R.id.status).text.toString())
                 activity.findViewById<Button>(R.id.toggle_sources).performClick()

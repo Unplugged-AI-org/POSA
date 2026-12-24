@@ -1,7 +1,8 @@
 <resources>
     <string name="app_name">POSA</string>
     <string name="welcome_title">Portable Offline Survival Assistant</string>
-    <string name="welcome_body">The Pennsylvania map, 808 field guide cards and Field Kit work offline. Before a trip, open Map and choose Offline Maps to download a map for any U.S. state or D.C.</string>
+    <string name="welcome_body">Search 808 field guide cards, check your packing list and explore the Pennsylvania map offline.</string>
+    <string name="welcome_maps">For other U.S. states and D.C., open Map and choose Offline Maps to download an area before your trip.</string>
     <string name="open_ask">Open Ask</string>
     <string name="open_map">Open Map</string>
     <string name="open_field_kit">Open Field Kit</string>
@@ -25,7 +26,8 @@
     <string name="zoom_in">Zoom in</string>
     <string name="zoom_out">Zoom out</string>
     <string name="ask">Ask</string>
-    <string name="question_label">Ask a field guide question. Try “Where should I pitch camp tonight?”</string>
+    <string name="question_label">808 cards available offline</string>
+    <string name="question_hint">Type your question…</string>
     <string name="use_example">Use emergency kit question</string>
     <string name="search">Search</string>
     <string name="searching">Searching cards…</string>
