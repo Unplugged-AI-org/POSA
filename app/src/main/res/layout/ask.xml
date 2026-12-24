@@ -11,28 +11,6 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:background="@drawable/field_kit_summary"
-        android:orientation="horizontal">
-        <Button
-            android:id="@+id/open_field_kit"
-            style="@style/GuideShortcut"
-            android:drawableTop="@drawable/ic_kit_bag"
-            android:text="@string/open_field_kit" />
-        <Button
-            android:id="@+id/open_map"
-            style="@style/GuideShortcut"
-            android:drawableTop="@drawable/ic_map_folded"
-            android:text="@string/open_map" />
-        <Button
-            android:id="@+id/find_on_map"
-            style="@style/GuideShortcut"
-            android:drawableTop="@drawable/ic_map_pin"
-            android:text="@string/find_on_map" />
-    </LinearLayout>
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
         android:layout_marginTop="20dp"
         android:gravity="center_vertical"
         android:orientation="horizontal">

@@ -4,6 +4,8 @@ Portable Offline Survival Assistant (POSA) is a free, open-source Android app fr
 
 ## Get POSA for Android
 
+**[Build 32 in source](release/build-32.md)** keeps **Open Field Kit**, **Open Map** and **Find on map** at the bottom of Ask as you scroll. Dismiss the keyboard to see them again.
+
 **Day 23 · Build 31** (`0.1.0-preview.23`) is available to enrolled Google Play testers. Rename an attached trip in Field Kit and press Back. Ask shows the new name and keeps your question and answer. [Pixel 7 Play test](benchmark/navigation/day-23/README.md) · [Earlier debug and emulator checks](benchmark/navigation/build-31/README.md) · [Build from source](#build-and-install)
 
 **Still seeing the old trip name?** Open the renamed trip and tap **Attach checklist to Ask** again to refresh the label. On GitHub Build 28 and debug Build 30, **Return to checklist** still opened the right trip with its saved changes.
@@ -75,7 +77,7 @@ The app includes a [versioned catalog](app/src/main/assets/maps/states.json). It
 
 These steps use the Day 12 features included in the signed candidate. [Build from source](#build-and-install) · [Day 12 walkthrough and screenshots](benchmark/navigation/day-12/README.md)
 
-- **Ask about a place.** While connected, open **Map → Map areas → Download area** for **Downtown Pittsburgh** and wait for **Ready offline**. Switch to airplane mode and turn off Wi-Fi. In **Ask**, type a question and leave it unsent. Tap **Find on map**, search for **Fort Pitt Museum**, select it, then tap **Ask about this place**. Your draft now shows the museum’s name and coordinates. Tap **Return to place** to reopen its marker.
+- **Ask about a place.** While connected, open **Map → Map areas → Download area** for **Downtown Pittsburgh** and wait for **Ready offline**. Switch to airplane mode and turn off Wi-Fi. In **Ask**, type a question and leave it unsent. Dismiss the keyboard and tap **Find on map**, search for **Fort Pitt Museum**, select it, then tap **Ask about this place**. Your draft now shows the museum’s name and coordinates. Tap **Return to place** to reopen its marker.
 - **Return to a checklist.** From your draft, tap **Open Field Kit**, select a saved trip and tap **Attach checklist to Ask**. Open Field Kit again, visit a different trip, then press Back. **Return to checklist** opens the attached trip with its own tasks. **Remove attachment** keeps your draft. Tap **Search** or **Answer** when you are ready to submit it.
 
 ## Live location
@@ -124,7 +126,7 @@ On a Pixel 7, we switched off Wi-Fi after the Pittsburgh map arrived and before 
 
 Use JDK 17 or 21, Python 3.9+, and the Android SDK with platform 36, Build Tools 35.0.0, and Platform Tools. Set `JAVA_HOME` and `ANDROID_HOME`.
 
-The [current source](app/build.gradle.kts) is **Build 31** (`0.1.0-preview.23`) for Android 11 or newer. Stay on `main` to [run the five focused tests](CONTRIBUTING.md#run-the-focused-test) or contribute a change.
+The [current source](app/build.gradle.kts) is **Build 32** (`0.1.0-preview.24`) for Android 11 or newer. Stay on `main` to [run the five focused tests](CONTRIBUTING.md#run-the-focused-test) or contribute a change.
 
 ```sh
 git clone https://github.com/Unplugged-AI-org/POSA.git
@@ -135,6 +137,7 @@ To reproduce a specific build, select its revision after cloning. [Commit `14939
 
 | Build | Checkout command |
 | --- | --- |
+| Build 31 · `0.1.0-preview.23` · Refresh attached trip names | `git switch --detach c1b7984` |
 | Build 30 · `0.1.0-preview.22` · Adaptive trail recording | `git switch --detach 0e65be0` |
 | Build 29 · `0.1.0-preview.21` · Offline trail recording and retracing | `git switch --detach 9e56e37` |
 | Build 28 · `0.1.0-preview.20` · Android 11 support | `git switch --detach 1493956` |

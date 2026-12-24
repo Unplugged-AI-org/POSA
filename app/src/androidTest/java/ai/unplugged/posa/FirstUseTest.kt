@@ -1,5 +1,6 @@
 package ai.unplugged.posa
 
+import android.graphics.Rect
 import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.widget.Button
@@ -13,6 +14,41 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class FirstUseTest {
+    @Test
+    fun shortcutsStayBelowResultsWhenReadingSources() {
+        val instrumentation = InstrumentationRegistry.getInstrumentation()
+        ActivityScenario.launch(MainActivity::class.java).use { screen ->
+            fun shortcutBounds(): List<Rect> {
+                instrumentation.waitForIdleSync()
+                val bounds = mutableListOf<Rect>()
+                screen.onActivity { activity ->
+                    val list = Rect()
+                    assertTrue(activity.findViewById<ListView>(android.R.id.list).getGlobalVisibleRect(list))
+                    for (id in listOf(R.id.open_field_kit, R.id.open_map, R.id.find_on_map)) {
+                        val button = activity.findViewById<Button>(id)
+                        val rect = Rect()
+                        assertTrue(button.isEnabled && button.isClickable && button.getGlobalVisibleRect(rect))
+                        assertEquals(button.height, rect.height())
+                        assertTrue("Shortcut overlaps results", rect.top >= list.bottom)
+                        bounds.add(rect)
+                    }
+                }
+                return bounds
+            }
+            screen.onActivity { it.findViewById<Button>(R.id.open_ask)?.performClick() }
+            val initial = shortcutBounds()
+            screen.onActivity {
+                it.findViewById<Button>(R.id.example).performClick()
+                it.findViewById<Button>(R.id.answer).performClick()
+                it.findViewById<Button>(R.id.toggle_sources).performClick()
+            }
+            assertEquals(initial, shortcutBounds())
+            screen.recreate()
+            assertEquals(initial, shortcutBounds())
+            screen.onActivity { assertTrue(it.findViewById<View>(R.id.source).isShown) }
+        }
+    }
+
     @Test
     fun emergencyQuestionFitsBeforeOpeningReviewedSource() {
         val instrumentation = InstrumentationRegistry.getInstrumentation()
