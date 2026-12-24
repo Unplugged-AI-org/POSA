@@ -7,10 +7,16 @@
         style="@style/KitList"
         android:focusableInTouchMode="true"
         android:paddingHorizontal="20dp"
+        android:paddingTop="4dp"
         android:paddingBottom="24dp">
         <Button
             android:id="@+id/back"
             style="@style/KitAction"
+            android:drawableStart="@drawable/ic_back_map"
+            android:drawablePadding="6dp"
+            android:gravity="start|center_vertical"
+            android:paddingStart="0dp"
+            android:paddingEnd="8dp"
             android:text="@string/back" />
         <LinearLayout
             android:layout_width="match_parent"
@@ -25,38 +31,53 @@
                 android:text="@string/field_kit_title" />
             <Button
                 android:id="@+id/kit_trips"
-                style="@style/KitAction"
+                style="@style/OutlineButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:drawableEnd="@drawable/ic_map_down"
+                android:drawablePadding="6dp"
                 android:text="@string/kit_trips"
                 android:visibility="gone" />
         </LinearLayout>
         <LinearLayout
             android:id="@+id/kit_empty"
             style="@style/KitList"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="24dp"
             android:visibility="gone">
+            <ImageView
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:layout_gravity="center_horizontal"
+                android:background="@drawable/field_kit_summary"
+                android:importantForAccessibility="no"
+                android:padding="14dp"
+                android:src="@drawable/ic_kit_bag" />
             <TextView
                 style="@style/BodyText"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:gravity="center"
                 android:text="@string/kit_empty" />
             <Button
                 android:id="@+id/kit_new_trip"
-                style="@style/PrimaryButton"
-                android:layout_width="wrap_content"
+                style="@style/GuidePrimaryButton"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
+                android:layout_marginTop="20dp"
                 android:text="@string/kit_new_trip" />
         </LinearLayout>
         <LinearLayout
             android:id="@+id/kit_trip"
             style="@style/KitList"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="16dp"
             android:visibility="gone">
             <LinearLayout
                 style="@style/KitList"
                 android:background="@drawable/field_kit_summary"
                 android:paddingHorizontal="16dp"
-                android:paddingVertical="12dp">
+                android:paddingTop="8dp"
+                android:paddingBottom="16dp">
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -65,7 +86,8 @@
                     <TextView
                         android:id="@+id/kit_trip_name"
                         style="@style/KitSectionLabel"
-                        android:textColor="@color/forest" />
+                        android:textSize="23sp"
+                        android:textStyle="bold" />
                     <Button
                         android:id="@+id/kit_rename"
                         style="@style/KitAction"
@@ -74,28 +96,53 @@
                 </LinearLayout>
                 <TextView
                     android:id="@+id/kit_counts"
-                    style="@style/BodyText"
+                    style="@style/KitDetail"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:accessibilityLiveRegion="polite" />
                 <Button
                     android:id="@+id/kit_attach"
-                    style="@style/KitAction"
+                    style="@style/GuidePrimaryButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
                     android:text="@string/kit_attach" />
             </LinearLayout>
-            <LinearLayout style="@style/KitSectionRow">
-                <TextView style="@style/KitSectionLabel" android:text="@string/kit_checklist" />
-                <Button android:id="@+id/kit_add_task" style="@style/KitAction" android:text="@string/kit_add_task" />
+            <LinearLayout
+                style="@style/KitSectionRow"
+                android:layout_marginTop="16dp">
+                <TextView
+                    style="@style/KitHeading"
+                    android:drawableStart="@drawable/ic_kit_checklist"
+                    android:text="@string/kit_checklist" />
+                <Button
+                    android:id="@+id/kit_add_task"
+                    style="@style/KitSectionAction"
+                    android:text="@string/kit_add_task" />
             </LinearLayout>
             <LinearLayout android:id="@+id/kit_tasks" style="@style/KitList" />
+            <View style="@style/KitRule" />
             <LinearLayout style="@style/KitSectionRow">
-                <TextView style="@style/KitSectionLabel" android:text="@string/kit_gear" />
-                <Button android:id="@+id/kit_add_gear" style="@style/KitAction" android:text="@string/kit_add_gear" />
+                <TextView
+                    style="@style/KitHeading"
+                    android:drawableStart="@drawable/ic_kit_bag"
+                    android:text="@string/kit_gear" />
+                <Button
+                    android:id="@+id/kit_add_gear"
+                    style="@style/KitSectionAction"
+                    android:text="@string/kit_add_gear" />
             </LinearLayout>
             <LinearLayout android:id="@+id/kit_gear_list" style="@style/KitList" />
+            <View style="@style/KitRule" />
             <LinearLayout style="@style/KitSectionRow">
-                <TextView style="@style/KitSectionLabel" android:text="@string/kit_field_note" />
-                <Button android:id="@+id/kit_edit_note" style="@style/KitAction" android:text="@string/kit_edit_note" />
+                <TextView
+                    style="@style/KitHeading"
+                    android:drawableStart="@drawable/ic_kit_note"
+                    android:text="@string/kit_field_note" />
+                <Button
+                    android:id="@+id/kit_edit_note"
+                    style="@style/KitSectionAction"
+                    android:text="@string/kit_edit_note" />
             </LinearLayout>
             <TextView
                 android:id="@+id/kit_note"

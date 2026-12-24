@@ -14,16 +14,19 @@
     </style>
 
     <style name="PageTitle">
+        <item name="android:textColor">@color/forest</item>
         <item name="android:textSize">32sp</item>
         <item name="android:textStyle">bold</item>
         <item name="android:accessibilityHeading">true</item>
     </style>
     <style name="SectionTitle">
+        <item name="android:textColor">@color/forest</item>
         <item name="android:textSize">21sp</item>
         <item name="android:fontFamily">sans-serif-medium</item>
         <item name="android:accessibilityHeading">true</item>
     </style>
     <style name="BodyText">
+        <item name="android:textColor">@color/ink</item>
         <item name="android:textSize">17sp</item>
         <item name="android:lineSpacingExtra">3dp</item>
     </style>

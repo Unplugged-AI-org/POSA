@@ -1,0 +1,62 @@
+<resources>
+    <color name="muted_ink">#4C5E52</color>
+    <color name="hairline">#D4DBCF</color>
+    <color name="surface">#FFFEFA</color>
+    <color name="sage">#E5EBDD</color>
+
+    <style name="GuidePrimaryButton" parent="PrimaryButton">
+        <item name="android:background">@drawable/guide_primary</item>
+        <item name="android:backgroundTint">@null</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:textColor">@color/guide_primary_text</item>
+        <item name="android:drawableTint">@color/guide_primary_text</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:paddingHorizontal">16dp</item>
+        <item name="android:paddingVertical">10dp</item>
+        <item name="android:drawablePadding">10dp</item>
+    </style>
+
+    <style name="OutlineButton" parent="TextButton">
+        <item name="android:background">@drawable/guide_outline</item>
+        <item name="android:backgroundTint">@null</item>
+        <item name="android:textColor">@color/forest</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:paddingHorizontal">14dp</item>
+        <item name="android:paddingVertical">10dp</item>
+        <item name="android:drawablePadding">10dp</item>
+    </style>
+
+    <style name="GuideShortcut" parent="TextButton">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:gravity">center_horizontal|top</item>
+        <item name="android:paddingVertical">12dp</item>
+        <item name="android:paddingHorizontal">4dp</item>
+        <item name="android:drawablePadding">6dp</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="GuideLink" parent="TextButton">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="android:drawableEnd">@drawable/ic_map_next</item>
+        <item name="android:drawablePadding">14dp</item>
+        <item name="android:paddingHorizontal">6dp</item>
+        <item name="android:gravity">start|center_vertical</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <style name="GuideRule">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">1dp</item>
+        <item name="android:importantForAccessibility">no</item>
+        <item name="android:background">@color/hairline</item>
+    </style>
+</resources>

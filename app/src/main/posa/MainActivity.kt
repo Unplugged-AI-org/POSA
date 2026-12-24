@@ -48,8 +48,6 @@ class MainActivity : PosaActivity() {
             showAsk(savedInstanceState)
         } else {
             showPage(R.layout.welcome)
-            findViewById<Button>(R.id.open_map).setOnClickListener { openMap() }
-            findViewById<Button>(R.id.open_field_kit).setOnClickListener { openFieldKit() }
             findViewById<Button>(R.id.open_privacy).setOnClickListener { openPrivacy() }
             findViewById<Button>(R.id.open_ask).setOnClickListener {
                 preferences.edit().putBoolean("opened_ask", true).apply()
@@ -92,6 +90,8 @@ class MainActivity : PosaActivity() {
     private fun showPage(layout: Int) {
         setContentView(layout)
         applyInsets(findViewById(R.id.page))
+        findViewById<Button>(R.id.open_map).setOnClickListener { openMap() }
+        findViewById<Button>(R.id.open_field_kit).setOnClickListener { openFieldKit() }
     }
 
     private fun openMap() = openForAsk(Intent(this, MapActivity::class.java))
@@ -142,18 +142,22 @@ class MainActivity : PosaActivity() {
     }
 
     private fun showAsk(state: Bundle?) {
-        val page = ListView(this).apply {
-            id = android.R.id.list
-            setItemsCanFocus(true)
-            setHeaderDividersEnabled(false)
-            // Search completes asynchronously. Restore the position after the ranked rows are present.
-            isSaveEnabled = false
-        }
+        showPage(R.layout.ask_page)
+        val page = findViewById<ListView>(android.R.id.list)
+        page.setItemsCanFocus(true)
         val header = layoutInflater.inflate(R.layout.ask, page, false) as ViewGroup
-        header.findViewById<Button>(R.id.open_map).setOnClickListener { openMap() }
-        header.findViewById<Button>(R.id.open_field_kit).setOnClickListener { openFieldKit() }
+        val shortcuts = findViewById<View>(R.id.ask_shortcuts)
+        page.setOnApplyWindowInsetsListener { _, insets ->
+            val typing = insets.isVisible(WindowInsets.Type.ime())
+            // ListView refocuses the header on resize. Prefer the editor only while
+            // typing, so expanding a source cannot pull focus back to the question.
+            header.descendantFocusability = if (typing) ViewGroup.FOCUS_AFTER_DESCENDANTS
+                else ViewGroup.FOCUS_BEFORE_DESCENDANTS
+            shortcuts.visibility = if (typing) View.GONE else View.VISIBLE
+            insets
+        }
         header.findViewById<Button>(R.id.open_privacy).setOnClickListener { openPrivacy() }
-        header.findViewById<Button>(R.id.find_on_map).setOnClickListener {
+        findViewById<Button>(R.id.find_on_map).setOnClickListener {
             openForAsk(Intent(this, MapAreasActivity::class.java))
         }
         header.findViewById<Button>(R.id.remove_context).setOnClickListener { setAttachment(null) }
@@ -165,12 +169,21 @@ class MainActivity : PosaActivity() {
         page.setOnItemClickListener { parent, _, position, _ ->
             (parent.getItemAtPosition(position) as? FieldCard)?.let { openFieldCard(it) }
         }
-        setContentView(page)
-        applyInsets(page)
         val question = header.findViewById<EditText>(R.id.question)
         // Wrap the example without switching the keyboard's Search action to a newline.
         question.setHorizontallyScrolling(false)
         question.maxLines = 6
+        // ListView tries to reveal the bottom of the focused row on resize. The Ask
+        // header can include a whole article, so keep the editor in view instead.
+        page.addOnLayoutChangeListener { _, _, top, _, bottom, _, oldTop, _, oldBottom ->
+            val height = bottom - top
+            if (question.isFocused && height < oldBottom - oldTop) {
+                val offset = header.top.coerceAtMost(height - question.bottom).coerceAtLeast(-question.top)
+                page.post {
+                    if (question.isFocused) page.setSelectionFromTop(0, offset)
+                }
+            }
+        }
         val answer = header.findViewById<Button>(R.id.answer)
         val status = header.findViewById<TextView>(R.id.status)
         val evidenceNotice = header.findViewById<TextView>(R.id.evidence_notice)
@@ -189,8 +202,7 @@ class MainActivity : PosaActivity() {
         }
 
         fun restorePosition(saved: Bundle) {
-            // ListView adds its top padding to the offset. Wait for the system bar
-            // insets on recreation or the saved row can end up behind the status bar.
+            // Restore after the ranked rows have been added and the list has its final height.
             val revision = searchRevision
             page.post {
                 if (page.isAttachedToWindow && searchRevision == revision) {
