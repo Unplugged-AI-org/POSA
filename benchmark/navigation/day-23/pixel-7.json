@@ -1,0 +1,169 @@
+{
+  "date": "2026-12-23",
+  "device": {
+    "model": "Pixel 7",
+    "android": 17,
+    "api": 37
+  },
+  "channel": "Google Play closed Alpha",
+  "source": "c1b7984910f793db753139f58553ba4063811f86",
+  "sample": {
+    "id": "posa-offline-ask",
+    "version": "2026-12-14.1"
+  },
+  "installation": {
+    "package": "ai.unplugged.posa",
+    "version": "0.1.0-preview.23",
+    "version_code": 31,
+    "installer": "com.android.vending",
+    "initiator": "com.android.vending",
+    "split_sha256": {
+      "base.apk": "4662d43cddade2fff22be2e2db246ff201fdc66be50c34467c4e23a4adafa1f2",
+      "split_config.arm64_v8a.apk": "ac3489a7ae81278f73220eec587128affa6d5b9fa313cced5f29b3bbbf45aa23"
+    }
+  },
+  "verification": {
+    "apk_signatures_and_source_stamps_verified": true,
+    "v3_signing_cert_sha256": "57415dfb9b670760178f0dc13ad918853281498c78fe12f73cfc876bfef8637b"
+  },
+  "method": "ADB and UI Automator on one physical phone",
+  "offline_at_each_checkpoint": {
+    "airplane_mode": true,
+    "wifi": false,
+    "mobile_data": false,
+    "default_network": false
+  },
+  "checkpoints": [
+    {
+      "stage": "01-pine-loop",
+      "trip": "Pine Loop",
+      "task": "Pack lamp",
+      "checked": false
+    },
+    {
+      "stage": "02-lake-walk",
+      "trip": "Lake Walk",
+      "task": "Pack map",
+      "checked": false
+    },
+    {
+      "stage": "03-start-after-setup",
+      "launch_state": "COLD",
+      "attachment_present": false
+    },
+    {
+      "stage": "04-last-trip",
+      "trip": "Lake Walk",
+      "task": "Pack map",
+      "checked": false
+    },
+    {
+      "stage": "05-edited",
+      "trip": "Pine Loop",
+      "task": "Pack lamp batteries",
+      "checked": false
+    },
+    {
+      "stage": "06-attached",
+      "attachment": "Checklist · Pine Loop",
+      "draft": ""
+    },
+    {
+      "stage": "07-other-trip",
+      "trip": "Lake Walk",
+      "task": "Pack map",
+      "checked": false
+    },
+    {
+      "stage": "08-back-from-lake",
+      "attachment": "Checklist · Pine Loop",
+      "draft": ""
+    },
+    {
+      "stage": "09-return-to-attached",
+      "trip": "Pine Loop",
+      "task": "Pack lamp batteries",
+      "checked": false
+    },
+    {
+      "stage": "10-start-after-return",
+      "launch_state": "COLD",
+      "attachment_present": false
+    },
+    {
+      "stage": "11-edited-trip-after-restart",
+      "trip": "Pine Loop",
+      "task": "Pack lamp batteries",
+      "checked": false
+    },
+    {
+      "stage": "12-with-draft",
+      "attachment": "Checklist · Pine Loop",
+      "draft": "What basic items belong in an emergency supply kit?"
+    },
+    {
+      "stage": "13-renamed",
+      "trip": "Pine Ridge",
+      "task": "Pack lamp batteries",
+      "checked": false
+    },
+    {
+      "stage": "14-back-after-rename",
+      "attachment": "Checklist · Pine Ridge",
+      "draft": "What basic items belong in an emergency supply kit?"
+    },
+    {
+      "stage": "15-return-to-renamed",
+      "trip": "Pine Ridge",
+      "task": "Pack lamp batteries",
+      "checked": false
+    },
+    {
+      "stage": "16-removed",
+      "attachment": null,
+      "draft": "What basic items belong in an emergency supply kit?"
+    },
+    {
+      "stage": "17-ordinary-open",
+      "trip": "Pine Ridge",
+      "task": "Pack lamp batteries",
+      "checked": false
+    },
+    {
+      "stage": "18-ordinary-back",
+      "attachment": null,
+      "draft": "What basic items belong in an emergency supply kit?"
+    },
+    {
+      "stage": "19-start-after-rename",
+      "launch_state": "COLD",
+      "attachment_present": false
+    },
+    {
+      "stage": "20-renamed-trip-after-restart",
+      "trip": "Pine Ridge",
+      "task": "Pack lamp batteries",
+      "checked": false
+    },
+    {
+      "stage": "21-other-trip-after-restart",
+      "trip": "Lake Walk",
+      "task": "Pack map",
+      "checked": false
+    },
+    {
+      "stage": "22-final",
+      "trip": "Pine Ridge",
+      "task": "Pack lamp batteries",
+      "checked": false
+    },
+    {
+      "stage": "23-final-ask",
+      "attachment": null,
+      "draft": ""
+    }
+  ],
+  "network_settings_restored": true,
+  "volunteer_check": "deferred",
+  "independent_completions": 0
+}

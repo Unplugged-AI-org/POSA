@@ -4,7 +4,9 @@ Portable Offline Survival Assistant (POSA) is a free, open-source Android app fr
 
 ## Get POSA for Android
 
-**Build 31** (`0.1.0-preview.23`) updates the name in Ask when you rename an attached trip in Field Kit and press Back. Your question and answer stay in place. [Build from source](#build-and-install) · [See the Pixel 7 and emulator checks](benchmark/navigation/build-31/README.md)
+**Day 23 · Build 31** (`0.1.0-preview.23`) is available to enrolled Google Play testers. Rename an attached trip in Field Kit and press Back. Ask shows the new name and keeps your question and answer. [Pixel 7 Play test](benchmark/navigation/day-23/README.md) · [Earlier debug and emulator checks](benchmark/navigation/build-31/README.md) · [Build from source](#build-and-install)
+
+**Still seeing the old trip name?** Open the renamed trip and tap **Attach checklist to Ask** again to refresh the label. On GitHub Build 28 and debug Build 30, **Return to checklist** still opened the right trip with its saved changes.
 
 **Build 30** (`0.1.0-preview.22`) added [Follow](#live-location) and adaptive trail recording for walking, cycling and driving. [See the route and Pixel 7 checks](benchmark/compatibility/build-30/README.md).
 
@@ -14,7 +16,7 @@ Portable Offline Survival Assistant (POSA) is a free, open-source Android app fr
 
 | Install from | How to install |
 | --- | --- |
-| Google Play | [Join the U.S. closed test](#join-the-closed-test) or [install with your enrolled account](https://play.google.com/store/apps/details?id=ai.unplugged.posa). |
+| Google Play | [Join the U.S. closed test](#join-the-closed-test) or [install or update to Build 31 with your enrolled account](https://play.google.com/store/apps/details?id=ai.unplugged.posa). |
 | GitHub | [Download the signed Build 28 APK](https://github.com/Unplugged-AI-org/POSA/releases/download/v0.1.0-preview.20/posa-0.1.0-preview.20-github.apk) or [check the release notes and SHA-256](https://github.com/Unplugged-AI-org/POSA/releases/tag/v0.1.0-preview.20). No enrollment is required. |
 
 The two editions can be on different builds. **POSA (GitHub)** installs separately from the Play app and the Day 10 debug preview. Each copy keeps its own checklists, waypoints and maps. Update through the same channel to keep using your saved data. Uninstalling a copy erases its data.
