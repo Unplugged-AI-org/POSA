@@ -60,15 +60,22 @@ class FirstUseTest {
             }
             assertTrue("Enable the on-screen keyboard", resized)
             instrumentation.waitForIdleSync()
+            var touchMode = false
             screen.onActivity {
                 val field = it.findViewById<EditText>(R.id.question)
                 assertTrue("Question lost focus on resize", field.hasFocus())
                 assertTrue("Question scrolled behind the keyboard", field.getGlobalVisibleRect(box))
+                touchMode = field.isInTouchMode
                 field.selectAll()
             }
             val query = "how should i store a sleeping bag"
-            instrumentation.sendStringSync(query)
-            screen.onActivity { assertEquals(query, it.findViewById<EditText>(R.id.question).text.toString()) }
+            try {
+                instrumentation.sendStringSync(query)
+                screen.onActivity { assertEquals(query, it.findViewById<EditText>(R.id.question).text.toString()) }
+            } finally {
+                // sendStringSync injects hardware keys. Keep subsequent touch tests in their original mode.
+                instrumentation.setInTouchMode(touchMode)
+            }
         }
     }
 
