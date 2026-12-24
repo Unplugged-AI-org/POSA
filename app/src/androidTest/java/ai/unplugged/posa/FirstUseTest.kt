@@ -1,7 +1,10 @@
 package ai.unplugged.posa
 
 import android.graphics.Rect
+import android.os.SystemClock
+import android.view.MotionEvent
 import android.view.View
+import android.view.WindowInsets
 import android.view.inputmethod.EditorInfo
 import android.widget.Button
 import android.widget.EditText
@@ -14,6 +17,61 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class FirstUseTest {
+    @Test
+    fun questionStaysVisibleAndAcceptsTypingAboveAnExpandedSource() {
+        val instrumentation = InstrumentationRegistry.getInstrumentation()
+        ActivityScenario.launch(MainActivity::class.java).use { screen ->
+            screen.onActivity { it.findViewById<Button>(R.id.open_ask)?.performClick() }
+            instrumentation.waitForIdleSync()
+            screen.onActivity {
+                it.findViewById<Button>(R.id.example).performClick()
+                it.findViewById<Button>(R.id.answer).performClick()
+                it.findViewById<Button>(R.id.toggle_sources).performClick()
+            }
+            instrumentation.waitForIdleSync()
+            screen.onActivity {
+                val field = it.findViewById<EditText>(R.id.question)
+                it.findViewById<ListView>(android.R.id.list).setSelectionFromTop(0, -field.top)
+            }
+            instrumentation.waitForIdleSync()
+            val box = Rect()
+            screen.onActivity { activity ->
+                val field = activity.findViewById<EditText>(R.id.question)
+                assertTrue(field.getGlobalVisibleRect(box))
+            }
+            val down = SystemClock.uptimeMillis()
+            for (action in listOf(MotionEvent.ACTION_DOWN, MotionEvent.ACTION_UP)) {
+                val event = MotionEvent.obtain(
+                    down, SystemClock.uptimeMillis(), action, box.exactCenterX(), box.exactCenterY(), 0
+                )
+                instrumentation.sendPointerSync(event)
+                event.recycle()
+            }
+            // Wait for the input method and the subsequent ListView layout pass.
+            val deadline = down + 10_000
+            var resized = false
+            while (!resized && SystemClock.uptimeMillis() < deadline) {
+                screen.onActivity {
+                    val list = it.findViewById<ListView>(android.R.id.list)
+                    resized = list.rootWindowInsets.isVisible(WindowInsets.Type.ime()) &&
+                        it.findViewById<View>(R.id.ask_shortcuts).visibility == View.GONE
+                }
+                if (!resized) SystemClock.sleep(50)
+            }
+            assertTrue("Enable the on-screen keyboard", resized)
+            instrumentation.waitForIdleSync()
+            screen.onActivity {
+                val field = it.findViewById<EditText>(R.id.question)
+                assertTrue("Question lost focus on resize", field.hasFocus())
+                assertTrue("Question scrolled behind the keyboard", field.getGlobalVisibleRect(box))
+                field.selectAll()
+            }
+            val query = "how should i store a sleeping bag"
+            instrumentation.sendStringSync(query)
+            screen.onActivity { assertEquals(query, it.findViewById<EditText>(R.id.question).text.toString()) }
+        }
+    }
+
     @Test
     fun shortcutsStayBelowResultsWhenReadingSources() {
         val instrumentation = InstrumentationRegistry.getInstrumentation()

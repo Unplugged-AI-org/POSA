@@ -169,6 +169,17 @@ class MainActivity : PosaActivity() {
         // Wrap the example without switching the keyboard's Search action to a newline.
         question.setHorizontallyScrolling(false)
         question.maxLines = 6
+        // ListView tries to reveal the bottom of the focused row on resize. The Ask
+        // header can include a whole article, so keep the editor in view instead.
+        page.addOnLayoutChangeListener { _, _, top, _, bottom, _, oldTop, _, oldBottom ->
+            val height = bottom - top
+            if (question.isFocused && height < oldBottom - oldTop) {
+                val offset = header.top.coerceAtMost(height - question.bottom).coerceAtLeast(-question.top)
+                page.post {
+                    if (question.isFocused) page.setSelectionFromTop(0, offset)
+                }
+            }
+        }
         val answer = header.findViewById<Button>(R.id.answer)
         val status = header.findViewById<TextView>(R.id.status)
         val evidenceNotice = header.findViewById<TextView>(R.id.evidence_notice)
