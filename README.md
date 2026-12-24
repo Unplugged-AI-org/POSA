@@ -4,7 +4,7 @@ Portable Offline Survival Assistant (POSA) is a free, open-source Android app fr
 
 ## Get POSA for Android
 
-**[Build 32](release/build-32.md)** (`0.1.0-preview.24`) is available to enrolled Google Play testers. Ask keeps **Open Field Kit**, **Open Map** and **Find on map** at the bottom of Ask as you scroll. Dismiss the keyboard to see them again.
+**[Build 32](release/build-32.md)** (`0.1.0-preview.24`) is available to enrolled Google Play testers. In Ask, **Open Field Kit**, **Open Map** and **Find on map** stay at the bottom as you scroll. Dismiss the keyboard to see them again.
 
 **Day 23 · Build 31** (`0.1.0-preview.23`) fixed the attached trip name in Ask. Rename a trip in Field Kit and press Back to see the new name alongside your question and answer. [Pixel 7 Play test](benchmark/navigation/day-23/README.md) · [Earlier debug and emulator checks](benchmark/navigation/build-31/README.md) · [Build from source](#build-and-install)
 
