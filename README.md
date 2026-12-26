@@ -4,12 +4,14 @@ Portable Offline Survival Assistant (POSA) is a free, open-source Android app fr
 
 ## Get POSA for Android
 
-**[Build 32](release/build-32.md)** (`0.1.0-preview.24`) is available for Android 11 or newer. Choose one of the two editions below. If you already use POSA, update through the same channel to keep your data.
+**[Build 32](release/build-32.md)** (`0.1.0-preview.24`) is a developer preview for Android 11 or newer. Choose one of the two editions below. If you already use POSA, update through the same channel to keep your data.
 
 | Install from | How to get Build 32 |
 | --- | --- |
 | GitHub | [Download the signed APK](https://github.com/Unplugged-AI-org/POSA/releases/download/v0.1.0-preview.24/posa-0.1.0-preview.24-github.apk) (468 MB) and open it on your phone. No enrollment required. [Release notes and SHA-256](https://github.com/Unplugged-AI-org/POSA/releases/tag/v0.1.0-preview.24) |
 | Google Play | [Join the U.S. closed test](#join-the-closed-test) or [install or update with your enrolled account](https://play.google.com/store/apps/details?id=ai.unplugged.posa). |
+
+Both editions opened the full **Build A Kit** passage and the Pennsylvania map offline on a Pixel 7 running Android 17. See the [December 25 release record](release/build-32.md#offline-checks), [known limitations](release/build-32.md#known-limitations) and [APK checksum](release/build-32.md#github-apk-verification).
 
 **Updating from GitHub Build 28?** Leave **POSA (GitHub)** installed. Open the new APK and choose **Update**. The GitHub, Play and Day 10 debug apps each keep their own checklists, waypoints and maps. Uninstalling a copy erases its data.
 
@@ -79,7 +81,7 @@ The app includes a [versioned catalog](app/src/main/assets/maps/states.json). It
 
 These steps use the Day 12 features included in the signed candidate. [Build from source](#build-and-install) · [Day 12 walkthrough and screenshots](benchmark/navigation/day-12/README.md)
 
-- **Ask about a place.** While connected, open **Map → Map areas → Download area** for **Downtown Pittsburgh** and wait for **Ready offline**. Switch to airplane mode and turn off Wi-Fi. In **Ask**, type a question and leave it unsent. Dismiss the keyboard and tap **Find on map**, search for **Fort Pitt Museum**, select it, then tap **Ask about this place**. Your draft now shows the museum’s name and coordinates. Tap **Return to place** to reopen its marker.
+- **Ask about a place.** While connected, tap **Open Map → Offline Maps**. Choose **Download your first map** or **Download another map**, then **Downtown Pittsburgh → Download map**. Wait for the area to appear under **Downloaded maps**. Switch to airplane mode and turn off Wi-Fi. In **Ask**, type a question and leave it unsent. Dismiss the keyboard and tap **Find on map**, search for **Fort Pitt Museum**, select it, then tap **Ask about this place**. Your draft now shows the museum’s name and coordinates. Tap **Return to place** to reopen its marker.
 - **Return to a checklist.** From your draft, tap **Open Field Kit**, select a saved trip and tap **Attach checklist to Ask**. Open Field Kit again, visit a different trip, then press Back. **Return to checklist** opens the attached trip with its own tasks. **Remove attachment** keeps your draft. Tap **Search** or **Answer** when you are ready to submit it.
 
 ## Live location
