@@ -4,7 +4,16 @@ Portable Offline Survival Assistant (POSA) is a free, open-source Android app fr
 
 ## Get POSA for Android
 
-**[Build 32](release/build-32.md)** (`0.1.0-preview.24`) is available to enrolled Google Play testers. In Ask, **Open Field Kit**, **Open Map** and **Find on map** stay at the bottom as you scroll. Dismiss the keyboard to see them again.
+**[Build 32](release/build-32.md)** (`0.1.0-preview.24`) is available for Android 11 or newer. Choose one of the two editions below. If you already use POSA, update through the same channel to keep your data.
+
+| Install from | How to get Build 32 |
+| --- | --- |
+| GitHub | [Download the signed APK](https://github.com/Unplugged-AI-org/POSA/releases/download/v0.1.0-preview.24/posa-0.1.0-preview.24-github.apk) (468 MB) and open it on your phone. No enrollment required. [Release notes and SHA-256](https://github.com/Unplugged-AI-org/POSA/releases/tag/v0.1.0-preview.24) |
+| Google Play | [Join the U.S. closed test](#join-the-closed-test) or [install or update with your enrolled account](https://play.google.com/store/apps/details?id=ai.unplugged.posa). |
+
+**Updating from GitHub Build 28?** Leave **POSA (GitHub)** installed. Open the new APK and choose **Update**. The GitHub, Play and Day 10 debug apps each keep their own checklists, waypoints and maps. Uninstalling a copy erases its data.
+
+**[Try Ask offline](#try-ask-offline)** or [download a state map](#download-a-state-map) before your trip. In Build 32, **Open Field Kit**, **Open Map** and **Find on map** stay at the bottom of Ask as you scroll. Dismiss the keyboard to see them again.
 
 **Day 23 · Build 31** (`0.1.0-preview.23`) fixed the attached trip name in Ask. Rename a trip in Field Kit and press Back to see the new name alongside your question and answer. [Pixel 7 Play test](benchmark/navigation/day-23/README.md) · [Earlier debug and emulator checks](benchmark/navigation/build-31/README.md) · [Build from source](#build-and-install)
 
@@ -15,13 +24,6 @@ Portable Offline Survival Assistant (POSA) is a free, open-source Android app fr
 **Build 29** introduced [offline trail recording and retracing](#record-and-retrace-a-trail-offline). Check Android’s **App info** for your installed version.
 
 **Build 28** (`0.1.0-preview.20`) runs on [Android 11 or newer](benchmark/compatibility/android-11/README.md). In Ask, [TalkBack reads the source title](benchmark/accessibility/day-19/README.md) before the passage.
-
-| Install from | How to install |
-| --- | --- |
-| Google Play | [Join the U.S. closed test](#join-the-closed-test) or [install or update to Build 32 with your enrolled account](https://play.google.com/store/apps/details?id=ai.unplugged.posa). |
-| GitHub | [Download the signed Build 28 APK](https://github.com/Unplugged-AI-org/POSA/releases/download/v0.1.0-preview.20/posa-0.1.0-preview.20-github.apk) or [check the release notes and SHA-256](https://github.com/Unplugged-AI-org/POSA/releases/tag/v0.1.0-preview.20). No enrollment is required. |
-
-The two editions can be on different builds. **POSA (GitHub)** installs separately from the Play app and the Day 10 debug preview. Each copy keeps its own checklists, waypoints and maps. Update through the same channel to keep using your saved data. Uninstalling a copy erases its data.
 
 **Contribute from source.** [Run five search tests](CONTRIBUTING.md#run-the-focused-test) without downloading the map or model. [Try two offline questions](CONTRIBUTING.md#try-the-two-questions-offline) or [report a search problem](CONTRIBUTING.md#report-a-problem).
 
@@ -133,7 +135,7 @@ git clone https://github.com/Unplugged-AI-org/POSA.git
 cd POSA
 ```
 
-To reproduce a specific build, select its revision after cloning. [Commit `1493956`](https://github.com/Unplugged-AI-org/POSA/commit/14939564f2747e12b78a50462ea1ef087feed063) is the source used for the Build 28 bundle submitted to Google Play.
+To reproduce a specific build, select its revision after cloning. The GitHub APK and Play bundle for Build 32 both come from [commit `1cf21ca`](https://github.com/Unplugged-AI-org/POSA/commit/1cf21ca6ca28dd51b4cf5c8fc10dfc3e828b3439). See [Release signing](#release-signing) for the GitHub packaging command.
 
 | Build | Checkout command |
 | --- | --- |
